@@ -1,0 +1,808 @@
+/* Background photo: change it in this one place */
+body {
+	--bg-photo: url(../img/3.jpg);
+	background: #f4a9ad var(--bg-photo) no-repeat center center fixed;
+	background-size: cover;
+	color: #c5a24c;
+	font-family: 'BioRhyme', serif;
+}
+
+a {
+	color: #fff;
+}
+
+a:hover,
+a:focus {
+	color: #c5a24c;
+}
+
+.codrops-header {
+	background: none;
+}
+
+.codrops-header__tagline,
+.codrops-demos,
+.content__description,
+.content__meta {
+	font-family: 'Roboto Condensed', sans-serif;
+}
+
+.codrops-demos a.current-demo {
+	color: #c5a24c;
+}
+
+.calendar {
+	-webkit-perspective: 2500px;
+	perspective: 2500px;
+}
+
+.cube__side,
+.no-js .cube {
+	border: 3px solid #fff;
+	outline: 1px solid #fff;
+	background: #f0f0f0 url(../img/c1.png) no-repeat center center;
+}
+
+.cube:not(.cube--inactive):nth-child(2n) .cube__side,
+.no-js .cube:not(.cube--inactive):nth-child(2n) {
+	background-image: url(../img/c2.png);
+}
+
+.cube:not(.cube--inactive):nth-child(3n) .cube__side,
+.no-js .cube:not(.cube--inactive):nth-child(3n) {
+	background-image: url(../img/c3.png);
+}
+
+.cube:not(.cube--inactive):nth-child(4n) .cube__side,
+.no-js .cube:not(.cube--inactive):nth-child(4n) {
+	background-image: url(../img/c4.png);
+}
+
+.cube:not(.cube--inactive):nth-child(5n) .cube__side,
+.no-js .cube:not(.cube--inactive):nth-child(5n) {
+	background-image: url(../img/c5.png);
+}
+
+.cube--inactive .cube__side,
+.no-js .cube--inactive {
+	background: #e6e6e6;
+}
+
+
+/* With JS we insert a number span into the cube */
+
+.cube__number,
+.no-js .cube::after {
+	font-weight: 700;
+	color: #cc0019;
+	background: #fff;
+	width: 100%;
+	text-align: center;
+	top: 50%;
+	height: 1.5em;
+	line-height: 1.5;
+	bottom: auto;
+	margin: -0.75em 0 0;
+}
+
+.cube--inactive .cube__number,
+.no-js .cube--inactive::after {
+	color: #cac9c9;
+}
+
+.js .content__block {
+	width: 100%;
+	padding: 0 5vw 0 20vw;
+}
+
+.js .content__description {
+	padding: 0 0 0 4vw;
+}
+
+.content__number {
+	display: none; /* big day number on the opened view: hidden */
+	color: #000;
+	font-weight: bold;
+	line-height: 0.5;
+	letter-spacing: -0.175em;
+	font-size: 30vw;
+	left: -5vw;
+	bottom: 8vh;
+}
+
+.content__title {
+	font-size: 6vw;
+}
+
+.title {
+	color: #c5a24c;
+	right: auto;
+	left: 3vw;
+}
+
+@media screen and (max-width: 50.75em) {
+	.js .content__block {
+		padding: 4em 2em 0;
+		-webkit-justify-content: flex-start;
+		-ms-flex-pack: start;
+		justify-content: flex-start;
+	}
+	.content__number {
+		bottom: 30vh;
+	}
+}
+
+/* Catmandu title + cat GIF. Sizes live in variables so the mobile back button can line up with them. */
+:root {
+	--title-fs: 3.75rem;   /* title text size */
+	--title-pad: 0.75rem;  /* space above/below the title */
+	--cat-h: 2.6;          /* logo height, as a multiple of the text size (156px here) */
+	--header-pad: 8px;     /* header's own top padding */
+	/* total header height, used to size the boxes so they fit below it */
+	--header-h: calc(2 * var(--header-pad) + 2 * var(--title-pad) + var(--title-fs) * var(--cat-h));
+}
+
+@media screen and (max-width: 50.75em) {
+	:root {
+		--title-fs: 3.25rem;
+		--title-pad: 0.5rem;
+		--cat-h: 2.54;     /* logo ~132px */
+	}
+}
+
+@media screen and (max-width: 26em) {
+	:root {
+		--title-fs: 2.4rem;
+		--title-pad: 0.25rem;
+		--cat-h: 2.1;      /* logo ~80px */
+		--header-pad: 6px;
+	}
+}
+
+
+.codrops-header__title {
+	display: -webkit-inline-flex;
+	display: inline-flex;
+	-webkit-align-items: center;
+	align-items: center; /* text and cat centred on each other */
+	gap: 0.2em;
+	font-size: var(--title-fs);
+	line-height: 1;
+	padding: var(--title-pad) 0.5rem;
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-weight: 400; /* Lilita One has only one weight; bold would look smudged */
+	font-style: normal;
+	color: #c5a24c; /* gold */
+	/* white outline around the letters */
+	filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff);
+}
+
+
+/* Portrait screens (phones, tablets held upright): a 'cover' crop would only show
+   the plain middle of the landscape photo, so show the whole photo across the
+   width at the top and bottom, blended with matching pink in between. */
+@media screen and (max-aspect-ratio: 1/1) {
+	body {
+		background:
+			var(--bg-photo) center top / 100% auto no-repeat,
+			var(--bg-photo) center bottom / 100% auto no-repeat,
+			linear-gradient(to bottom, #eb9699 30%, #f4a9ad 70%);
+		background-attachment: scroll; /* 'fixed' zooms/blurs on iPhone */
+		min-height: 100vh;
+	}
+}
+
+/* Mobile: back button pinned top-right, vertically centred on the title row
+   (title row height = cat height + padding; the button is 44px tall) */
+@media screen and (max-width: 50.75em) {
+	.btn-back {
+		position: fixed;
+		z-index: 1001; /* above the header (z-index 1000), so taps reach the button */
+		top: calc(var(--header-pad) + var(--title-pad) + var(--title-fs) * var(--cat-h) / 2 - 22px);
+		right: 20px;
+		bottom: auto;
+		margin: 0;
+	}
+}
+
+@media screen and (max-width: 26em) {
+	.btn-back {
+		right: 15px;
+	}
+}
+
+/* Back button: gold with a white stroke, matching the Catmandu title */
+.btn-back {
+	color: #d4a017;
+	font-weight: 700;
+	/* white outline around the arrow, drawn behind it so the gold stays visible */
+	text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff, 1px 1px #fff, -1px -1px #fff, 1px -1px #fff, -1px 1px #fff;
+	box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #fff; /* white line outside and inside the gold border */
+}
+
+.btn-back:hover,
+.btn-back:focus {
+	color: #b8860b;
+}
+
+/* Cat GIF next to the title */
+.title-cat {
+	height: calc(var(--cat-h) * 1em);
+	width: auto;
+	margin: 0;
+	-webkit-flex-shrink: 0;
+	flex-shrink: 0; /* never squash the logo sideways */
+}
+
+/* Desktop: title + logo centred. (Phones/tablets keep them on the left, next to the back button.) */
+@media screen and (min-width: 50.8125em) {
+	.codrops-header {
+		-webkit-justify-content: center;
+		justify-content: center;
+		padding-left: 1em;
+		padding-right: 1em; /* equal sides so it's truly centred */
+	}
+}
+
+/* White outline on all gold text (opened day text, hover title, links on hover).
+   Sized in em so big headings get a thicker outline than body text. */
+.content__block,
+.title,
+a:hover,
+a:focus {
+	text-shadow:
+		max(1px, 0.04em) 0 #fff, min(-1px, -0.04em) 0 #fff, 0 max(1px, 0.04em) #fff, 0 min(-1px, -0.04em) #fff,
+		max(1px, 0.03em) max(1px, 0.03em) #fff, min(-1px, -0.03em) min(-1px, -0.03em) #fff,
+		max(1px, 0.03em) min(-1px, -0.03em) #fff, min(-1px, -0.03em) max(1px, 0.03em) #fff; /* at least 1px on small text */
+}
+
+/* ===================== Catmandu: "Which cat are you today?" ===================== */
+
+/* Boxes for future days: keep their pattern, just dimmed, with a grey number */
+.cube--locked .cube__side {
+	filter: grayscale(0.6) brightness(0.92);
+}
+.cube--locked .cube__number {
+	color: #9a9a9a;
+}
+.cube--locked {
+	cursor: not-allowed;
+}
+/* Days already played: gold number tab */
+.cube--done .cube__number {
+	background: #c5a24c;
+	color: #fff;
+}
+
+/* The opened day scrolls if the card is taller than the screen,
+   and stays centred when it fits (auto margins instead of justify-content: center). */
+.js .content__block {
+	-webkit-justify-content: flex-start;
+	justify-content: flex-start;
+	overflow-x: hidden;
+	overflow-y: auto;
+	padding-top: 1em; /* this area already starts below the header */
+	padding-bottom: 2em;
+}
+.js .content__block > :first-child { margin-top: auto; }
+.js .content__block > :last-child { margin-bottom: auto; }
+.content__block:not(.content__block--current) { pointer-events: none; }
+
+/* The question / result card */
+.js .content__description.quiz {
+	font-family: 'Roboto Condensed', sans-serif;
+	font-size: 1.1rem;
+	color: #1c2d3f;
+	text-shadow: none;
+	background: rgba(255, 255, 255, 0.92);
+	border: 3px solid #c5a24c;
+	border-radius: 18px;
+	box-shadow: 0 10px 30px rgba(28, 45, 63, 0.25);
+	padding: 1.25em 1.5em 1.5em;
+	margin: 1.25em 0 0.75em 4vw;
+	max-width: 36em;
+	-webkit-user-select: none;
+	user-select: none;
+}
+.js .content__meta { text-shadow: none; color: #fff; }
+
+.quiz__kicker {
+	margin: 0 0 0.35em;
+	font-size: 0.8em;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #cc0019;
+	font-weight: 700;
+}
+.quiz__question {
+	margin: 0 0 0.8em;
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-weight: 400;
+	font-size: 1.6em;
+	line-height: 1.15;
+	color: #1c2d3f;
+}
+.quiz__answers {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.6em;
+}
+.quiz__answer {
+	font: inherit;
+	font-size: 1em;
+	text-align: left;
+	color: #1c2d3f;
+	background: #fff;
+	border: 2px solid #e4d3a0;
+	border-radius: 12px;
+	padding: 0.75em 0.9em;
+	min-height: 3.2em;
+	cursor: pointer;
+	transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.quiz__answer:hover,
+.quiz__answer:focus {
+	outline: none;
+	border-color: #c5a24c;
+	background: #fbf5e3;
+	transform: translateY(-2px);
+}
+
+/* Result */
+.quiz__result {
+	display: flex;
+	align-items: center;
+	gap: 1.1em;
+	margin: 0.4em 0 0.8em;
+}
+.quiz__cat {
+	margin: 0;
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-weight: 400;
+	font-size: 2.4em;
+	line-height: 1;
+	color: #c5a24c;
+	text-shadow: 1px 1px 0 #1c2d3f33;
+}
+.quiz__cat-title {
+	margin: 0.15em 0 0.4em;
+	font-weight: 700;
+	color: #cc0019;
+}
+.quiz__line {
+	margin: 0;
+	font-style: italic;
+}
+.quiz__about {
+	margin: 0 0 0.9em;
+}
+.catpic {
+	flex: none;
+	width: 6.5em;
+	height: 6.5em;
+	border-radius: 50%;
+	overflow: hidden;
+	border: 4px solid #c5a24c;
+	background: #1c2d3f;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.catpic img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.catpic__initial {
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-size: 3em;
+	color: #c5a24c;
+}
+.catpic--big { width: 8.5em; height: 8.5em; }
+.catpic--big .catpic__initial { font-size: 4em; }
+
+.quiz__sofar,
+.quiz__final {
+	border-top: 2px dashed #e4d3a0;
+	padding-top: 0.8em;
+}
+.quiz__final .quiz__cat { font-size: 3em; }
+.quiz__bars { margin: 0.3em 0 0.6em; }
+.quiz__bar {
+	display: grid;
+	grid-template-columns: 6.5em 1fr 2.8em;
+	align-items: center;
+	gap: 0.6em;
+	margin: 0.3em 0;
+	font-size: 0.95em;
+}
+.quiz__bar-track {
+	height: 0.7em;
+	border-radius: 1em;
+	background: #f1e7c8;
+	overflow: hidden;
+}
+.quiz__bar-fill {
+	display: block;
+	height: 100%;
+	border-radius: 1em;
+	background: linear-gradient(90deg, #cc0019, #c5a24c);
+}
+.quiz__bar-pct { text-align: right; font-weight: 700; }
+.quiz__hint,
+.quiz__thanks {
+	margin: 0.4em 0 0;
+	font-size: 0.9em;
+	color: #55606b;
+}
+
+/* Phones and tablets: card full width, answers stacked */
+@media screen and (max-width: 50.75em) {
+	.js .content__block {
+		padding: 0.5em 1em 2em;
+	}
+	.js .content__title { font-size: 2.6rem; }
+	.js .content__description.quiz {
+		margin: 0.8em 0 0.5em;
+		padding: 1em 1.1em 1.2em;
+		font-size: 1rem;
+		max-width: none;
+	}
+	.quiz__answers { grid-template-columns: 1fr; }
+	.quiz__question { font-size: 1.4em; }
+	.catpic { width: 5em; height: 5em; }
+	.catpic--big { width: 6.5em; height: 6.5em; }
+	.quiz__cat { font-size: 2em; }
+}
+
+/* Opened day: title, card and date centred on the screen (desktop and mobile) */
+.js .content__block {
+	width: 100%;
+	padding-left: 5vw;
+	padding-right: 5vw;
+	-webkit-align-items: center;
+	align-items: center;
+	text-align: center;
+}
+.js .content__description.quiz {
+	width: 100%;
+	max-width: 36em;
+	margin-left: auto;
+	margin-right: auto;
+}
+.js .content__meta {
+	padding: 0;
+}
+.quiz__kicker,
+.quiz__question,
+.quiz__answer {
+	text-align: center;
+}
+.quiz__result,
+.quiz__about,
+.quiz__bars {
+	text-align: left;
+}
+.quiz__hint,
+.quiz__thanks {
+	text-align: center;
+}
+
+@media screen and (max-width: 50.75em) {
+	.js .content__block {
+		padding-left: 1em;
+		padding-right: 1em;
+	}
+}
+
+/* Day titles ("Advent Begins" etc.), the hover title over the boxes and the date:
+   same font as the Catmandu title, Christmas green, no white stroke. */
+.js .content__title,
+.title,
+.js .content__meta {
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-weight: 400;
+	color: #617228;
+}
+.js .content__title,
+.js .content__title *,
+.title,
+.title *,
+.js .content__meta {
+	text-shadow: none;
+}
+.title::before {
+	color: #617228; /* day number in front of the hover title */
+}
+.js .content__meta::before {
+	content: none; /* no dash before the date */
+}
+
+/* ===================== Catmandu intro (rules, then the cats) ===================== */
+.intro-active .cubes,
+.intro-active .title {
+	visibility: hidden; /* boxes stay hidden until "Begin" */
+}
+.intro {
+	position: absolute;
+	z-index: 200;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	padding: 1em 1em 2em;
+}
+.intro__card {
+	margin: auto; /* centred, and scrolls when taller than the screen */
+	width: 100%;
+	max-width: 36em;
+	font-family: 'Roboto Condensed', sans-serif;
+	font-size: 1.1rem;
+	color: #1c2d3f;
+	text-align: center;
+	background: rgba(255, 255, 255, 0.92);
+	border: 3px solid #c5a24c;
+	border-radius: 18px;
+	box-shadow: 0 10px 30px rgba(28, 45, 63, 0.25);
+	padding: 1.25em 1.5em 1.5em;
+}
+.intro__title {
+	margin: 0 0 0.7em;
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-weight: 400;
+	font-size: 2em;
+	line-height: 1.1;
+	color: #617228;
+}
+.intro__rules {
+	list-style: none;
+	margin: 0 0 1.2em;
+	padding: 0;
+	text-align: left;
+}
+.intro__rules li {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.7em;
+	padding: 0.55em 0;
+	border-bottom: 2px dashed #f1e7c8;
+}
+.intro__rules li:last-child { border-bottom: 0; }
+.intro__icon {
+	flex: none;
+	width: 1.6em;
+	font-size: 1.2em;
+	line-height: 1.1;
+	text-align: center;
+}
+.intro__cats {
+	text-align: left;
+	margin: 0 0 1.2em;
+}
+.intro__cat {
+	display: flex;
+	align-items: center;
+	gap: 0.9em;
+	padding: 0.6em 0;
+	border-bottom: 2px dashed #f1e7c8;
+}
+.intro__cat:last-child { border-bottom: 0; }
+.catpic--small {
+	width: 3.6em;
+	height: 3.6em;
+	border-width: 3px;
+}
+.catpic--small .catpic__initial { font-size: 1.8em; }
+.intro__cat-head { margin: 0 0 0.15em; }
+.intro__cat-name {
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-size: 1.35em;
+	color: #c5a24c;
+	margin-right: 0.4em;
+}
+.intro__cat-title {
+	font-weight: 700;
+	color: #cc0019;
+	white-space: nowrap;
+}
+.intro__cat-about {
+	margin: 0;
+	font-size: 0.95em;
+	line-height: 1.35;
+}
+.intro__nav {
+	display: flex;
+	justify-content: center;
+	gap: 0.8em;
+}
+.intro__btn {
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-size: 1.3em;
+	color: #fff;
+	background: #617228;
+	border: 0;
+	border-radius: 999px;
+	padding: 0.5em 2.2em;
+	cursor: pointer;
+	box-shadow: 0 4px 0 #46521c;
+	transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.intro__btn:hover,
+.intro__btn:focus {
+	outline: none;
+	background: #6e8130;
+	transform: translateY(-2px);
+	box-shadow: 0 6px 0 #46521c;
+}
+.intro__btn--ghost {
+	color: #617228;
+	background: #fff;
+	box-shadow: 0 0 0 2px #617228;
+}
+.intro__btn--ghost:hover,
+.intro__btn--ghost:focus {
+	background: #f4f6ec;
+	box-shadow: 0 0 0 2px #617228;
+}
+
+@media screen and (max-width: 50.75em) {
+	.intro { padding: 0.5em 1em 2em; }
+	.intro__card { font-size: 1rem; padding: 1em 1.1em 1.2em; }
+	.intro__title { font-size: 1.6em; }
+	.intro__cat { align-items: flex-start; }
+}
+
+/* Intro card never gets cut off: the card always fits the screen (rounded corners,
+   heading and buttons stay visible) and only the list inside it scrolls. */
+.intro {
+	overflow: hidden;
+}
+.intro__card {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;          /* allow the card to shrink to the screen height */
+	max-height: 100%;
+	overflow: hidden;
+}
+.intro__rules,
+.intro__cats {
+	min-height: 0;
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: #c5a24c transparent;
+	padding-right: 0.4em;
+	margin-right: -0.4em;   /* keep text aligned; the scrollbar sits in the padding */
+}
+.intro__card > .quiz__kicker,
+.intro__title,
+.intro__card > .intro__btn,
+.intro__nav {
+	flex: none;
+}
+.intro__card > .intro__btn {
+	align-self: center;
+}
+
+/* Gold line under the intro heading, separating it from the scrolling list */
+.intro__title {
+	padding-bottom: 0.45em;
+	margin-bottom: 0.3em;
+	border-bottom: 3px solid #c5a24c;
+}
+
+/* Cat avatar zoomed onto the face (see "face" in catmas-data.js) */
+.catpic { position: relative; }
+.catpic img.catpic__img--face {
+	position: absolute;
+	height: auto;
+	max-width: none;
+	object-fit: fill;
+}
+
+/* Before "Begin": the raw boxes stay hidden (they're built in the chosen language afterwards) */
+.intro-active .calendar {
+	visibility: hidden;
+}
+
+/* Language page */
+.intro__title--lang span { display: block; }
+.intro__title-sub {
+	margin-top: 0.15em;
+	font-size: 0.75em;
+	color: #c5a24c;
+}
+.intro__langs {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.8em;
+	margin: 0.6em 0 0.4em;
+}
+.intro__btn--lang {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45em;
+	min-width: 8.5em;
+	justify-content: center;
+}
+.intro__flag {
+	font-size: 1.1em;
+	line-height: 1;
+}
+
+/* Keep each word of a day title on one line */
+.content__word {
+	display: inline-block;
+	white-space: nowrap;
+	font-weight: inherit;
+}
+@media screen and (max-width: 50.75em) {
+	.js .content__title { font-size: 2.2rem; line-height: 1.05; }
+}
+@media screen and (max-width: 26em) {
+	.js .content__title { font-size: 1.9rem; }
+}
+
+/* SVG flags on the language buttons */
+.intro__flag {
+	display: inline-flex;
+	width: 1.5em;
+	height: 1em;
+	border-radius: 3px;
+	overflow: hidden;
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+.intro__flag svg {
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+
+/* Game title: name on the first line, the question on a second, smaller line */
+.title-text {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-start;
+	line-height: 1;
+}
+.title-sub {
+	margin-top: 0.3em;
+	font-size: 0.36em;
+	letter-spacing: 0.02em;
+	color: #617228; /* pine green, with the same white outline as the title */
+	white-space: nowrap;
+}
+
+/* The second line is never wider than "Jingle Paws": longer text (Greek) wraps instead of pushing the logo aside */
+.title-text { width: min-content; }
+.title-main { white-space: nowrap; }
+.title-sub { white-space: normal; line-height: 1.1; }
+
+/* Two little paw prints after the second title line (same green, same white outline) */
+.title-sub::after {
+	content: "";
+	display: inline-block;
+	width: 1.9em;
+	height: 1em;
+	margin-left: 0.35em;
+	vertical-align: -0.12em;
+	background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 24'%3E%3Cg fill='%23617228'%3E%3Cg transform='translate(0 4) rotate(-15 10 10)'%3E%3Cellipse cx='10' cy='14' rx='5' ry='4.2'/%3E%3Ccircle cx='4.2' cy='8.6' r='2'/%3E%3Ccircle cx='8' cy='5.2' r='2'/%3E%3Ccircle cx='12.4' cy='5.2' r='2'/%3E%3Ccircle cx='16' cy='8.6' r='2'/%3E%3C/g%3E%3Cg transform='translate(24 -2) rotate(15 10 10)'%3E%3Cellipse cx='10' cy='14' rx='5' ry='4.2'/%3E%3Ccircle cx='4.2' cy='8.6' r='2'/%3E%3Ccircle cx='8' cy='5.2' r='2'/%3E%3Ccircle cx='12.4' cy='5.2' r='2'/%3E%3Ccircle cx='16' cy='8.6' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Cat list: the name never breaks ("Μαμά Φώκια" stays on one line) */
+.intro__cat-name { white-space: nowrap; }
+/* Phones: name on the first line, title ("Το Φάντασμα του Σπιτιού") on the second */
+@media screen and (max-width: 50.75em) {
+	.intro__cat-name,
+	.intro__cat-title {
+		display: block;
+		margin-right: 0;
+	}
+	.intro__cat-title {
+		white-space: normal;
+		margin-top: 0.1em;
+	}
+}
