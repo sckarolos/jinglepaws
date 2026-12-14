@@ -1555,3 +1555,68 @@ a:focus {
 @media screen and (max-width: 50.75em) {
 	.quiz__nav--days .quiz__nav-result { grid-column: 1 / -1; justify-self: center; padding-left: 2em; padding-right: 2em; }
 }
+
+/* Hover title over the tiles ("6 Board Games"): white outline so it stands out on the photo */
+.title,
+.title *,
+.title::before {
+	text-shadow:
+		0.045em 0 #fff, -0.045em 0 #fff, 0 0.045em #fff, 0 -0.045em #fff,
+		0.032em 0.032em #fff, -0.032em -0.032em #fff, 0.032em -0.032em #fff, -0.032em 0.032em #fff;
+}
+
+/* Day title above the card ("Στολίζουμε!"): a bit smaller, with a white outline */
+.js .content__title {
+	font-size: clamp(2.4rem, 4.6vw, 4.6rem);
+}
+.js .content__title,
+.js .content__title * {
+	text-shadow:
+		0.04em 0 #fff, -0.04em 0 #fff, 0 0.04em #fff, 0 -0.04em #fff,
+		0.028em 0.028em #fff, -0.028em -0.028em #fff, 0.028em -0.028em #fff, -0.028em 0.028em #fff;
+}
+@media screen and (max-width: 50.75em) {
+	.js .content__title { font-size: 1.95rem; }
+}
+@media screen and (max-width: 26em) {
+	.js .content__title { font-size: 1.7rem; }
+}
+
+/* Questions with 3 answers: the last one is centred under the other two (no empty gap) */
+.quiz__answer:last-child:nth-child(odd) {
+	grid-column: 1 / -1;
+	justify-self: center;
+	width: calc(50% - 0.3em);
+}
+@media screen and (max-width: 50.75em) {
+	.quiz__answer:last-child:nth-child(odd) { width: 100%; }
+}
+
+/* The intro video fills the same spot as the picture did */
+video.intro__hero {
+	background: #1c2d3f;
+	object-position: center center;
+}
+
+/* End-of-game video above the reveal */
+.final__video {
+	display: block;
+	width: 100%;
+	max-height: 42vh;
+	margin: 0 auto 1em;
+	object-fit: cover;
+	background: #1c2d3f;
+	border: 4px solid #fff;
+	border-radius: 14px;
+	box-shadow: 0 0 0 3px #c5a24c, 0 8px 20px rgba(28, 45, 63, 0.25);
+}
+@media screen and (max-width: 50.75em) {
+	.final__video { max-height: 32vh; }
+}
+
+/* Final page: hide the day/round title and date so the reveal reads as its own page */
+.content__block.is-final .content__title,
+.content__block.is-final .content__meta {
+	display: none;
+}
+.quiz > .final:first-child { border-top: 0; margin-top: 0; padding-top: 0; }

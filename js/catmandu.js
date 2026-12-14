@@ -14,7 +14,8 @@
 	var STORE_KEY = 'catmandu.v1';
 	var LANG_KEY = 'catmandu.lang';
 	var MODE_KEY = 'catmandu.mode';    // 'advent' (31 days) or 'quick' (10 questions)
-	var QUICK_KEY = 'catmandu.quick';  // the quick game's questions and answers
+	var QUICK_KEY = 'catmandu.quick2'; // the quick game's rounds and answers (v2: 2 questions per round)
+	var QUICK_PER_ROUND = 2;
 	var QUICK_COUNT = 10;
 	var TOTAL_DAYS = CATMAS_DAYS.length;
 
@@ -28,15 +29,17 @@
 			navPrev: '← Previous day',
 			navNextShort: 'Next day →',
 			navList: 'Back to calendar',
-			navNextQ: 'Next question →',
-			navPrevQ: '← Previous question',
-			navListQ: 'Back to questions',
+			navNextQ: 'Next round →',
+			navPrevQ: '← Previous round',
+			navListQ: 'Back to rounds',
+			round: 'Round {n} of {t}',
+			roundQ: 'Question {n} of {t}',
 			hintAdvent: 'Tap a tile to play, starting from day 1. A new tile opens every day.',
 			album: 'Album',
 			resumeKicker: 'Welcome back',
 			resumeTitle: 'Continue your game?',
 			resumeAdvent: '{n} of {t} days played',
-			resumeQuick: '{n} of {t} questions answered',
+			resumeQuick: '{n} of {t} rounds played',
 			resumeContinue: 'Continue',
 			resumeNew: 'Start a new game',
 			resumeNote: 'A new game clears your answers for the game you choose, once you press Begin.',
@@ -50,32 +53,32 @@
 			albumBack: '← Album',
 			close: 'Close',
 			photoDay: 'Unlocked on December {n}',
-			photoQuestion: 'Unlocked with question {n}',
-			albumEmptyQuick: 'Answer a question to unlock your first photo.',
-			hintQuick: 'Tap the tiles to answer, starting from 1. Answer all 10 to find out which cat you are.',
+			photoQuestion: 'Unlocked in round {n}',
+			albumEmptyQuick: 'Finish a round to unlock your first photo.',
+			hintQuick: 'Tap the tiles to play, starting from 1. Each round has 2 questions. Finish all 10 to find out which cat you are.',
 			modeKicker: 'Choose your game',
 			modeTitle: 'How do you want to play?',
 			modeAdvent: 'Advent calendar',
 			modeAdventText: '31 days of December, 3 questions a day. Your cat is revealed on December 31.',
 			modeQuick: 'Quick game',
-			modeQuickText: '10 questions, play right now. Find out your cat in a couple of minutes.',
+			modeQuickText: '10 rounds of 2 questions, play right now. Find out your cat in a few minutes.',
 			quickRulesTitle: 'Which cat are you?',
 			quickRules: [
-				'Tap any of the 10 tiles to get a Christmas question.',
-				'Pick the answer that sounds most like you.',
-				'Each answer belongs to one of our 6 cats.',
-				'Answer all 10 to find out which cat you are.'
+				'Tap any of the 10 tiles to start a round.',
+				'Each round has 2 Christmas questions. Pick the answer that sounds most like you.',
+				'Every answer belongs to one of our 6 cats.',
+				'Finish all 10 rounds to find out which cat you are.'
 			],
-			answerIs: 'That answer is very...',
-			quickProgress: 'Your game so far ({n} of {t} answered)',
-			quickHint: 'Answer all 10 questions to find out which cat you are.',
-			seeResult: 'See my result',
-			quickAfter: 'After 10 questions, you are...',
-			statQs: 'questions answered',
+			answerIs: 'In this round you are...',
+			quickProgress: 'Your game so far ({n} of {t} rounds)',
+			quickHint: 'Finish all 10 rounds to find out which cat you are.',
+			seeResult: 'Show results',
+			quickAfter: 'After 10 rounds, you are...',
+			statQs: 'rounds played',
 			statAnswersAs: 'answers as {name}',
-			glanceQuick: 'Your answers at a glance',
+			glanceQuick: 'Your rounds at a glance',
 			playAgain: 'Play again',
-			youAnswered: 'You answered like {name}',
+			youAnswered: 'You were {name}',
 			welcome: 'Welcome',
 			howTo: 'How to play',
 			rulesTitle: 'Which cat are you today?',
@@ -91,6 +94,9 @@
 			meetTitle: 'Which one will you be?',
 			back: 'Back',
 			begin: 'Begin',
+			next: 'Next',
+			readyKicker: 'Almost there',
+			readyTitle: 'Are you ready?',
 			question: 'Question {n} of {t}',
 			today: 'Today you are...',
 			tonight: 'Tonight you are...',
@@ -121,16 +127,18 @@
 			navPrev: '← Προηγούμενη',
 			navNextShort: 'Επόμενη →',
 			navList: 'Πίσω στο ημερολόγιο',
-			navNextQ: 'Επόμενη ερώτηση →',
-			navPrevQ: '← Προηγούμενη',
-			navNextQShort: 'Επόμενη →',
-			navListQ: 'Πίσω στις ερωτήσεις',
+			navNextQ: 'Επόμενος γύρος →',
+			navPrevQ: '← Προηγούμενος',
+			navNextQShort: 'Επόμενος →',
+			navListQ: 'Πίσω',
+			round: 'Γύρος {n} από {t}',
+			roundQ: 'Ερώτηση {n} από {t}',
 			hintAdvent: 'Πάτησε έναν κύκλο για να παίξεις, ξεκινώντας από την 1η μέρα. Κάθε μέρα ανοίγει ένας καινούργιος.',
 			album: 'Άλμπουμ',
 			resumeKicker: 'Καλώς ήρθες ξανά',
 			resumeTitle: 'Συνεχίζεις το παιχνίδι σου;',
 			resumeAdvent: '{n} από {t} μέρες',
-			resumeQuick: '{n} από {t} ερωτήσεις',
+			resumeQuick: '{n} από {t} γύρους',
 			resumeContinue: 'Συνέχεια',
 			resumeNew: 'Νέο παιχνίδι',
 			resumeNote: 'Ένα νέο παιχνίδι σβήνει τις απαντήσεις του παιχνιδιού που θα διαλέξεις, μόλις πατήσεις Ξεκίνα.',
@@ -144,32 +152,32 @@
 			albumBack: '← Άλμπουμ',
 			close: 'Κλείσιμο',
 			photoDay: 'Ξεκλειδώθηκε στις {n} Δεκεμβρίου',
-			photoQuestion: 'Ξεκλειδώθηκε με την ερώτηση {n}',
-			albumEmptyQuick: 'Απάντησε σε μια ερώτηση για να ξεκλειδώσεις την πρώτη σου φωτογραφία.',
-			hintQuick: 'Πάτησε τους κύκλους για να απαντήσεις, ξεκινώντας από το 1. Απάντησε και στις 10 για να μάθεις ποια γάτα είσαι.',
+			photoQuestion: 'Ξεκλειδώθηκε στον γύρο {n}',
+			albumEmptyQuick: 'Τελείωσε έναν γύρο για να ξεκλειδώσεις την πρώτη σου φωτογραφία.',
+			hintQuick: 'Πάτησε τους κύκλους για να παίξεις, ξεκινώντας από το 1. Κάθε γύρος έχει 2 ερωτήσεις. Τελείωσε και τους 10 για να μάθεις ποια γάτα είσαι.',
 			modeKicker: 'Διάλεξε παιχνίδι',
 			modeTitle: 'Πώς θέλεις να παίξεις;',
 			modeAdvent: 'Ημερολόγιο Δεκεμβρίου',
 			modeAdventText: '31 μέρες του Δεκέμβρη, 3 ερωτήσεις τη μέρα. Η γάτα σου αποκαλύπτεται στις 31 Δεκεμβρίου.',
 			modeQuick: 'Γρήγορο παιχνίδι',
-			modeQuickText: '10 ερωτήσεις, παίζεις αμέσως. Μάθε ποια γάτα είσαι σε λίγα λεπτά.',
+			modeQuickText: '10 γύροι με 2 ερωτήσεις, παίζεις αμέσως. Μάθε ποια γάτα είσαι σε λίγα λεπτά.',
 			quickRulesTitle: 'Ποια γάτα είσαι;',
 			quickRules: [
-				'Πάτησε όποιον από τους 10 κύκλους θέλεις για μια χριστουγεννιάτικη ερώτηση.',
-				'Διάλεξε την απάντηση που σου μοιάζει περισσότερο.',
+				'Πάτησε όποιον από τους 10 κύκλους θέλεις για να ξεκινήσεις έναν γύρο.',
+				'Κάθε γύρος έχει 2 χριστουγεννιάτικες ερωτήσεις. Διάλεξε την απάντηση που σου μοιάζει περισσότερο.',
 				'Κάθε απάντηση ανήκει σε μία από τις 6 γάτες μας.',
-				'Απάντησε και στις 10 για να μάθεις ποια γάτα είσαι.'
+				'Τελείωσε και τους 10 γύρους για να μάθεις ποια γάτα είσαι.'
 			],
-			answerIs: 'Αυτή η απάντηση είναι πολύ...',
-			quickProgress: 'Το παιχνίδι σου μέχρι τώρα ({n} από {t} απαντήσεις)',
-			quickHint: 'Απάντησε και στις 10 ερωτήσεις για να μάθεις ποια γάτα είσαι.',
-			seeResult: 'Δες το αποτέλεσμα',
-			quickAfter: 'Μετά από 10 ερωτήσεις, είσαι...',
-			statQs: 'ερωτήσεις',
+			answerIs: 'Σε αυτόν τον γύρο είσαι...',
+			quickProgress: 'Το παιχνίδι σου μέχρι τώρα ({n} από {t} γύρους)',
+			quickHint: 'Τελείωσε και τους 10 γύρους για να μάθεις ποια γάτα είσαι.',
+			seeResult: 'Δες τα αποτελέσματα',
+			quickAfter: 'Μετά από 10 γύρους, είσαι...',
+			statQs: 'γύροι',
 			statAnswersAs: 'απαντήσεις ως {name}',
-			glanceQuick: 'Οι απαντήσεις σου με μια ματιά',
+			glanceQuick: 'Οι γύροι σου με μια ματιά',
 			playAgain: 'Παίξε ξανά',
-			youAnswered: 'Απάντησες σαν: {name}',
+			youAnswered: 'Ήσουν: {name}',
 			welcome: 'Καλώς ήρθες',
 			howTo: 'Πώς παίζεται',
 			rulesTitle: 'Ποια γάτα είσαι σήμερα;',
@@ -185,6 +193,9 @@
 			meetTitle: 'Ποια θα είσαι εσύ;',
 			back: 'Πίσω',
 			begin: 'Ξεκίνα',
+			next: 'Επόμενο',
+			readyKicker: 'Σχεδόν εκεί',
+			readyTitle: 'Έτοιμος / Έτοιμη;',
 			question: 'Ερώτηση {n} από {t}',
 			today: 'Σήμερα είσαι...',
 			tonight: 'Απόψε είσαι...',
@@ -317,21 +328,34 @@
 	function isQuick() { return mode === 'quick'; }
 	function count() { return isQuick() ? QUICK_COUNT : TOTAL_DAYS; } // how many tiles
 
-	// Quick game: 10 random questions, each from a different day; saved so a refresh keeps them.
+	// Quick game: 10 rounds, each with 2 random questions from one day (a different day per round).
+	// Saved so a refresh keeps them.
+	function shuffle(a) {
+		for( var i = a.length - 1; i > 0; --i ) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; }
+		return a;
+	}
 	function newQuickGame() {
 		var days = [];
 		for( var d = 1; d <= TOTAL_DAYS; ++d ) days.push(d);
-		for( var i = days.length - 1; i > 0; --i ) { var j = Math.floor(Math.random() * (i + 1)), x = days[i]; days[i] = days[j]; days[j] = x; }
+		shuffle(days);
 		return {
-			qs: days.slice(0, QUICK_COUNT).map(function(day) { return [day, Math.floor(Math.random() * CATMAS_DAYS[day - 1].q.length)]; }),
-			answers: {},
-			photos: {}   // question number -> photo id
+			qs: days.slice(0, QUICK_COUNT).map(function(day) {   // [day, first question, second question]
+				var idx = shuffle(CATMAS_DAYS[day - 1].q.map(function(q, i) { return i; })).slice(0, QUICK_PER_ROUND);
+				return [day].concat(idx);
+			}),
+			answers: {},  // round -> that round's cat
+			picks: {},    // round -> every answer given in it (all of them count in the final result)
+			photos: {}    // round -> photo id
 		};
 	}
 	function loadQuick() {
 		try {
 			var q = JSON.parse(localStorage.getItem(QUICK_KEY));
-			if( q && q.qs && q.qs.length === QUICK_COUNT && q.answers ) { q.photos = q.photos || {}; return q; }
+			if( q && q.qs && q.qs.length === QUICK_COUNT && q.qs[0].length === QUICK_PER_ROUND + 1 && q.answers ) {
+				q.photos = q.photos || {};
+				q.picks = q.picks || {};
+				return q;
+			}
 		} catch(e) {}
 		return newQuickGame();
 	}
@@ -341,8 +365,9 @@
 	if( /[?&]reset\b/.test(window.location.search) ) {
 		try { localStorage.removeItem(QUICK_KEY); } catch(e) {}
 	}
+	try { localStorage.removeItem('catmandu.quick'); } catch(e) {}  // the old 1-question-per-tile format
 	var quick = loadQuick();
-	Object.keys(quick.answers).forEach(function(n) { if( !isCat(quick.answers[n]) ) delete quick.answers[n]; });
+	Object.keys(quick.answers).forEach(function(n) { if( !isCat(quick.answers[n]) ) { delete quick.answers[n]; delete quick.picks[n]; } });
 	// Questions answered before the album existed get their photos now (like advent days do).
 	Object.keys(quick.answers).map(Number).sort(function(a, b) { return a - b; }).forEach(function(n) {
 		if( quick.photos[n] && photoById(quick.photos[n]) ) return;
@@ -388,7 +413,7 @@
 		var points = {}, wins = {}, total = 0;
 		CATMAS_ORDER.forEach(function(k) { points[k] = 0; wins[k] = 0; });
 		// quick game: every answer is its own little "day"
-		var entries = isQuick() ? Object.keys(quick.answers).reduce(function(o, n) { var c = quick.answers[n]; o[n] = { answers: [c], cat: c }; return o; }, {}) : state.days;
+		var entries = isQuick() ? Object.keys(quick.answers).reduce(function(o, n) { var c = quick.answers[n]; o[n] = { answers: (quick.picks[n] || [c]).filter(isCat), cat: c }; return o; }, {}) : state.days;
 		Object.keys(entries).forEach(function(d) {
 			var e = entries[d];
 			e.answers.forEach(function(c) { if( c in points ) { points[c]++; total++; } });
@@ -463,7 +488,7 @@
 		var key = result(day), cat = catText(key);
 		box.innerHTML = '';
 		box.appendChild(el('p', 'quiz__kicker', day === TOTAL_DAYS ? t('tonight') : t('today')));
-		var card = el('div', 'quiz__result' + (day === TOTAL_DAYS ? ' quiz__result--tonight' : ''));
+		var card = el('div', 'quiz__result');
 		card.appendChild(catPic(key));
 		var txt = el('div', 'quiz__result-text');
 		txt.appendChild(el('h4', 'quiz__cat', cat.name));
@@ -472,22 +497,43 @@
 		card.appendChild(txt);
 		box.appendChild(card);
 
+		setFinalPage(box, false);
 		var scores = monthScores();
-		if( day === TOTAL_DAYS ) {
-			box.appendChild(unlockSection(day));
-			box.appendChild(finale(scores));
-			pawConfetti();
+		box.appendChild(el('p', 'quiz__about', cat.about));
+		var so = el('div', 'quiz__sofar');
+		so.appendChild(el('p', 'quiz__kicker', t('soFar', { n: scores.daysPlayed, t: TOTAL_DAYS })));
+		so.appendChild(monthBars(scores, 3));
+		if( day < TOTAL_DAYS ) so.appendChild(el('p', 'quiz__hint', t('hint')));
+		box.appendChild(so);
+		box.appendChild(unlockSection(day));
+		box.appendChild(resultNav(day, box));
+	}
+
+	// The final page (both games): the day/round title is hidden so it reads as its own page.
+	function setFinalPage(box, on) {
+		var c = box.closest ? box.closest('.content__block') : null;
+		if( c ) {
+			c.classList.toggle('is-final', on);
+			if( on ) c.scrollTop = 0;
 		}
-		else {
-			box.appendChild(el('p', 'quiz__about', cat.about));
-			var so = el('div', 'quiz__sofar');
-			so.appendChild(el('p', 'quiz__kicker', t('soFar', { n: scores.daysPlayed, t: TOTAL_DAYS })));
-			so.appendChild(monthBars(scores, 3));
-			so.appendChild(el('p', 'quiz__hint', t('hint')));
-			box.appendChild(so);
-			box.appendChild(unlockSection(day));
-		}
-		box.appendChild(resultNav(day));
+	}
+
+	// Advent calendar: the big reveal after December 31.
+	function showAdventFinal(box) {
+		box.innerHTML = '';
+		setFinalPage(box, true);
+		box.appendChild(finale(monthScores()));
+		pawConfetti();
+		var row = el('div', 'quiz__nav');
+		var back = el('button', 'intro__btn intro__btn--ghost', t('navBack'));
+		back.type = 'button';
+		back.addEventListener('click', function() { showResult(box, TOTAL_DAYS); });
+		row.appendChild(back);
+		var list = el('button', 'intro__btn intro__btn--ghost', t('navList'));
+		list.type = 'button';
+		list.addEventListener('click', function(ev) { if( nav && nav.back ) nav.back(ev); });
+		row.appendChild(list);
+		box.appendChild(row);
 	}
 
 	// "New photo unlocked!" with the day's photo and caption (tap to see it big in the album).
@@ -610,7 +656,7 @@
 		return back;
 	}
 	// Three ways on from a day's result: previous day, back to the list of days, next day.
-	function resultNav(day) {
+	function resultNav(day, box) {
 		var row = el('div', 'quiz__nav quiz__nav--days' + (day < TOTAL_DAYS ? '' : ' quiz__nav--no-next'));
 
 		var prev = el('button', 'intro__btn intro__btn--ghost quiz__nav-prev' + (day > 1 ? '' : ' is-disabled'), t('navPrev'));
@@ -632,6 +678,12 @@
 			next.addEventListener('click', function() { if( open && nav && nav.next ) nav.next(day + 1); });
 			row.appendChild(next);
 		}
+		else if( box ) {
+			var res = el('button', 'intro__btn quiz__nav-result', t('seeResult'));
+			res.type = 'button';
+			res.addEventListener('click', function() { showAdventFinal(box); });
+			row.appendChild(res);
+		}
 		return row;
 	}
 
@@ -640,6 +692,9 @@
 		var top = scores.ranked[0], topCat = catText(top), n = scores.daysPlayed;
 		var pct = function(k) { return scores.total ? Math.round(scores.points[k] / scores.total * 100) : 0; };
 		var fin = el('div', 'final');
+
+		// The end-of-game video (both games), silent and looping above the reveal
+		fin.appendChild(finalVideo());
 
 		// The reveal
 		fin.appendChild(el('p', 'final__kicker', t('finalKicker')));
@@ -674,7 +729,7 @@
 			var cell = el('div', 'final__day'), r = result(d);
 			if( r ) {
 				cell.appendChild(catPic(r, 'catpic--tiny'));
-				cell.title = (isQuick() ? t('question', { n: d, t: QUICK_COUNT }) : t('date', { n: d })) + ': ' + catText(r).name;
+				cell.title = (isQuick() ? t('round', { n: d, t: QUICK_COUNT }) : t('date', { n: d })) + ': ' + catText(r).name;
 			}
 			else {
 				cell.appendChild(el('span', 'final__day-empty', String(d)));
@@ -705,6 +760,28 @@
 		return fin;
 	}
 
+	// img/cats/finalscene.mp4: only created (and downloaded) when a game ends.
+	function finalVideo() {
+		var v = el('video', 'final__video');
+		v.src = 'img/cats/finalscene.mp4';
+		v.muted = true;
+		v.loop = true;
+		v.playsInline = true;
+		v.setAttribute('muted', '');
+		v.setAttribute('playsinline', '');
+		v.setAttribute('aria-hidden', 'true');
+		var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if( !calm ) {
+			v.autoplay = true;
+			// start once it is on the page
+			setTimeout(function() { var p = v.play(); if( p && p.catch ) p.catch(function() {}); }, 0);
+		}
+		else {
+			v.preload = 'metadata'; // a still first frame for people who asked for less motion
+		}
+		return v;
+	}
+
 	// Gold and green paw prints raining down for a few seconds.
 	function pawConfetti() {
 		var layer = el('div', 'paw-confetti');
@@ -722,25 +799,32 @@
 	}
 
 	// ---------- quick game screens ----------
-	function showQuickQuestion(box, n, onDone) {
-		var src = quickSource(n), q = dayText(src[0]).q[src[1]];
+	function showQuickQuestion(box, n, onDone, step, given) {
+		step = step || 0;
+		given = given || [];
+		var src = quickSource(n), q = dayText(src[0]).q[src[1 + step]];
 		box.innerHTML = '';
-		box.appendChild(el('p', 'quiz__kicker', t('question', { n: n, t: QUICK_COUNT })));
+		box.appendChild(el('p', 'quiz__kicker', t('roundQ', { n: step + 1, t: QUICK_PER_ROUND })));
 		box.appendChild(el('h4', 'quiz__question', q[0]));
 		var list = el('div', 'quiz__answers');
 		Object.keys(q[1]).forEach(function(key) {
 			var b = el('button', 'quiz__answer', q[1][key]);
 			b.type = 'button';
 			b.addEventListener('click', function() {
-				quick.answers[n] = key;
+				var picks = given.concat(key);
+				if( step + 1 < QUICK_PER_ROUND ) {
+					showQuickQuestion(box, n, onDone, step + 1, picks);
+					return;
+				}
+				quick.picks[n] = picks;
+				quick.answers[n] = dayWinner(picks);
 				var pid = pickPhoto();
 				if( pid ) quick.photos[n] = pid;
 				justUnlocked = n;
 				saveQuick();
 				updateAlbumButton();
 				if( onDone ) onDone(key);
-				if( quickDone() ) showQuickFinal(box, n);
-				else showQuickResult(box, n);
+				showQuickResult(box, n);
 			});
 			list.appendChild(b);
 		});
@@ -755,6 +839,7 @@
 	function showQuickResult(box, n) {
 		var key = result(n), cat = catText(key), scores = monthScores();
 		box.innerHTML = '';
+		setFinalPage(box, false);
 		box.appendChild(el('p', 'quiz__kicker', t('answerIs')));
 		var card = el('div', 'quiz__result');
 		card.appendChild(catPic(key));
@@ -793,19 +878,22 @@
 			btn('quiz__nav-next', lang === 'el' ? t('navNextQShort') : t('navNextQ'), function() { if( nav && nav.next ) nav.next(n + 1); });
 		}
 		if( quickDone() ) {
-			btn('quiz__nav-result', t('seeResult'), function() { showQuickFinal(box); });
+			btn('quiz__nav-result', t('seeResult'), function() { showQuickFinal(box, n); });
 		}
 		return row;
 	}
 
 	// All 10 answered: the big reveal, plus "Play again" (a new set of 10 questions).
-	function showQuickFinal(box, lastN) {
+	function showQuickFinal(box, fromN) {
 		box.innerHTML = '';
-		if( lastN && justUnlocked === lastN ) box.appendChild(unlockSection(lastN));
+		setFinalPage(box, true);
 		box.appendChild(finale(monthScores()));
 		pawConfetti();
 		var row = el('div', 'quiz__nav');
-		row.appendChild(backButton());
+		var back = el('button', 'intro__btn intro__btn--ghost', t('navBack'));
+		back.type = 'button';
+		back.addEventListener('click', function() { showQuickResult(box, fromN || QUICK_COUNT); });
+		row.appendChild(back);
 		var again = el('button', 'intro__btn', t('playAgain'));
 		again.type = 'button';
 		again.addEventListener('click', function() {
@@ -815,8 +903,6 @@
 		});
 		row.appendChild(again);
 		box.appendChild(row);
-		var c = box.closest ? box.closest('.content__block') : null;
-		if( c ) c.scrollTop = 0;
 	}
 
 	function showQuestion(box, day, step, answers, onDone) {
@@ -859,6 +945,7 @@
 	function render(box, day, onDone, navigation) {
 		nav = navigation || null;
 		box.classList.add('quiz');
+		setFinalPage(box, false);
 		if( isQuick() ) {
 			if( result(day) ) showQuickResult(box, day);
 			else showQuickQuestion(box, day, onDone);
@@ -896,7 +983,7 @@
 			var day = i + 1, block = el('div', 'content__block');
 			block.appendChild(titleEl(tileTitle(day)));
 			block.appendChild(el('div', 'content__description'));
-			block.appendChild(el('p', 'content__meta', isQuick() ? t('question', { n: day, t: QUICK_COUNT }) : t('date', { n: day })));
+			block.appendChild(el('p', 'content__meta', isQuick() ? t('round', { n: day, t: QUICK_COUNT }) : t('date', { n: day })));
 			contentEl.insertBefore(block, anchor);
 			if( cubes[i] ) cubes[i].setAttribute('data-title', previewTitle(day));
 		}
@@ -970,9 +1057,31 @@
 		}
 
 		// The starting page shows the picture of the cats around the tree at the top of the card.
-		var hero = el('img', 'intro__hero');
-		hero.src = 'img/intro.jpg'; // compressed copy of img/intro.png
-		hero.alt = '';
+		// A short silent video that loops (muted, so phones allow it to play by itself).
+		var hero = el('video', 'intro__hero');
+		hero.src = 'img/cats/gang.mp4';
+		hero.muted = true;
+		hero.loop = true;
+		hero.autoplay = true;
+		hero.playsInline = true;
+		hero.setAttribute('muted', '');
+		hero.setAttribute('playsinline', '');
+		hero.setAttribute('aria-hidden', 'true');
+		var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		function playHero(v) {
+			if( calm ) return; // people who asked for less motion see a still first frame
+			var p = (v || hero).play();
+			if( p && p.catch ) p.catch(function() {});
+		}
+		var readyVideo = el('video', 'intro__hero');
+		readyVideo.src = 'img/cats/pritsosxezei.mp4';
+		readyVideo.muted = true;
+		readyVideo.loop = true;
+		readyVideo.playsInline = true;
+		readyVideo.preload = 'auto';
+		readyVideo.setAttribute('muted', '');
+		readyVideo.setAttribute('playsinline', '');
+		readyVideo.setAttribute('aria-hidden', 'true');
 		function setHero(on) {
 			card.classList.toggle('intro__card--hero', on);
 		}
@@ -981,6 +1090,7 @@
 			setHero(true);
 			card.innerHTML = '';
 			card.appendChild(hero);
+			playHero();
 			card.appendChild(el('p', 'quiz__kicker', 'Welcome · Καλώς ήρθες'));
 			var title = el('h2', 'intro__title intro__title--lang');
 			title.appendChild(el('span', '', 'Choose your language'));
@@ -1053,6 +1163,7 @@
 		}
 
 		function showCats() {
+			setHero(false);
 			card.innerHTML = '';
 			card.appendChild(el('p', 'quiz__kicker', t('meet')));
 			card.appendChild(el('h2', 'intro__title', t('meetTitle')));
@@ -1072,6 +1183,23 @@
 			card.appendChild(list);
 			var nav = el('div', 'intro__nav');
 			var back = button(t('back'), showRules);
+			back.className += ' intro__btn--ghost';
+			nav.appendChild(back);
+			nav.appendChild(button(t('next'), showReady));
+			card.appendChild(nav);
+			wrap.scrollTop = 0;
+		}
+
+		// Last step: "Are you ready?" with Pritsos's video, then Begin.
+		function showReady() {
+			setHero(true);
+			card.innerHTML = '';
+			card.appendChild(readyVideo);
+			playHero(readyVideo);
+			card.appendChild(el('p', 'quiz__kicker', t('readyKicker')));
+			card.appendChild(el('h2', 'intro__title', t('readyTitle')));
+			var nav = el('div', 'intro__nav');
+			var back = button(t('back'), showCats);
 			back.className += ' intro__btn--ghost';
 			nav.appendChild(back);
 			nav.appendChild(button(t('begin'), function() {
@@ -1101,6 +1229,7 @@
 			setHero(true);
 			card.innerHTML = '';
 			card.appendChild(hero);
+			playHero();
 			card.appendChild(el('p', 'quiz__kicker', t('resumeKicker')));
 			card.appendChild(el('h2', 'intro__title', t('resumeTitle')));
 			var done = isQuick() ? quickAnswered() : Object.keys(state.days).length,
