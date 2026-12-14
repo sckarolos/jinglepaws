@@ -25,6 +25,7 @@
 		en: {
 			tagline: 'Cat Family Game',
 			navBack: '← Back',
+			soundBtn: 'Sound and music on / off',
 			navNext: 'Next day →',
 			navPrev: '← Previous day',
 			navNextShort: 'Next day →',
@@ -45,6 +46,7 @@
 			resumeNote: 'A new game clears your answers for the game you choose, once you press Begin.',
 			albumKicker: 'Your photo album',
 			albumCount: '{n} of {t} photos unlocked',
+			albumPage: 'Page {n} of {t}',
 			albumEmpty: "Answer a day's questions to unlock your first photo.",
 			unlockedNew: 'New photo unlocked!',
 			unlockedDay: 'Your photo from this day',
@@ -123,6 +125,7 @@
 		el: {
 			tagline: 'Ένα παιχνίδι της γατίσιας οικογένειας',
 			navBack: '← Πίσω',
+			soundBtn: 'Ήχος και μουσική ναι / όχι',
 			navNext: 'Επόμενη μέρα →',
 			navPrev: '← Προηγούμενη',
 			navNextShort: 'Επόμενη →',
@@ -144,6 +147,7 @@
 			resumeNote: 'Ένα νέο παιχνίδι σβήνει τις απαντήσεις του παιχνιδιού που θα διαλέξεις, μόλις πατήσεις Ξεκίνα.',
 			albumKicker: 'Το άλμπουμ σου',
 			albumCount: '{n} από {t} φωτογραφίες',
+			albumPage: 'Σελίδα {n} από {t}',
 			albumEmpty: 'Απάντησε στις ερωτήσεις μιας μέρας για να ξεκλειδώσεις την πρώτη σου φωτογραφία.',
 			unlockedNew: 'Νέα φωτογραφία!',
 			unlockedDay: 'Η φωτογραφία αυτής της μέρας',
@@ -234,6 +238,7 @@
 		document.documentElement.lang = lang;
 		var sub = document.querySelector('.title-sub');
 		if( sub ) sub.textContent = TEXT[lang].tagline;
+		if( soundControls.refresh ) soundControls.refresh();
 	}
 
 	function t(key, vals) {
@@ -301,11 +306,18 @@
 			.map(function(d) { return { photo: photoById(photoIdFor(d)), day: d }; })
 			.filter(function(u) { return !!u.photo; });
 	}
-	function pickPhoto() { // a random photo that isn't unlocked yet (null when all are)
-		var have = {};
-		unlockedPhotos().forEach(function(u) { have[u.photo.id] = true; });
+	// A photo for a newly finished day/round: one not unlocked yet if there is one; once every photo
+	// has been unlocked, a random repeat (avoiding the most recent one) so every day still gets a photo.
+	function pickPhoto() {
+		if( !PHOTOS.length ) return null;
+		var got = unlockedPhotos(), have = {};
+		got.forEach(function(u) { have[u.photo.id] = true; });
 		var left = PHOTOS.filter(function(p) { return !have[p.id]; });
-		return left.length ? left[Math.floor(Math.random() * left.length)].id : null;
+		if( !left.length ) {
+			var last = got.length ? got[got.length - 1].photo.id : null;
+			left = PHOTOS.length > 1 ? PHOTOS.filter(function(p) { return p.id !== last; }) : PHOTOS;
+		}
+		return left[Math.floor(Math.random() * left.length)].id;
 	}
 	function photoCaption(p) {
 		return (lang === 'el' && window.CATMAS_EL && CATMAS_EL.photos && CATMAS_EL.photos[p.id]) || p.caption;
@@ -374,6 +386,7 @@
 		var have = {};
 		Object.keys(quick.photos).forEach(function(k) { have[quick.photos[k]] = true; });
 		var left = PHOTOS.filter(function(p) { return !have[p.id]; });
+		if( !left.length ) left = PHOTOS;  // all used: repeats are fine
 		if( left.length ) quick.photos[n] = left[Math.floor(Math.random() * left.length)].id;
 		else delete quick.photos[n];
 	});
@@ -423,6 +436,29 @@
 			return (points[b] - points[a]) || (wins[b] - wins[a]);
 		});
 		return { points: points, wins: wins, total: total, ranked: ranked, daysPlayed: Object.keys(entries).length };
+	}
+
+	// ---------- sounds (js/sounds.js) ----------
+	function sound(name) { if( window.JPSound ) JPSound.play(name); }
+
+	// One 🔊/🔇 button in the top-right corner: all sounds and the background music together.
+	function soundControls() {
+		if( !window.JPSound || document.querySelector('.sound-controls') ) return;
+		var box = el('div', 'sound-controls');
+		var snd = el('button', 'sound-btn');
+		snd.type = 'button';
+		function refresh() {
+			snd.textContent = JPSound.isOn() ? '🔊' : '🔇';
+			snd.setAttribute('aria-label', t('soundBtn'));
+			snd.title = t('soundBtn');
+			snd.setAttribute('aria-pressed', JPSound.isOn() ? 'true' : 'false');
+			snd.classList.toggle('is-off', !JPSound.isOn());
+		}
+		snd.addEventListener('click', function() { JPSound.setOn(!JPSound.isOn()); refresh(); sound('pop'); });
+		box.appendChild(snd);
+		document.body.appendChild(box);
+		refresh();
+		soundControls.refresh = refresh;
 	}
 
 	// ---------- drawing ----------
@@ -520,6 +556,7 @@
 
 	// Advent calendar: the big reveal after December 31.
 	function showAdventFinal(box) {
+		sound('fanfare');
 		box.innerHTML = '';
 		setFinalPage(box, true);
 		box.appendChild(finale(monthScores()));
@@ -540,6 +577,7 @@
 	function unlockSection(day) {
 		var sec = el('div', 'quiz__unlock'), p = photoById(photoIdFor(day));
 		var isNew = justUnlocked === day;
+		if( isNew && photoIdFor(day) ) setTimeout(function() { sound('shutter'); }, 1100);
 		if( isNew ) justUnlocked = null;
 		if( !p ) {
 			sec.appendChild(el('p', 'quiz__kicker', '\uD83D\uDCF8 ' + t('unlockedAll')));
@@ -549,7 +587,7 @@
 		var fig = el('button', 'quiz__unlock-photo' + (isNew ? ' is-new' : ''));
 		fig.type = 'button';
 		fig.appendChild(photoImg(p));
-		fig.addEventListener('click', function() { openAlbum(p.id); });
+		fig.addEventListener('click', function() { openAlbum(day); });
 		sec.appendChild(fig);
 		sec.appendChild(el('p', 'quiz__unlock-caption', photoCaption(p)));
 		sec.appendChild(el('p', 'quiz__hint', t('tapBigger')));
@@ -568,15 +606,20 @@
 	// ---------- the album window ----------
 	var albumBtn = null;
 	function updateAlbumButton() {
-		if( albumBtn ) albumBtn.textContent = '\uD83D\uDCF8 ' + t('album') + ' ' + unlockedPhotos().length + '/' + PHOTOS.length;
+		if( albumBtn ) albumBtn.textContent = '📸 ' + t('album') + ' ' + unlockedPhotos().length + '/' + count();
 	}
 
-	function openAlbum(showId) {
+
+	// The album: one slot per day (advent calendar, 31) or per round (quick game, 10), shown in pages.
+	// showDay: open straight on the photo of that day / round.
+	function openAlbum(showDay) {
 		var old = document.querySelector('.album');
 		if( old ) old.parentNode.removeChild(old);
 		var overlay = el('div', 'album'), card = el('div', 'album__card');
 		overlay.appendChild(card);
 		document.body.appendChild(overlay);
+
+		var page = 0;  // the page of the grid being shown
 
 		function close() {
 			if( overlay.parentNode ) overlay.parentNode.removeChild(overlay);
@@ -588,41 +631,71 @@
 		document.addEventListener('keydown', onKey, true);
 		overlay.addEventListener('click', function(ev) { if( ev.target === overlay ) close(); });
 
+		function perPage() {  // 10 on wider screens (5 x 2), 9 on phones (3 x 3)
+			return (window.matchMedia && window.matchMedia('(max-width: 50.75em)').matches) ? 9 : 10;
+		}
+		function button(cls, label, fn, off) {
+			var b = el('button', cls, label);
+			b.type = 'button';
+			if( off ) { b.disabled = true; b.className += ' is-disabled'; }
+			b.addEventListener('click', fn);
+			return b;
+		}
+
 		function header() {
-			var x = el('button', 'album__close', '\u00D7');
-			x.type = 'button';
-			x.setAttribute('aria-label', t('close'));
-			x.addEventListener('click', close);
-			card.appendChild(x);
+			card.appendChild(button('album__close', '×', close));
+			card.lastChild.setAttribute('aria-label', t('close'));
 			var got = unlockedPhotos();
 			card.appendChild(el('p', 'quiz__kicker', t('albumKicker')));
-			card.appendChild(el('h2', 'intro__title', t('albumCount', { n: got.length, t: PHOTOS.length })));
+			card.appendChild(el('h2', 'intro__title', t('albumCount', { n: got.length, t: count() })));
 			return got;
 		}
 
 		function showGrid() {
 			card.innerHTML = '';
-			var got = header(), have = {};
+			var got = header(), byDay = {};
+			got.forEach(function(u) { byDay[u.day] = u; });
+			var size = perPage(), pages = Math.max(1, Math.ceil(count() / size));
+			page = Math.max(0, Math.min(page, pages - 1));
+
 			var grid = el('div', 'album__grid');
-			got.forEach(function(u) {
-				have[u.photo.id] = true;
-				var b = el('button', 'album__item');
-				b.type = 'button';
-				b.appendChild(photoImg(u.photo));
-				b.appendChild(el('span', 'album__item-day', String(u.day)));
-				b.addEventListener('click', function() { showPhoto(u); });
-				grid.appendChild(b);
-			});
-			PHOTOS.filter(function(p) { return !have[p.id]; }).forEach(function() {
-				grid.appendChild(el('div', 'album__item album__item--locked', '\uD83D\uDD12'));
-			});
+			for( var d = page * size + 1; d <= Math.min(count(), (page + 1) * size); ++d ) {
+				(function(u, day) {
+					if( u ) {
+						var b = el('button', 'album__item');
+						b.type = 'button';
+						b.appendChild(photoImg(u.photo));
+						b.appendChild(el('span', 'album__item-day', String(day)));
+						b.addEventListener('click', function() { showPhoto(u); });
+						grid.appendChild(b);
+					}
+					else {
+						var slot = el('div', 'album__item album__item--locked');
+						slot.appendChild(el('span', 'album__lock', '🔒'));
+						slot.appendChild(el('span', 'album__item-day album__item-day--locked', String(day)));
+						grid.appendChild(slot);
+					}
+				})(byDay[d], d);
+			}
 			card.appendChild(grid);
+
+			if( pages > 1 ) {
+				var pager = el('div', 'album__pager');
+				pager.appendChild(button('album__page-btn', '‹', function() { page--; showGrid(); }, page === 0));
+				pager.appendChild(el('span', 'album__page-text', t('albumPage', { n: page + 1, t: pages })));
+				pager.appendChild(button('album__page-btn', '›', function() { page++; showGrid(); }, page === pages - 1));
+				card.appendChild(pager);
+			}
 			if( !got.length ) card.appendChild(el('p', 'quiz__hint', isQuick() ? t('albumEmptyQuick') : t('albumEmpty')));
 		}
 
 		function showPhoto(u) {
 			card.innerHTML = '';
-			header();
+			var got = header();
+			page = Math.floor((u.day - 1) / perPage());  // "← Album" returns to the page this photo is on
+			var i = 0;
+			got.forEach(function(g, k) { if( g.day === u.day ) i = k; });
+
 			var view = el('div', 'album__view');
 			view.appendChild(photoImg(u.photo, 'album__big'));
 			var cat = catText(u.photo.cat);
@@ -633,16 +706,17 @@
 			view.appendChild(el('p', 'album__caption', photoCaption(u.photo)));
 			view.appendChild(el('p', 'quiz__hint', isQuick() ? t('photoQuestion', { n: u.day }) : t('photoDay', { n: u.day })));
 			card.appendChild(view);
-			var nav = el('div', 'quiz__nav');
-			var back = el('button', 'intro__btn intro__btn--ghost', t('albumBack'));
-			back.type = 'button';
-			back.addEventListener('click', showGrid);
-			nav.appendChild(back);
+
+			// ‹ previous photo · ← Album · next photo ›
+			var nav = el('div', 'quiz__nav album__view-nav');
+			nav.appendChild(button('album__page-btn', '‹', function() { showPhoto(got[i - 1]); }, i === 0));
+			nav.appendChild(button('intro__btn intro__btn--ghost', t('albumBack'), showGrid));
+			nav.appendChild(button('album__page-btn', '›', function() { showPhoto(got[i + 1]); }, i === got.length - 1));
 			card.appendChild(nav);
 		}
 
 		var start = null;
-		if( showId ) unlockedPhotos().forEach(function(u) { if( u.photo.id === showId ) start = u; });
+		if( showDay ) unlockedPhotos().forEach(function(u) { if( u.day === showDay ) start = u; });
 		if( start ) showPhoto(start); else showGrid();
 	}
 
@@ -694,7 +768,8 @@
 		var fin = el('div', 'final');
 
 		// The end-of-game video (both games), silent and looping above the reveal
-		fin.appendChild(finalVideo());
+		var fv = finalVideo();
+		fin.appendChild(fv);
 
 		// The reveal
 		fin.appendChild(el('p', 'final__kicker', t('finalKicker')));
@@ -811,6 +886,7 @@
 			var b = el('button', 'quiz__answer', q[1][key]);
 			b.type = 'button';
 			b.addEventListener('click', function() {
+				sound('pop');
 				var picks = given.concat(key);
 				if( step + 1 < QUICK_PER_ROUND ) {
 					showQuickQuestion(box, n, onDone, step + 1, picks);
@@ -825,6 +901,7 @@
 				updateAlbumButton();
 				if( onDone ) onDone(key);
 				showQuickResult(box, n);
+				sound('chime');
 			});
 			list.appendChild(b);
 		});
@@ -885,6 +962,7 @@
 
 	// All 10 answered: the big reveal, plus "Play again" (a new set of 10 questions).
 	function showQuickFinal(box, fromN) {
+		sound('fanfare');
 		box.innerHTML = '';
 		setFinalPage(box, true);
 		box.appendChild(finale(monthScores()));
@@ -915,6 +993,7 @@
 			var b = el('button', 'quiz__answer', q[1][key]);
 			b.type = 'button';
 			b.addEventListener('click', function() {
+				sound('pop');
 				var next = answers.concat(key);
 				if( step + 1 < d.q.length ) {
 					showQuestion(box, day, step + 1, next, onDone);
@@ -926,6 +1005,7 @@
 					save();
 					updateAlbumButton();
 					showResult(box, day);
+					sound('chime');
 					if( onDone ) onDone(state.days[day].cat);
 				}
 			});
@@ -1052,7 +1132,7 @@
 		function button(label, fn) {
 			var b = el('button', 'intro__btn', label);
 			b.type = 'button';
-			b.addEventListener('click', fn);
+			b.addEventListener('click', function(ev) { sound('pop'); fn(ev); });
 			return b;
 		}
 
@@ -1127,7 +1207,7 @@
 				tx.appendChild(el('span', 'intro__mode-title', m[2]));
 				tx.appendChild(el('span', 'intro__mode-desc', m[3]));
 				b.appendChild(tx);
-				b.addEventListener('click', function() { setMode(m[0]); showRules(); });
+				b.addEventListener('click', function() { sound('pop'); setMode(m[0]); showRules(); });
 				modes.appendChild(b);
 			});
 			card.appendChild(modes);
@@ -1261,6 +1341,7 @@
 	}
 
 	applyLang();
+	soundControls();
 
 	window.Catmandu = {
 		intro: intro,

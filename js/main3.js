@@ -297,6 +297,7 @@
 		instance.clickFn = function(ev) {
 			// Locked (future) day: just say when it opens (phones have no hover, so show it on tap).
 			if( instance.isLocked && !self.isOpen ) {
+				if( window.JPSound ) JPSound.play('nope');
 				self._showPreviewTitle(instance.previewTitle, instance.number);
 				clearTimeout(self.lockedtimeout);
 				self.lockedtimeout = setTimeout(function() { if( !instance.isRotated ) self._hidePreviewTitle(); }, 1800);
@@ -306,6 +307,7 @@
 			if( !instance.isActive || self.isAnimating ) {
 				return false;
 			}
+			if( window.JPSound ) JPSound.play('tile');
 			self.isAnimating = true;
 			self.isOpen = true;
 			self.currentDayIdx = instance.number;

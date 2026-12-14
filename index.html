@@ -22,6 +22,12 @@
 		<![endif]--><script>document.documentElement.className = 'js';</script>
 	</head>
 	<body>
+		<!-- Loading screen: shown until the images, intro video and music have loaded (js/page-loader.js) -->
+		<div class="jp-page-loader" id="jp-page-loader">
+			<!-- From Uiverse.io by alexruix - https://uiverse.io/alexruix/white-cat-50
+			     MIT License, Copyright (c) alexruix (Alex Ruiz) -->
+			<div class="jp-loader" role="img" aria-label="Loading"></div>
+		</div>
 		<main>
 			<header class="codrops-header">
 				<div class="codrops-header__main">
@@ -73,7 +79,9 @@
 		<script src="js/textfx.js"></script>
 		<script src="js/catmas-data.js"></script>
 		<script src="js/catmas-data-el.js"></script>
+		<script src="js/sounds.js"></script>
 		<script src="js/catmandu.js"></script>
 		<script src="js/main3.js"></script>
+		<script src="js/page-loader.js"></script>
 	</body>
 </html>

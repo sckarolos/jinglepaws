@@ -1620,3 +1620,308 @@ video.intro__hero {
 	display: none;
 }
 .quiz > .final:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+
+/* ===================== Sound buttons ===================== */
+/* 🔊 all sounds and 🎵 music, top-right corner */
+.sound-controls {
+	position: fixed;
+	z-index: 1002;
+	top: 12px;
+	right: 12px;
+	display: flex;
+	gap: 8px;
+}
+.sound-btn {
+	width: 42px;
+	height: 42px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	font-size: 1.15rem;
+	line-height: 1;
+	background: #fff;
+	border: 2px solid #c5a24c;
+	border-radius: 50%;
+	box-shadow: 0 3px 10px rgba(28, 45, 63, 0.2);
+	cursor: pointer;
+}
+.sound-btn.is-off { opacity: 0.55; border-style: dashed; }
+.sound-btn:disabled { cursor: default; }
+.sound-btn:focus-visible { outline: 3px solid #617228; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+	.sound-btn:not(:disabled):hover { border-color: #617228; }
+}
+@media screen and (max-width: 26em) {
+	.sound-controls { top: 8px; right: 8px; gap: 6px; }
+	.sound-btn { width: 36px; height: 36px; font-size: 1rem; }
+}
+
+
+/* ===================== Header spacing + sound controls (v2) ===================== */
+/* Phones: room above the title and logo so they don't touch the top of the screen */
+@media screen and (max-width: 50.75em) {
+	:root { --header-pad: 20px; }
+	.codrops-header { padding-top: var(--header-pad); }
+}
+@media screen and (max-width: 26em) {
+	:root { --header-pad: 16px; }
+}
+
+/* 🔊 | 🎵 as one pill, fixed at the top-right and lined up with the Jingle Paws title row */
+.sound-controls {
+	top: calc(var(--header-pad) + var(--title-pad) + var(--title-fs) * var(--cat-h) / 2 - 25px);
+	right: 18px;
+	gap: 0;
+	padding: 3px;
+	background: #fff;
+	border: 2px solid #c5a24c;
+	border-radius: 999px;
+	box-shadow: 0 4px 14px rgba(28, 45, 63, 0.25);
+}
+.sound-btn {
+	width: 44px;
+	height: 40px;
+	border: 0;
+	border-radius: 999px;
+	box-shadow: none;
+	background: transparent;
+	font-size: 1.25rem;
+}
+.sound-btn + .sound-btn { border-left: 2px solid #f1e7c8; border-radius: 0 999px 999px 0; }
+.sound-btn.is-off { opacity: 0.45; border-style: solid; }
+@media (hover: hover) and (pointer: fine) {
+	.sound-btn:not(:disabled):hover { background: #f4f6ec; }
+}
+@media screen and (max-width: 26em) {
+	.sound-controls { right: 10px; top: calc(var(--header-pad) + var(--title-pad) + var(--title-fs) * var(--cat-h) / 2 - 22px); }
+	.sound-btn { width: 38px; height: 34px; font-size: 1.05rem; }
+}
+
+/* One round sound button (the music now follows it) */
+.sound-controls { padding: 3px; }
+.sound-btn { width: 42px; height: 42px; border-radius: 50%; }
+.sound-btn + .sound-btn { display: none; }
+@media screen and (max-width: 26em) {
+	.sound-btn { width: 36px; height: 36px; }
+}
+
+/* ===================== Loading screen ===================== */
+/* Full screen: the Christmas background photo with the loader in the middle (js/page-loader.js) */
+.jp-page-loader {
+	position: fixed;
+	inset: 0;
+	z-index: 8000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #f4a9ad var(--bg-photo, url(../img/3.jpg)) no-repeat center center;
+	background-size: cover;
+	transition: opacity 0.6s ease, visibility 0.6s;
+}
+.jp-page-loader.is-done {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+/* Portrait phones: the loading screen uses the same top-and-bottom photo layout as the page */
+@media screen and (max-aspect-ratio: 1/1) {
+	.jp-page-loader {
+		background:
+			var(--bg-photo, url(../img/3.jpg)) center top / 100% auto no-repeat,
+			var(--bg-photo, url(../img/3.jpg)) center bottom / 100% auto no-repeat,
+			linear-gradient(to bottom, #eb9699 30%, #f4a9ad 70%);
+	}
+}
+
+/* From Uiverse.io by alexruix - https://uiverse.io/alexruix/white-cat-50
+   MIT License, Copyright (c) alexruix (Alex Ruiz)
+   (class and animation names prefixed with "jp-" so they can't clash with the rest of the page) */
+.jp-loader {
+	width: 48px;
+	height: 48px;
+	margin: auto;
+	position: relative;
+}
+.jp-loader:before {
+	content: '';
+	width: 48px;
+	height: 5px;
+	background: #f0808050;
+	position: absolute;
+	top: 60px;
+	left: 0;
+	border-radius: 50%;
+	animation: jp-shadow324 0.5s linear infinite;
+}
+.jp-loader:after {
+	content: '';
+	width: 100%;
+	height: 100%;
+	background: #f08080;
+	position: absolute;
+	top: 0;
+	left: 0;
+	border-radius: 4px;
+	animation: jp-jump7456 0.5s linear infinite;
+}
+@keyframes jp-jump7456 {
+	15% { border-bottom-right-radius: 3px; }
+	25% { transform: translateY(9px) rotate(22.5deg); }
+	50% { transform: translateY(18px) scale(1, .9) rotate(45deg); border-bottom-right-radius: 40px; }
+	75% { transform: translateY(9px) rotate(67.5deg); }
+	100% { transform: translateY(0) rotate(90deg); }
+}
+@keyframes jp-shadow324 {
+	0%, 100% { transform: scale(1, 1); }
+	50% { transform: scale(1.2, 1); }
+}
+
+/* "Tap to start" on the loading screen (when the browser wants a tap before playing sound) */
+.jp-start-btn {
+	display: flex;
+	align-items: center;
+	gap: 0.8em;
+	padding: 0.7em 1.6em 0.7em 0.9em;
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	color: #fff;
+	background: #617228;
+	border: 3px solid #fff;
+	border-radius: 999px;
+	box-shadow: 0 6px 0 #46521c, 0 10px 26px rgba(28, 45, 63, 0.3);
+	cursor: pointer;
+	animation: jp-start-in 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both, jp-start-pulse 1.8s 0.6s ease-in-out infinite;
+}
+.jp-start-btn__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.2em;
+	height: 2.2em;
+	padding-left: 0.15em;
+	font-size: 1.2rem;
+	color: #617228;
+	background: #fff;
+	border-radius: 50%;
+}
+.jp-start-btn__text {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	line-height: 1.15;
+	font-size: 1.35rem;
+}
+.jp-start-btn__text span + span {
+	font-size: 0.8em;
+	color: #e9edd6;
+}
+.jp-start-btn:focus-visible { outline: 3px solid #c5a24c; outline-offset: 3px; }
+@keyframes jp-start-in {
+	from { transform: scale(0.6); opacity: 0; }
+	to { transform: scale(1); opacity: 1; }
+}
+@keyframes jp-start-pulse {
+	0%, 100% { box-shadow: 0 6px 0 #46521c, 0 10px 26px rgba(28, 45, 63, 0.3), 0 0 0 0 rgba(255, 255, 255, 0.6); }
+	50% { box-shadow: 0 6px 0 #46521c, 0 10px 26px rgba(28, 45, 63, 0.3), 0 0 0 14px rgba(255, 255, 255, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.jp-start-btn { animation: none; }
+}
+
+/* More space between the gold line under a heading and the buttons below it */
+.intro__title + .intro__nav,
+.intro__title + .intro__langs {
+	margin-top: 1.4em;
+}
+.intro__card--hero {
+	padding-bottom: 1.8em;
+}
+
+/* Phones: the video cards (language, welcome back, are you ready) are taller, with more room */
+@media screen and (max-width: 50.75em) {
+	.intro__card--hero {
+		padding-bottom: 1.8em;
+	}
+	.intro__card--hero .intro__hero {
+		height: min(38vh, 20em);
+		margin-bottom: 1.3em;
+	}
+	.intro__card--hero .quiz__kicker {
+		margin-bottom: 0.6em;
+	}
+	.intro__card--hero .intro__title {
+		font-size: 1.85em;
+		padding-bottom: 0.6em;
+		margin-bottom: 0.4em;
+	}
+	.intro__card--hero .intro__title + .intro__nav,
+	.intro__card--hero .intro__title + .intro__langs {
+		margin-top: 1.6em;
+	}
+}
+
+/* More space below the buttons at the bottom of the intro cards */
+.intro__card--hero { padding-bottom: 2.6em; }
+@media screen and (max-width: 50.75em) {
+	.intro__card--hero { padding-bottom: 2.4em; }
+}
+
+/* ===================== Album pages ===================== */
+/* 10 slots per page on wider screens (5 x 2), 9 on phones (3 x 3) */
+.album__grid { grid-template-columns: repeat(5, 1fr); }
+@media screen and (max-width: 50.75em) {
+	.album__grid { grid-template-columns: repeat(3, 1fr); }
+}
+/* Locked slots: a lock and the day / round number */
+.album__item--locked { position: relative; flex-direction: column; }
+.album__lock { font-size: 1.4em; line-height: 1; }
+.album__item-day--locked {
+	background: #fff;
+	color: #b9a87a;
+	border-color: #e4d3a0;
+}
+/* ‹ Page 2 of 4 › */
+.album__pager,
+.album__view-nav {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.8em;
+	margin-top: 0.6em;
+	flex: none;
+}
+.album__view-nav { border-top: 0; padding-top: 0.4em; }
+.album__page-text {
+	min-width: 8em;
+	font-weight: 700;
+	color: #617228;
+}
+.album__page-btn {
+	width: 2.4em;
+	height: 2.4em;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0 0 0.12em;
+	font-family: "Lilita One", "M PLUS Rounded 1c", sans-serif;
+	font-size: 1.3rem;
+	line-height: 1;
+	color: #fff;
+	background: #617228;
+	border: 0;
+	border-radius: 50%;
+	box-shadow: 0 3px 0 #46521c;
+	cursor: pointer;
+}
+.album__page-btn.is-disabled,
+.album__page-btn:disabled {
+	background: #e9e4d4;
+	color: #b3ab92;
+	box-shadow: none;
+	cursor: default;
+}
+.album__page-btn:focus-visible { outline: 3px solid #c5a24c; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+	.album__page-btn:not(:disabled):hover { background: #6e8130; }
+}
