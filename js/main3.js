@@ -84,48 +84,23 @@
 		this.cube = document.createElement('div');
 		this.cube.className = this.isLocked ? 'cube cube--locked' : (this.isActive ? 'cube' : 'cube cube--inactive');
 		if( this.options.done ) { this.cube.classList.add('cube--done'); }
-		this.cube.innerHTML = '<div class="cube__side cube__side--back"></div><div class="cube__side cube__side--left"></div><div class="cube__side cube__side--right"></div><div class="cube__side cube__side--bottom"></div><div class="cube__side cube__side--top"></div><div class="cube__side cube__side--front"><div class="cube__number">' + (this.number+1) + '</div></div>';
+		// Catmandu: a flat round tile (day number, or the photo of the cat you were that day).
+		Catmandu.fillTile(this.cube, this.number + 1);
 		this.currentTransform = {translateZ: 0, rotateX: 0, rotateY: 0};
 	};
 
 	Day.prototype._rotate = function(ev) {
+		// Tiles grow a little on hover (the original cubes flipped in 3D).
 		anime.remove(this.cube);
-
-		var dir = this._getDirection(ev),
-			type = ev.type.toLowerCase() === 'mouseenter' ? 1 : -1,
-			animationSettings = {
-				targets: this.cube,
-				duration: 500,
-				easing: 'easeOutQuart',
-				translateZ: type === 1 ? 100 : 0
-			};
-
-		switch(dir) {
-			case 0 : // from/to top
-				animationSettings.rotateX = type === 1 ? -180 : 0; 
-				animationSettings.rotateY = 0;
-				break; 
-			case 1 : // from/to right
-				animationSettings.rotateY = type === 1 ? -180 : 0; 
-				animationSettings.rotateX = 0;
-				break; 
-			case 2 : // from/to bottom
-				animationSettings.rotateX = type === 1 ? 180 : 0; 
-				animationSettings.rotateY = 0;
-				break; 
-			case 3 : // from/to left
-				animationSettings.rotateY = type === 1 ? 180 : 0; 
-				animationSettings.rotateX = 0;
-				break;
-		};
-
-		this.currentTransform = {
-			translateZ: animationSettings.translateZ, 
-			rotateX: animationSettings.rotateX, 
-			rotateY: animationSettings.rotateY
-		};
-
-		anime(animationSettings);
+		var grow = ev.type.toLowerCase() === 'mouseenter';
+		anime({
+			targets: this.cube,
+			duration: 350,
+			easing: 'easeOutBack',
+			scale: grow ? 1.12 : 1,
+			translateZ: 0
+		});
+		this.currentTransform = {translateZ: 0, rotateX: 0, rotateY: 0};
 	};
 
 	Day.prototype._setContentTitleFx = function(contentTitleEl) {
@@ -153,19 +128,6 @@
 				translateY: -350
 			}
 		};
-	};
-
-	// From: https://codepen.io/noeldelgado/pen/pGwFx?editors=0110 by Noel Delgado (@noeldelgado).
-	Day.prototype._getDirection = function(ev) {
-		var obj = this.cube.querySelector('.cube__side--front'),
-			w = obj.offsetWidth, 
-			h = obj.offsetHeight,
-			bcr = obj.getBoundingClientRect(),
-			x = (ev.pageX - (bcr.left + window.pageXOffset) - (w / 2) * (w > h ? (h / w) : 1)),
-			y = (ev.pageY - (bcr.top + window.pageYOffset) - (h / 2) * (h > w ? (w / h) : 1)),
-			d = Math.round( Math.atan2(y, x) / 1.57079633 + 5 ) % 4;
-
-		return d;
 	};
 
 	// The Calendar obj.
@@ -379,7 +341,7 @@
 				});
 			}
 		};
-		instance.cube.querySelector('.cube__side--front').addEventListener('mouseenter', instance.mouseenterFn);
+		instance.cube.addEventListener('mouseenter', instance.mouseenterFn);
 		instance.cube.addEventListener('mouseleave', instance.mouseleaveFn);
 		instance.cube.addEventListener('click', instance.clickFn);
 		instance.cube.addEventListener('mousedown', function() {
@@ -436,9 +398,13 @@
 
 		// Catmandu: today's questions (or the saved answer) go in the description area.
 		var dayNum = this.currentDayIdx + 1;
+		var self = this;
 		Catmandu.render(description, dayNum, function() {
-			day.cube.classList.add('cube--done');
+			Catmandu.fillTile(day.cube, dayNum); // the tile now shows the cat you were
 			day.previewTitle = Catmandu.previewTitle(dayNum);
+		}, {
+			back: function(ev) { self.backToCalendarFn(ev); },
+			next: function(n) { self._goToDay(n - 1); }
 		});
 
 		day.titlefx.hide();
@@ -471,6 +437,17 @@
 			opacity: [0,1],
 			translateX: [-200,0]
 		});
+	};
+
+	// "Next day" on a result: swap straight to another day without going back to the calendar.
+	Calendar.prototype._goToDay = function(idx) {
+		if( !this.isOpen || this.isAnimating || idx === this.currentDayIdx || !this.days[idx] || !this.days[idx].isActive ) {
+			return false;
+		}
+		this.days[this.currentDayIdx].titlefx.hide();
+		contents[this.currentDayIdx].classList.remove('content__block--current');
+		this.currentDayIdx = idx;
+		this._showContent(this.days[idx]);
 	};
 
 	Calendar.prototype._hideContent = function() {

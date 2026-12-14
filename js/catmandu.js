@@ -10,8 +10,12 @@
 ;(function(window) {
 	'use strict';
 
+	var SHARE_URL = 'https://sckarolos.github.io/jinglepaws'; // link used by "Share my cat"
 	var STORE_KEY = 'catmandu.v1';
 	var LANG_KEY = 'catmandu.lang';
+	var MODE_KEY = 'catmandu.mode';    // 'advent' (31 days) or 'quick' (10 questions)
+	var QUICK_KEY = 'catmandu.quick';  // the quick game's questions and answers
+	var QUICK_COUNT = 10;
 	var TOTAL_DAYS = CATMAS_DAYS.length;
 
 	// ---------- language ----------
@@ -19,13 +23,66 @@
 	var TEXT = {
 		en: {
 			tagline: 'Cat Family Game',
+			navBack: '← Back',
+			navNext: 'Next day →',
+			navPrev: '← Previous day',
+			navNextShort: 'Next day →',
+			navList: 'Back to calendar',
+			navNextQ: 'Next question →',
+			navPrevQ: '← Previous question',
+			navListQ: 'Back to questions',
+			hintAdvent: 'Tap a tile to play, starting from day 1. A new tile opens every day.',
+			album: 'Album',
+			resumeKicker: 'Welcome back',
+			resumeTitle: 'Continue your game?',
+			resumeAdvent: '{n} of {t} days played',
+			resumeQuick: '{n} of {t} questions answered',
+			resumeContinue: 'Continue',
+			resumeNew: 'Start a new game',
+			resumeNote: 'A new game clears your answers for the game you choose, once you press Begin.',
+			albumKicker: 'Your photo album',
+			albumCount: '{n} of {t} photos unlocked',
+			albumEmpty: "Answer a day's questions to unlock your first photo.",
+			unlockedNew: 'New photo unlocked!',
+			unlockedDay: 'Your photo from this day',
+			unlockedAll: "You've unlocked every photo so far!",
+			tapBigger: 'Tap the photo to see it bigger, or find it any time in the Album.',
+			albumBack: '← Album',
+			close: 'Close',
+			photoDay: 'Unlocked on December {n}',
+			photoQuestion: 'Unlocked with question {n}',
+			albumEmptyQuick: 'Answer a question to unlock your first photo.',
+			hintQuick: 'Tap the tiles to answer, starting from 1. Answer all 10 to find out which cat you are.',
+			modeKicker: 'Choose your game',
+			modeTitle: 'How do you want to play?',
+			modeAdvent: 'Advent calendar',
+			modeAdventText: '31 days of December, 3 questions a day. Your cat is revealed on December 31.',
+			modeQuick: 'Quick game',
+			modeQuickText: '10 questions, play right now. Find out your cat in a couple of minutes.',
+			quickRulesTitle: 'Which cat are you?',
+			quickRules: [
+				'Tap any of the 10 tiles to get a Christmas question.',
+				'Pick the answer that sounds most like you.',
+				'Each answer belongs to one of our 6 cats.',
+				'Answer all 10 to find out which cat you are.'
+			],
+			answerIs: 'That answer is very...',
+			quickProgress: 'Your game so far ({n} of {t} answered)',
+			quickHint: 'Answer all 10 questions to find out which cat you are.',
+			seeResult: 'See my result',
+			quickAfter: 'After 10 questions, you are...',
+			statQs: 'questions answered',
+			statAnswersAs: 'answers as {name}',
+			glanceQuick: 'Your answers at a glance',
+			playAgain: 'Play again',
+			youAnswered: 'You answered like {name}',
 			welcome: 'Welcome',
 			howTo: 'How to play',
 			rulesTitle: 'Which cat are you today?',
 			rules: [
 				'A new box opens every day, from December 1 to December 31.',
 				'Each box asks 3 Christmas questions. Pick the answer that sounds most like you.',
-				'Your answers decide which of our 7 cats you are that day.',
+				'Your answers decide which of our 6 cats you are that day.',
 				'Missed a day? Earlier boxes stay open, so you can catch up.',
 				'On December 31, all your answers together reveal which cat you really are.'
 			],
@@ -37,24 +94,89 @@
 			question: 'Question {n} of {t}',
 			today: 'Today you are...',
 			tonight: 'Tonight you are...',
-			after1: 'After 1 day of Jingle Paws, your cat is...',
-			afterN: 'After {n} days of Jingle Paws, your cat is...',
+			after1: 'After 1 day of Jingle Paws, you are...',
+			afterN: 'After {n} days of Jingle Paws, you are...',
+			finalKicker: 'The results are in!',
+			second: 'Your second side: {name} ({pct}%)',
+			statPlayed: 'days played',
+			statWins: 'days as {name}',
+			statPct: 'of your answers',
+			glance: 'Your month at a glance',
+			allCats: 'All the cats in you',
+			share: 'Share my cat',
+			copied: 'Copied! Paste it anywhere.',
+			shareText: "I'm {name} ({title}) on Jingle Paws! Which cat are you?",
 			soFar: 'Your month so far ({n} of {t} days)',
 			hint: 'Come back every day. On December 31 you find out which cat you really are.',
-			thanks: 'Happy New Year from Tuco, Tertel, Pritsos, Zifio, Gkri, Mavro and Mum! 🐾',
+			thanks: 'Happy New Year from Tuco, Tertel, Pritsos, Zifio, Gkri and Mum! 🐾',
+			thanksQuick: 'Happy holidays from Tuco, Tertel, Pritsos, Zifio, Gkri and Mum! 🐾',
 			date: 'December {n}',
 			opens: 'Opens on December {n}',
 			youWere: 'You were {name}'
 		},
 		el: {
 			tagline: 'Ένα παιχνίδι της γατίσιας οικογένειας',
+			navBack: '← Πίσω',
+			navNext: 'Επόμενη μέρα →',
+			navPrev: '← Προηγούμενη',
+			navNextShort: 'Επόμενη →',
+			navList: 'Πίσω στο ημερολόγιο',
+			navNextQ: 'Επόμενη ερώτηση →',
+			navPrevQ: '← Προηγούμενη',
+			navNextQShort: 'Επόμενη →',
+			navListQ: 'Πίσω στις ερωτήσεις',
+			hintAdvent: 'Πάτησε έναν κύκλο για να παίξεις, ξεκινώντας από την 1η μέρα. Κάθε μέρα ανοίγει ένας καινούργιος.',
+			album: 'Άλμπουμ',
+			resumeKicker: 'Καλώς ήρθες ξανά',
+			resumeTitle: 'Συνεχίζεις το παιχνίδι σου;',
+			resumeAdvent: '{n} από {t} μέρες',
+			resumeQuick: '{n} από {t} ερωτήσεις',
+			resumeContinue: 'Συνέχεια',
+			resumeNew: 'Νέο παιχνίδι',
+			resumeNote: 'Ένα νέο παιχνίδι σβήνει τις απαντήσεις του παιχνιδιού που θα διαλέξεις, μόλις πατήσεις Ξεκίνα.',
+			albumKicker: 'Το άλμπουμ σου',
+			albumCount: '{n} από {t} φωτογραφίες',
+			albumEmpty: 'Απάντησε στις ερωτήσεις μιας μέρας για να ξεκλειδώσεις την πρώτη σου φωτογραφία.',
+			unlockedNew: 'Νέα φωτογραφία!',
+			unlockedDay: 'Η φωτογραφία αυτής της μέρας',
+			unlockedAll: 'Ξεκλείδωσες όλες τις φωτογραφίες!',
+			tapBigger: 'Πάτησε τη φωτογραφία για να τη δεις μεγαλύτερη, ή βρες τη στο Άλμπουμ.',
+			albumBack: '← Άλμπουμ',
+			close: 'Κλείσιμο',
+			photoDay: 'Ξεκλειδώθηκε στις {n} Δεκεμβρίου',
+			photoQuestion: 'Ξεκλειδώθηκε με την ερώτηση {n}',
+			albumEmptyQuick: 'Απάντησε σε μια ερώτηση για να ξεκλειδώσεις την πρώτη σου φωτογραφία.',
+			hintQuick: 'Πάτησε τους κύκλους για να απαντήσεις, ξεκινώντας από το 1. Απάντησε και στις 10 για να μάθεις ποια γάτα είσαι.',
+			modeKicker: 'Διάλεξε παιχνίδι',
+			modeTitle: 'Πώς θέλεις να παίξεις;',
+			modeAdvent: 'Ημερολόγιο Δεκεμβρίου',
+			modeAdventText: '31 μέρες του Δεκέμβρη, 3 ερωτήσεις τη μέρα. Η γάτα σου αποκαλύπτεται στις 31 Δεκεμβρίου.',
+			modeQuick: 'Γρήγορο παιχνίδι',
+			modeQuickText: '10 ερωτήσεις, παίζεις αμέσως. Μάθε ποια γάτα είσαι σε λίγα λεπτά.',
+			quickRulesTitle: 'Ποια γάτα είσαι;',
+			quickRules: [
+				'Πάτησε όποιον από τους 10 κύκλους θέλεις για μια χριστουγεννιάτικη ερώτηση.',
+				'Διάλεξε την απάντηση που σου μοιάζει περισσότερο.',
+				'Κάθε απάντηση ανήκει σε μία από τις 6 γάτες μας.',
+				'Απάντησε και στις 10 για να μάθεις ποια γάτα είσαι.'
+			],
+			answerIs: 'Αυτή η απάντηση είναι πολύ...',
+			quickProgress: 'Το παιχνίδι σου μέχρι τώρα ({n} από {t} απαντήσεις)',
+			quickHint: 'Απάντησε και στις 10 ερωτήσεις για να μάθεις ποια γάτα είσαι.',
+			seeResult: 'Δες το αποτέλεσμα',
+			quickAfter: 'Μετά από 10 ερωτήσεις, είσαι...',
+			statQs: 'ερωτήσεις',
+			statAnswersAs: 'απαντήσεις ως {name}',
+			glanceQuick: 'Οι απαντήσεις σου με μια ματιά',
+			playAgain: 'Παίξε ξανά',
+			youAnswered: 'Απάντησες σαν: {name}',
 			welcome: 'Καλώς ήρθες',
 			howTo: 'Πώς παίζεται',
 			rulesTitle: 'Ποια γάτα είσαι σήμερα;',
 			rules: [
 				'Κάθε μέρα ανοίγει ένα καινούργιο κουτί, από την 1η έως τις 31 Δεκεμβρίου.',
 				'Κάθε κουτί έχει 3 χριστουγεννιάτικες ερωτήσεις. Διάλεξε την απάντηση που σου μοιάζει περισσότερο.',
-				'Οι απαντήσεις σου δείχνουν ποια από τις 7 γάτες μας είσαι εκείνη τη μέρα.',
+				'Οι απαντήσεις σου δείχνουν ποια από τις 6 γάτες μας είσαι εκείνη τη μέρα.',
 				'Έχασες μια μέρα; Τα προηγούμενα κουτιά μένουν ανοιχτά, για να προλάβεις.',
 				'Στις 31 Δεκεμβρίου, όλες οι απαντήσεις σου μαζί δείχνουν ποια γάτα είσαι στ\' αλήθεια.'
 			],
@@ -66,11 +188,22 @@
 			question: 'Ερώτηση {n} από {t}',
 			today: 'Σήμερα είσαι...',
 			tonight: 'Απόψε είσαι...',
-			after1: 'Μετά από 1 μέρα Jingle Paws, η γάτα σου είναι...',
-			afterN: 'Μετά από {n} μέρες Jingle Paws, η γάτα σου είναι...',
+			after1: 'Μετά από 1 μέρα Jingle Paws, είσαι...',
+			afterN: 'Μετά από {n} μέρες Jingle Paws, είσαι...',
+			finalKicker: 'Τα αποτελέσματα βγήκαν!',
+			second: 'Η δεύτερη πλευρά σου: {name} ({pct}%)',
+			statPlayed: 'μέρες παιχνιδιού',
+			statWins: 'μέρες ως {name}',
+			statPct: 'των απαντήσεών σου',
+			glance: 'Ο μήνας σου με μια ματιά',
+			allCats: 'Όλες οι γάτες μέσα σου',
+			share: 'Μοιράσου τη γάτα σου',
+			copied: 'Αντιγράφηκε! Κάνε επικόλληση όπου θες.',
+			shareText: 'Είμαι {name} ({title}) στο Jingle Paws! Εσύ ποια γάτα είσαι;',
 			soFar: 'Ο μήνας σου μέχρι τώρα ({n} από {t} μέρες)',
 			hint: 'Έλα κάθε μέρα. Στις 31 Δεκεμβρίου θα μάθεις ποια γάτα είσαι στ\' αλήθεια.',
-			thanks: 'Καλή χρονιά από τον Τούκο, την Τέρτελ, τον Πρίτσο, τη Ζίφι, το Γκρίζο, το Μαύρο και τη Μαμά! 🐾',
+			thanks: 'Καλή χρονιά από τον Τούκο, την Τέρτελ, τον Πρίτσο, τη Ζίφι, το Γκρίζο και τη Μαμά! 🐾',
+			thanksQuick: 'Χρόνια πολλά από τον Τούκο, την Τέρτελ, τον Πρίτσο, τη Ζίφι, το Γκρίζο και τη Μαμά! 🐾',
 			date: '{n} Δεκεμβρίου',
 			opens: 'Ανοίγει στις {n} Δεκεμβρίου',
 			youWere: 'Ήσουν: {name}'
@@ -132,6 +265,98 @@
 	}
 	var state = load();
 
+	// Answers saved for a cat that is no longer in the game (e.g. Mavro) are dropped,
+	// and that day's cat is worked out again from the remaining answers.
+	function isCat(c) { return CATMAS_ORDER.indexOf(c) !== -1; }
+	Object.keys(state.days).forEach(function(d) {
+		var e = state.days[d], kept = (e.answers || []).filter(isCat);
+		if( !kept.length ) delete state.days[d];
+		else if( kept.length !== e.answers.length || !isCat(e.cat) ) state.days[d] = { answers: kept, cat: dayWinner(kept) };
+	});
+	save();
+
+	// ---------- photo album ----------
+	// Each finished advent day stores one photo id (state.days[d].photo).
+	var PHOTOS = window.CATMAS_PHOTOS || [];
+	function photoById(id) { for( var i = 0; i < PHOTOS.length; ++i ) if( PHOTOS[i].id === id ) return PHOTOS[i]; return null; }
+	// The photo unlocked by a tile: an advent day, or (quick game) a question.
+	function photoIdFor(n) {
+		if( isQuick() ) return quick && quick.photos ? quick.photos[n] : null;
+		return state.days[n] ? state.days[n].photo : null;
+	}
+	function unlockedPhotos() { // [{ photo, day }] for the current game, in tile order
+		var keys = isQuick() ? Object.keys((quick && quick.photos) || {}) : Object.keys(state.days);
+		return keys.map(Number).sort(function(a, b) { return a - b; })
+			.map(function(d) { return { photo: photoById(photoIdFor(d)), day: d }; })
+			.filter(function(u) { return !!u.photo; });
+	}
+	function pickPhoto() { // a random photo that isn't unlocked yet (null when all are)
+		var have = {};
+		unlockedPhotos().forEach(function(u) { have[u.photo.id] = true; });
+		var left = PHOTOS.filter(function(p) { return !have[p.id]; });
+		return left.length ? left[Math.floor(Math.random() * left.length)].id : null;
+	}
+	function photoCaption(p) {
+		return (lang === 'el' && window.CATMAS_EL && CATMAS_EL.photos && CATMAS_EL.photos[p.id]) || p.caption;
+	}
+	// Days finished before the album existed get their photos now.
+	Object.keys(state.days).map(Number).sort(function(a, b) { return a - b; }).forEach(function(d) {
+		var e = state.days[d];
+		if( !e.photo || !photoById(e.photo) ) { var id = pickPhoto(); if( id ) e.photo = id; else delete e.photo; }
+	});
+	save();
+	var justUnlocked = null; // the day whose photo was unlocked a moment ago
+
+	// ---------- game mode ----------
+	var mode = 'advent';
+	try { if( localStorage.getItem(MODE_KEY) === 'quick' ) mode = 'quick'; } catch(e) {}
+	function setMode(m) {
+		mode = (m === 'quick') ? 'quick' : 'advent';
+		try { localStorage.setItem(MODE_KEY, mode); } catch(e) {}
+	}
+	function isQuick() { return mode === 'quick'; }
+	function count() { return isQuick() ? QUICK_COUNT : TOTAL_DAYS; } // how many tiles
+
+	// Quick game: 10 random questions, each from a different day; saved so a refresh keeps them.
+	function newQuickGame() {
+		var days = [];
+		for( var d = 1; d <= TOTAL_DAYS; ++d ) days.push(d);
+		for( var i = days.length - 1; i > 0; --i ) { var j = Math.floor(Math.random() * (i + 1)), x = days[i]; days[i] = days[j]; days[j] = x; }
+		return {
+			qs: days.slice(0, QUICK_COUNT).map(function(day) { return [day, Math.floor(Math.random() * CATMAS_DAYS[day - 1].q.length)]; }),
+			answers: {},
+			photos: {}   // question number -> photo id
+		};
+	}
+	function loadQuick() {
+		try {
+			var q = JSON.parse(localStorage.getItem(QUICK_KEY));
+			if( q && q.qs && q.qs.length === QUICK_COUNT && q.answers ) { q.photos = q.photos || {}; return q; }
+		} catch(e) {}
+		return newQuickGame();
+	}
+	function saveQuick() {
+		try { localStorage.setItem(QUICK_KEY, JSON.stringify(quick)); } catch(e) {}
+	}
+	if( /[?&]reset\b/.test(window.location.search) ) {
+		try { localStorage.removeItem(QUICK_KEY); } catch(e) {}
+	}
+	var quick = loadQuick();
+	Object.keys(quick.answers).forEach(function(n) { if( !isCat(quick.answers[n]) ) delete quick.answers[n]; });
+	// Questions answered before the album existed get their photos now (like advent days do).
+	Object.keys(quick.answers).map(Number).sort(function(a, b) { return a - b; }).forEach(function(n) {
+		if( quick.photos[n] && photoById(quick.photos[n]) ) return;
+		var have = {};
+		Object.keys(quick.photos).forEach(function(k) { have[quick.photos[k]] = true; });
+		var left = PHOTOS.filter(function(p) { return !have[p.id]; });
+		if( left.length ) quick.photos[n] = left[Math.floor(Math.random() * left.length)].id;
+		else delete quick.photos[n];
+	});
+	saveQuick();
+	function quickAnswered() { return Object.keys(quick.answers).length; }
+	function quickDone() { return quickAnswered() >= QUICK_COUNT; }
+	function quickSource(n) { return quick.qs[n - 1]; }  // [day, question index]
+
 	// ---------- which days are open ----------
 	// December: days up to today. January: all. Any other month: none yet.
 	function today() {
@@ -142,8 +367,11 @@
 		if( now.getMonth() === 0 ) return TOTAL_DAYS;
 		return 0;
 	}
-	function isOpen(day) { return day <= today(); }
-	function result(day) { var d = state.days[day]; return d ? d.cat : null; }
+	function isOpen(day) { return isQuick() ? true : day <= today(); }
+	function result(day) {
+		if( isQuick() ) return quick.answers[day] || null;
+		var d = state.days[day]; return d ? d.cat : null;
+	}
 
 	// ---------- scoring ----------
 	// Today's cat: most picked of the 3 answers; a tie goes to the latest answer.
@@ -159,23 +387,32 @@
 	function monthScores() {
 		var points = {}, wins = {}, total = 0;
 		CATMAS_ORDER.forEach(function(k) { points[k] = 0; wins[k] = 0; });
-		Object.keys(state.days).forEach(function(d) {
-			var e = state.days[d];
+		// quick game: every answer is its own little "day"
+		var entries = isQuick() ? Object.keys(quick.answers).reduce(function(o, n) { var c = quick.answers[n]; o[n] = { answers: [c], cat: c }; return o; }, {}) : state.days;
+		Object.keys(entries).forEach(function(d) {
+			var e = entries[d];
 			e.answers.forEach(function(c) { if( c in points ) { points[c]++; total++; } });
 			if( e.cat in wins ) wins[e.cat]++;
 		});
 		var ranked = CATMAS_ORDER.slice().sort(function(a, b) {
 			return (points[b] - points[a]) || (wins[b] - wins[a]);
 		});
-		return { points: points, total: total, ranked: ranked, daysPlayed: Object.keys(state.days).length };
+		return { points: points, wins: wins, total: total, ranked: ranked, daysPlayed: Object.keys(entries).length };
 	}
 
 	// ---------- drawing ----------
 	function el(tag, cls, text) {
 		var e = document.createElement(tag);
 		if( cls ) e.className = cls;
-		if( text != null ) e.textContent = text;
+		if( text != null ) e.textContent = (cls && /\bquiz__kicker\b/.test(cls)) ? capsText(text) : text;
 		return e;
+	}
+
+	// Text shown in CAPITALS (the small red headings): Greek capitals don't take accents,
+	// so remove them (ά -> α, έ -> ε, ...). The two dots (ϊ, ϋ) stay, as Greek keeps those in capitals.
+	function capsText(text) {
+		if( !text.normalize ) return text;
+		return text.normalize('NFD').replace(/[\u0300\u0301\u0342]/g, '').normalize('NFC');
 	}
 
 	// Cat photo, or a round badge with the initial until the photo file exists.
@@ -203,12 +440,15 @@
 		return wrap;
 	}
 
-	function monthBars(scores, limit) {
-		var box = el('div', 'quiz__bars');
+	function monthBars(scores, limit, withPics) {
+		var box = el('div', 'quiz__bars' + (withPics ? ' quiz__bars--pics' : ''));
 		scores.ranked.slice(0, limit || CATMAS_ORDER.length).forEach(function(k) {
 			var pct = scores.total ? Math.round(scores.points[k] / scores.total * 100) : 0;
 			var row = el('div', 'quiz__bar');
-			row.appendChild(el('span', 'quiz__bar-name', catText(k).name));
+			var name = el('span', 'quiz__bar-name');
+			if( withPics ) name.appendChild(catPic(k, 'catpic--tiny'));
+			name.appendChild(el('span', '', catText(k).name));
+			row.appendChild(name);
 			var track = el('span', 'quiz__bar-track'), fill = el('span', 'quiz__bar-fill');
 			fill.style.width = pct + '%';
 			track.appendChild(fill);
@@ -223,7 +463,7 @@
 		var key = result(day), cat = catText(key);
 		box.innerHTML = '';
 		box.appendChild(el('p', 'quiz__kicker', day === TOTAL_DAYS ? t('tonight') : t('today')));
-		var card = el('div', 'quiz__result');
+		var card = el('div', 'quiz__result' + (day === TOTAL_DAYS ? ' quiz__result--tonight' : ''));
 		card.appendChild(catPic(key));
 		var txt = el('div', 'quiz__result-text');
 		txt.appendChild(el('h4', 'quiz__cat', cat.name));
@@ -234,21 +474,9 @@
 
 		var scores = monthScores();
 		if( day === TOTAL_DAYS ) {
-			// The big reveal: the whole month.
-			var top = scores.ranked[0], topCat = catText(top);
-			var fin = el('div', 'quiz__final');
-			fin.appendChild(el('p', 'quiz__kicker', scores.daysPlayed === 1 ? t('after1') : t('afterN', { n: scores.daysPlayed })));
-			var card2 = el('div', 'quiz__result quiz__result--big');
-			card2.appendChild(catPic(top, 'catpic--big'));
-			var t2 = el('div', 'quiz__result-text');
-			t2.appendChild(el('h4', 'quiz__cat', topCat.name + '!'));
-			t2.appendChild(el('p', 'quiz__cat-title', topCat.title));
-			t2.appendChild(el('p', 'quiz__about', topCat.about));
-			card2.appendChild(t2);
-			fin.appendChild(card2);
-			fin.appendChild(monthBars(scores));
-			fin.appendChild(el('p', 'quiz__thanks', t('thanks')));
-			box.appendChild(fin);
+			box.appendChild(unlockSection(day));
+			box.appendChild(finale(scores));
+			pawConfetti();
 		}
 		else {
 			box.appendChild(el('p', 'quiz__about', cat.about));
@@ -257,7 +485,338 @@
 			so.appendChild(monthBars(scores, 3));
 			so.appendChild(el('p', 'quiz__hint', t('hint')));
 			box.appendChild(so);
+			box.appendChild(unlockSection(day));
 		}
+		box.appendChild(resultNav(day));
+	}
+
+	// "New photo unlocked!" with the day's photo and caption (tap to see it big in the album).
+	function unlockSection(day) {
+		var sec = el('div', 'quiz__unlock'), p = photoById(photoIdFor(day));
+		var isNew = justUnlocked === day;
+		if( isNew ) justUnlocked = null;
+		if( !p ) {
+			sec.appendChild(el('p', 'quiz__kicker', '\uD83D\uDCF8 ' + t('unlockedAll')));
+			return sec;
+		}
+		sec.appendChild(el('p', 'quiz__kicker', '\uD83D\uDCF8 ' + (isNew ? t('unlockedNew') : t('unlockedDay'))));
+		var fig = el('button', 'quiz__unlock-photo' + (isNew ? ' is-new' : ''));
+		fig.type = 'button';
+		fig.appendChild(photoImg(p));
+		fig.addEventListener('click', function() { openAlbum(p.id); });
+		sec.appendChild(fig);
+		sec.appendChild(el('p', 'quiz__unlock-caption', photoCaption(p)));
+		sec.appendChild(el('p', 'quiz__hint', t('tapBigger')));
+		return sec;
+	}
+
+	function photoImg(p, cls) {
+		var img = el('img', cls || '');
+		img.src = p.src;
+		img.alt = catText(p.cat).name;
+		img.loading = 'lazy';
+		if( p.focus ) img.style.objectPosition = (p.focus.x * 100) + '% ' + (p.focus.y * 100) + '%';
+		return img;
+	}
+
+	// ---------- the album window ----------
+	var albumBtn = null;
+	function updateAlbumButton() {
+		if( albumBtn ) albumBtn.textContent = '\uD83D\uDCF8 ' + t('album') + ' ' + unlockedPhotos().length + '/' + PHOTOS.length;
+	}
+
+	function openAlbum(showId) {
+		var old = document.querySelector('.album');
+		if( old ) old.parentNode.removeChild(old);
+		var overlay = el('div', 'album'), card = el('div', 'album__card');
+		overlay.appendChild(card);
+		document.body.appendChild(overlay);
+
+		function close() {
+			if( overlay.parentNode ) overlay.parentNode.removeChild(overlay);
+			document.removeEventListener('keydown', onKey, true);
+		}
+		function onKey(ev) {
+			if( ev.key === 'Escape' || ev.keyCode === 27 ) { ev.stopPropagation(); close(); }
+		}
+		document.addEventListener('keydown', onKey, true);
+		overlay.addEventListener('click', function(ev) { if( ev.target === overlay ) close(); });
+
+		function header() {
+			var x = el('button', 'album__close', '\u00D7');
+			x.type = 'button';
+			x.setAttribute('aria-label', t('close'));
+			x.addEventListener('click', close);
+			card.appendChild(x);
+			var got = unlockedPhotos();
+			card.appendChild(el('p', 'quiz__kicker', t('albumKicker')));
+			card.appendChild(el('h2', 'intro__title', t('albumCount', { n: got.length, t: PHOTOS.length })));
+			return got;
+		}
+
+		function showGrid() {
+			card.innerHTML = '';
+			var got = header(), have = {};
+			var grid = el('div', 'album__grid');
+			got.forEach(function(u) {
+				have[u.photo.id] = true;
+				var b = el('button', 'album__item');
+				b.type = 'button';
+				b.appendChild(photoImg(u.photo));
+				b.appendChild(el('span', 'album__item-day', String(u.day)));
+				b.addEventListener('click', function() { showPhoto(u); });
+				grid.appendChild(b);
+			});
+			PHOTOS.filter(function(p) { return !have[p.id]; }).forEach(function() {
+				grid.appendChild(el('div', 'album__item album__item--locked', '\uD83D\uDD12'));
+			});
+			card.appendChild(grid);
+			if( !got.length ) card.appendChild(el('p', 'quiz__hint', isQuick() ? t('albumEmptyQuick') : t('albumEmpty')));
+		}
+
+		function showPhoto(u) {
+			card.innerHTML = '';
+			header();
+			var view = el('div', 'album__view');
+			view.appendChild(photoImg(u.photo, 'album__big'));
+			var cat = catText(u.photo.cat);
+			var who = el('p', 'album__who');
+			who.appendChild(el('span', 'intro__cat-name', cat.name));
+			who.appendChild(el('span', 'intro__cat-title', cat.title));
+			view.appendChild(who);
+			view.appendChild(el('p', 'album__caption', photoCaption(u.photo)));
+			view.appendChild(el('p', 'quiz__hint', isQuick() ? t('photoQuestion', { n: u.day }) : t('photoDay', { n: u.day })));
+			card.appendChild(view);
+			var nav = el('div', 'quiz__nav');
+			var back = el('button', 'intro__btn intro__btn--ghost', t('albumBack'));
+			back.type = 'button';
+			back.addEventListener('click', showGrid);
+			nav.appendChild(back);
+			card.appendChild(nav);
+		}
+
+		var start = null;
+		if( showId ) unlockedPhotos().forEach(function(u) { if( u.photo.id === showId ) start = u; });
+		if( start ) showPhoto(start); else showGrid();
+	}
+
+	// Buttons under a day's result: back to the calendar, and on to the next day
+	// (greyed out with "Opens on December N" if the next day isn't open yet).
+	var nav = null;
+	function backButton() {
+		var back = el('button', 'intro__btn intro__btn--ghost', t('navBack'));
+		back.type = 'button';
+		back.addEventListener('click', function(ev) { if( nav && nav.back ) nav.back(ev); });
+		return back;
+	}
+	// Three ways on from a day's result: previous day, back to the list of days, next day.
+	function resultNav(day) {
+		var row = el('div', 'quiz__nav quiz__nav--days' + (day < TOTAL_DAYS ? '' : ' quiz__nav--no-next'));
+
+		var prev = el('button', 'intro__btn intro__btn--ghost quiz__nav-prev' + (day > 1 ? '' : ' is-disabled'), t('navPrev'));
+		prev.type = 'button';
+		prev.disabled = day <= 1;
+		prev.addEventListener('click', function() { if( day > 1 && nav && nav.next ) nav.next(day - 1); });
+		row.appendChild(prev);
+
+		var list = el('button', 'intro__btn intro__btn--ghost quiz__nav-list', t('navList'));
+		list.type = 'button';
+		list.addEventListener('click', function(ev) { if( nav && nav.back ) nav.back(ev); });
+		row.appendChild(list);
+
+		if( day < TOTAL_DAYS ) {
+			var open = isOpen(day + 1);
+			var next = el('button', 'intro__btn quiz__nav-next' + (open ? '' : ' is-disabled'), open ? t('navNextShort') : t('opens', { n: day + 1 }));
+			next.type = 'button';
+			next.disabled = !open;
+			next.addEventListener('click', function() { if( open && nav && nav.next ) nav.next(day + 1); });
+			row.appendChild(next);
+		}
+		return row;
+	}
+
+	// ---------- Dec 31: the big reveal ----------
+	function finale(scores) {
+		var top = scores.ranked[0], topCat = catText(top), n = scores.daysPlayed;
+		var pct = function(k) { return scores.total ? Math.round(scores.points[k] / scores.total * 100) : 0; };
+		var fin = el('div', 'final');
+
+		// The reveal
+		fin.appendChild(el('p', 'final__kicker', t('finalKicker')));
+		fin.appendChild(el('p', 'final__lead', isQuick() ? t('quickAfter') : (n === 1 ? t('after1') : t('afterN', { n: n }))));
+		fin.appendChild(catPic(top, 'catpic--hero'));
+		fin.appendChild(el('h3', 'final__name', topCat.name + '!'));
+		fin.appendChild(el('p', 'final__title', topCat.title));
+		fin.appendChild(el('p', 'final__about', topCat.about));
+		fin.appendChild(el('p', 'final__line', '\u201c' + topCat.lines[0] + '\u201d'));
+		var second = scores.ranked[1];
+		if( second && scores.points[second] > 0 ) {
+			fin.appendChild(el('p', 'final__second', t('second', { name: catText(second).name, pct: pct(second) })));
+		}
+
+		// Your month in numbers
+		var stats = el('div', 'final__stats');
+		var statList = isQuick() ?
+			[[n + '/' + QUICK_COUNT, t('statQs')], [String(scores.points[top]), t('statAnswersAs', { name: topCat.name })], [pct(top) + '%', t('statPct')]] :
+			[[n + '/' + TOTAL_DAYS, t('statPlayed')], [String(scores.wins[top]), t('statWins', { name: topCat.name })], [pct(top) + '%', t('statPct')]];
+		statList.forEach(function(st) {
+			var tile = el('div', 'final__stat');
+			tile.appendChild(el('span', 'final__stat-num', st[0]));
+			tile.appendChild(el('span', 'final__stat-label', st[1]));
+			stats.appendChild(tile);
+		});
+		fin.appendChild(stats);
+
+		// Your month at a glance: one circle per day, showing the cat you were
+		fin.appendChild(el('p', 'quiz__kicker final__section', isQuick() ? t('glanceQuick') : t('glance')));
+		var grid = el('div', 'final__days' + (isQuick() ? ' final__days--quick' : ''));
+		for( var d = 1; d <= count(); ++d ) {
+			var cell = el('div', 'final__day'), r = result(d);
+			if( r ) {
+				cell.appendChild(catPic(r, 'catpic--tiny'));
+				cell.title = (isQuick() ? t('question', { n: d, t: QUICK_COUNT }) : t('date', { n: d })) + ': ' + catText(r).name;
+			}
+			else {
+				cell.appendChild(el('span', 'final__day-empty', String(d)));
+			}
+			grid.appendChild(cell);
+		}
+		fin.appendChild(grid);
+
+		// All seven cats
+		fin.appendChild(el('p', 'quiz__kicker final__section', t('allCats')));
+		fin.appendChild(monthBars(scores, 0, true));
+
+		// Share
+		var share = el('button', 'intro__btn final__share', t('share'));
+		share.type = 'button';
+		share.addEventListener('click', function() {
+			var text = t('shareText', { name: topCat.name, title: topCat.title }),
+				url = SHARE_URL;
+			if( navigator.share ) {
+				navigator.share({ title: 'Jingle Paws', text: text, url: url }).catch(function() {});
+			}
+			else if( navigator.clipboard ) {
+				navigator.clipboard.writeText(text + ' ' + url).then(function() { share.textContent = t('copied'); });
+			}
+		});
+		fin.appendChild(share);
+		fin.appendChild(el('p', 'quiz__thanks', isQuick() ? t('thanksQuick') : t('thanks')));
+		return fin;
+	}
+
+	// Gold and green paw prints raining down for a few seconds.
+	function pawConfetti() {
+		var layer = el('div', 'paw-confetti');
+		for( var i = 0; i < 36; ++i ) {
+			var p = el('span', 'paw-confetti__paw' + (i % 3 === 0 ? ' is-green' : ''));
+			p.style.left = (Math.random() * 100) + '%';
+			p.style.animationDelay = (0.8 + Math.random() * 2.2) + 's';
+			p.style.animationDuration = (2.8 + Math.random() * 2) + 's';
+			p.style.setProperty('--size', (14 + Math.random() * 18) + 'px');
+			p.style.setProperty('--spin', (Math.random() * 720 - 360) + 'deg');
+			layer.appendChild(p);
+		}
+		document.body.appendChild(layer);
+		setTimeout(function() { if( layer.parentNode ) layer.parentNode.removeChild(layer); }, 8000);
+	}
+
+	// ---------- quick game screens ----------
+	function showQuickQuestion(box, n, onDone) {
+		var src = quickSource(n), q = dayText(src[0]).q[src[1]];
+		box.innerHTML = '';
+		box.appendChild(el('p', 'quiz__kicker', t('question', { n: n, t: QUICK_COUNT })));
+		box.appendChild(el('h4', 'quiz__question', q[0]));
+		var list = el('div', 'quiz__answers');
+		Object.keys(q[1]).forEach(function(key) {
+			var b = el('button', 'quiz__answer', q[1][key]);
+			b.type = 'button';
+			b.addEventListener('click', function() {
+				quick.answers[n] = key;
+				var pid = pickPhoto();
+				if( pid ) quick.photos[n] = pid;
+				justUnlocked = n;
+				saveQuick();
+				updateAlbumButton();
+				if( onDone ) onDone(key);
+				if( quickDone() ) showQuickFinal(box, n);
+				else showQuickResult(box, n);
+			});
+			list.appendChild(b);
+		});
+		box.appendChild(list);
+		var row = el('div', 'quiz__nav quiz__nav--question');
+		row.appendChild(backButton());
+		box.appendChild(row);
+		if( document.activeElement && document.activeElement.blur ) document.activeElement.blur();
+	}
+
+	// After one quick answer: which cat it belongs to, and how the game is going.
+	function showQuickResult(box, n) {
+		var key = result(n), cat = catText(key), scores = monthScores();
+		box.innerHTML = '';
+		box.appendChild(el('p', 'quiz__kicker', t('answerIs')));
+		var card = el('div', 'quiz__result');
+		card.appendChild(catPic(key));
+		var txt = el('div', 'quiz__result-text');
+		txt.appendChild(el('h4', 'quiz__cat', cat.name));
+		txt.appendChild(el('p', 'quiz__cat-title', cat.title));
+		txt.appendChild(el('p', 'quiz__line', '\u201c' + cat.lines[n % cat.lines.length] + '\u201d'));
+		card.appendChild(txt);
+		box.appendChild(card);
+		box.appendChild(el('p', 'quiz__about', cat.about));
+		var so = el('div', 'quiz__sofar');
+		so.appendChild(el('p', 'quiz__kicker', t('quickProgress', { n: scores.daysPlayed, t: QUICK_COUNT })));
+		so.appendChild(monthBars(scores, 3));
+		if( !quickDone() ) so.appendChild(el('p', 'quiz__hint', t('quickHint')));
+		box.appendChild(so);
+		box.appendChild(unlockSection(n));
+
+		box.appendChild(quickNav(box, n));
+	}
+
+	// Under a quick answer: previous question, back to the questions, next question
+	// (and "See my result" once all 10 are answered).
+	function quickNav(box, n) {
+		var row = el('div', 'quiz__nav quiz__nav--days' + (n < QUICK_COUNT ? '' : ' quiz__nav--no-next'));
+		function btn(cls, label, fn, off) {
+			var b = el('button', 'intro__btn ' + cls + (off ? ' is-disabled' : ''), label);
+			b.type = 'button';
+			b.disabled = !!off;
+			b.addEventListener('click', fn);
+			row.appendChild(b);
+			return b;
+		}
+		btn('intro__btn--ghost quiz__nav-prev', t('navPrevQ'), function() { if( n > 1 && nav && nav.next ) nav.next(n - 1); }, n <= 1);
+		btn('intro__btn--ghost quiz__nav-list', t('navListQ'), function(ev) { if( nav && nav.back ) nav.back(ev); });
+		if( n < QUICK_COUNT ) {
+			btn('quiz__nav-next', lang === 'el' ? t('navNextQShort') : t('navNextQ'), function() { if( nav && nav.next ) nav.next(n + 1); });
+		}
+		if( quickDone() ) {
+			btn('quiz__nav-result', t('seeResult'), function() { showQuickFinal(box); });
+		}
+		return row;
+	}
+
+	// All 10 answered: the big reveal, plus "Play again" (a new set of 10 questions).
+	function showQuickFinal(box, lastN) {
+		box.innerHTML = '';
+		if( lastN && justUnlocked === lastN ) box.appendChild(unlockSection(lastN));
+		box.appendChild(finale(monthScores()));
+		pawConfetti();
+		var row = el('div', 'quiz__nav');
+		row.appendChild(backButton());
+		var again = el('button', 'intro__btn', t('playAgain'));
+		again.type = 'button';
+		again.addEventListener('click', function() {
+			quick = newQuickGame();
+			saveQuick();
+			window.location.reload();
+		});
+		row.appendChild(again);
+		box.appendChild(row);
+		var c = box.closest ? box.closest('.content__block') : null;
+		if( c ) c.scrollTop = 0;
 	}
 
 	function showQuestion(box, day, step, answers, onDone) {
@@ -275,8 +834,11 @@
 					showQuestion(box, day, step + 1, next, onDone);
 				}
 				else {
-					state.days[day] = { answers: next, cat: dayWinner(next) };
+					state.days[day] = { answers: next, cat: dayWinner(next), photo: pickPhoto() };
+					if( !state.days[day].photo ) delete state.days[day].photo;
+					justUnlocked = day;
 					save();
+					updateAlbumButton();
 					showResult(box, day);
 					if( onDone ) onDone(state.days[day].cat);
 				}
@@ -284,11 +846,24 @@
 			list.appendChild(b);
 		});
 		box.appendChild(list);
+		// Back to the list of days (the only way back now that the corner button is gone)
+		var row = el('div', 'quiz__nav quiz__nav--question');
+		row.appendChild(backButton());
+		box.appendChild(row);
+		// Nothing starts out selected: drop focus from the button that was just tapped.
+		if( document.activeElement && document.activeElement.blur ) document.activeElement.blur();
 	}
 
 	// Fill a day's box: the questions if not played yet, otherwise the saved result.
-	function render(box, day, onDone) {
+	// navigation: { back: fn, next: fn(dayNumber) } from the calendar
+	function render(box, day, onDone, navigation) {
+		nav = navigation || null;
 		box.classList.add('quiz');
+		if( isQuick() ) {
+			if( result(day) ) showQuickResult(box, day);
+			else showQuickQuestion(box, day, onDone);
+			return;
+		}
 		if( result(day) ) showResult(box, day);
 		else showQuestion(box, day, 0, [], onDone);
 	}
@@ -298,15 +873,33 @@
 	function prepare(calendarEl, contentEl) {
 		[].slice.call(contentEl.querySelectorAll('.content__block')).forEach(function(b) { b.parentNode.removeChild(b); });
 		var anchor = contentEl.querySelector('.content__number');
-		var cubes = calendarEl.querySelectorAll('.cube');
-		CATMAS_DAYS.forEach(function(d, i) {
+		var cubes = [].slice.call(calendarEl.querySelectorAll('.cube'));
+		document.body.classList.toggle('mode-quick', isQuick());
+		// Short instruction above the tiles (inside the calendar, so it fades out with it when a day opens)
+		var oldBar = calendarEl.querySelector('.calendar-bar');
+		if( oldBar ) oldBar.parentNode.removeChild(oldBar);
+		var bar = el('div', 'calendar-bar');
+		bar.appendChild(el('p', 'calendar-hint', isQuick() ? t('hintQuick') : t('hintAdvent')));
+		albumBtn = null;
+		if( PHOTOS.length ) {
+			// the photo album lives next to the instruction (each game has its own album)
+			albumBtn = el('button', 'album-btn');
+			albumBtn.type = 'button';
+			albumBtn.addEventListener('click', function() { openAlbum(); });
+			updateAlbumButton();
+			bar.appendChild(albumBtn);
+		}
+		calendarEl.insertBefore(bar, calendarEl.firstChild);
+		// quick game: only 10 tiles
+		cubes.slice(count()).forEach(function(c) { c.parentNode.removeChild(c); });
+		for( var i = 0; i < count(); ++i ) {
 			var day = i + 1, block = el('div', 'content__block');
-			block.appendChild(titleEl(dayText(day).title));
+			block.appendChild(titleEl(tileTitle(day)));
 			block.appendChild(el('div', 'content__description'));
-			block.appendChild(el('p', 'content__meta', t('date', { n: day })));
+			block.appendChild(el('p', 'content__meta', isQuick() ? t('question', { n: day, t: QUICK_COUNT }) : t('date', { n: day })));
 			contentEl.insertBefore(block, anchor);
 			if( cubes[i] ) cubes[i].setAttribute('data-title', previewTitle(day));
-		});
+		}
 	}
 
 	// Day title with each word kept whole: the letter animation splits text into single
@@ -315,16 +908,42 @@
 	function titleEl(text) {
 		var h = el('h3', 'content__title');
 		text.split(' ').forEach(function(word, i) {
-			if( i ) h.appendChild(document.createTextNode(' '));
+			if( i ) {
+				h.appendChild(document.createTextNode(' '));
+				h.appendChild(document.createElement('wbr')); // a place the title may wrap
+			}
 			h.appendChild(el('b', 'content__word', word));
 		});
 		return h;
 	}
 
+	// One calendar tile: the day number, or (once played) the photo of the cat you were,
+	// with the date on a small badge. Today's open tile gets a highlight.
+	function fillTile(cube, day) {
+		var r = result(day), tile = el('div', 'tile');
+		cube.innerHTML = '';
+		cube.classList.toggle('cube--done', !!r);
+		cube.classList.toggle('cube--today', !isQuick() && !r && isOpen(day) && day === today());
+		if( r ) {
+			tile.appendChild(catPic(r, 'catpic--tile'));
+			tile.appendChild(el('span', 'tile__badge', String(day)));
+		}
+		else {
+			tile.appendChild(el('span', 'tile__num', String(day)));
+		}
+		cube.appendChild(tile);
+	}
+
+	// The big title of a tile's page: the day's theme (quick game: the theme of the day the question came from).
+	function tileTitle(n) {
+		return isQuick() ? dayText(quickSource(n)[0]).title : dayText(n).title;
+	}
+
 	function previewTitle(day) {
 		if( !isOpen(day) ) return t('opens', { n: day });
 		var r = result(day);
-		return r ? t('youWere', { name: catText(r).name }) : dayText(day).title;
+		if( r ) return isQuick() ? t('youAnswered', { name: catText(r).name }) : t('youWere', { name: catText(r).name });
+		return tileTitle(day);
 	}
 
 	// Small flags drawn as SVG (emoji flags show as plain letters on Windows).
@@ -350,8 +969,18 @@
 			return b;
 		}
 
+		// The starting page shows the picture of the cats around the tree at the top of the card.
+		var hero = el('img', 'intro__hero');
+		hero.src = 'img/intro.jpg'; // compressed copy of img/intro.png
+		hero.alt = '';
+		function setHero(on) {
+			card.classList.toggle('intro__card--hero', on);
+		}
+
 		function showLanguage() {
+			setHero(true);
 			card.innerHTML = '';
+			card.appendChild(hero);
 			card.appendChild(el('p', 'quiz__kicker', 'Welcome · Καλώς ήρθες'));
 			var title = el('h2', 'intro__title intro__title--lang');
 			title.appendChild(el('span', '', 'Choose your language'));
@@ -359,8 +988,8 @@
 			card.appendChild(title);
 			var langs = el('div', 'intro__langs');
 			[['en', FLAG_UK, 'English'], ['el', FLAG_GR, 'Ελληνικά']].forEach(function(l) {
-				var b = button('', function() { setLang(l[0]); showRules(); });
-				b.className += ' intro__btn--lang' + (lang === l[0] ? ' is-current' : ' intro__btn--ghost');
+				var b = button('', function() { setLang(l[0]); showMode(); });
+				b.className += ' intro__btn--lang intro__btn--ghost'; // both look the same: nothing pre-selected
 				var flag = el('span', 'intro__flag');
 				flag.innerHTML = l[1];
 				b.appendChild(flag);
@@ -372,13 +1001,42 @@
 			wrap.scrollTop = 0;
 		}
 
+		// Choose the game: the 31-day advent calendar or a quick 10-question game.
+		function showMode() {
+			setHero(false);
+			card.innerHTML = '';
+			card.appendChild(el('p', 'quiz__kicker', t('modeKicker')));
+			card.appendChild(el('h2', 'intro__title', t('modeTitle')));
+			var modes = el('div', 'intro__modes');
+			[['advent', '\uD83D\uDCC5', t('modeAdvent'), t('modeAdventText')], ['quick', '\u26A1', t('modeQuick'), t('modeQuickText')]].forEach(function(m) {
+				var b = el('button', 'intro__mode'); // no option pre-selected: the player always chooses
+				b.type = 'button';
+				b.setAttribute('data-mode', m[0]);
+				b.appendChild(el('span', 'intro__mode-icon', m[1]));
+				var tx = el('span', 'intro__mode-text');
+				tx.appendChild(el('span', 'intro__mode-title', m[2]));
+				tx.appendChild(el('span', 'intro__mode-desc', m[3]));
+				b.appendChild(tx);
+				b.addEventListener('click', function() { setMode(m[0]); showRules(); });
+				modes.appendChild(b);
+			});
+			card.appendChild(modes);
+			var nav = el('div', 'intro__nav');
+			var back = button(t('back'), showLanguage);
+			back.className += ' intro__btn--ghost';
+			nav.appendChild(back);
+			card.appendChild(nav);
+			wrap.scrollTop = 0;
+		}
+
 		function showRules() {
+			setHero(false);
 			card.innerHTML = '';
 			card.appendChild(el('p', 'quiz__kicker', t('howTo')));
-			card.appendChild(el('h2', 'intro__title', t('rulesTitle')));
+			card.appendChild(el('h2', 'intro__title', isQuick() ? t('quickRulesTitle') : t('rulesTitle')));
 			var list = el('ul', 'intro__rules');
-			var icons = ['🎁', '❓', '🐱', '📅', '🏆'];
-			t('rules').forEach(function(text, i) {
+			var icons = isQuick() ? ['\uD83D\uDD22', '\u2753', '\uD83D\uDC31', '\uD83C\uDFC6'] : ['🎁', '❓', '🐱', '📅', '🏆'];
+			t(isQuick() ? 'quickRules' : 'rules').forEach(function(text, i) {
 				var li = el('li');
 				li.appendChild(el('span', 'intro__icon', icons[i]));
 				li.appendChild(el('span', '', text));
@@ -386,7 +1044,7 @@
 			});
 			card.appendChild(list);
 			var nav = el('div', 'intro__nav');
-			var back = button(t('back'), showLanguage);
+			var back = button(t('back'), showMode);
 			back.className += ' intro__btn--ghost';
 			nav.appendChild(back);
 			nav.appendChild(button(t('cont'), showCats));
@@ -417,15 +1075,60 @@
 			back.className += ' intro__btn--ghost';
 			nav.appendChild(back);
 			nav.appendChild(button(t('begin'), function() {
-				wrap.parentNode.removeChild(wrap);
-				document.body.classList.remove('intro-active');
-				if( onBegin ) onBegin();
+				if( freshStart ) clearGame();
+				begin();
 			}));
 			card.appendChild(nav);
 			wrap.scrollTop = 0;
 		}
 
-		showLanguage();
+		// Leave the intro and show the tiles.
+		function begin() {
+			wrap.parentNode.removeChild(wrap);
+			document.body.classList.remove('intro-active');
+			if( onBegin ) onBegin();
+		}
+
+		// "Start a new game": the chosen game's answers are cleared when the player presses Begin.
+		var freshStart = false;
+		function clearGame() {
+			if( isQuick() ) { quick = newQuickGame(); saveQuick(); }
+			else { state.days = {}; save(); }
+		}
+
+		// Shown on reload when a game is already under way: continue it, or start again.
+		function showResume() {
+			setHero(true);
+			card.innerHTML = '';
+			card.appendChild(hero);
+			card.appendChild(el('p', 'quiz__kicker', t('resumeKicker')));
+			card.appendChild(el('h2', 'intro__title', t('resumeTitle')));
+			var done = isQuick() ? quickAnswered() : Object.keys(state.days).length,
+				total = isQuick() ? QUICK_COUNT : TOTAL_DAYS;
+			var info = el('div', 'intro__mode intro__resume');
+			info.appendChild(el('span', 'intro__mode-icon', isQuick() ? '⚡' : '📅'));
+			var tx = el('span', 'intro__mode-text');
+			tx.appendChild(el('span', 'intro__mode-title', isQuick() ? t('modeQuick') : t('modeAdvent')));
+			tx.appendChild(el('span', 'intro__mode-desc', isQuick() ? t('resumeQuick', { n: done, t: total }) : t('resumeAdvent', { n: done, t: total })));
+			var bar = el('span', 'intro__resume-bar'), fill = el('span', 'intro__resume-fill');
+			fill.style.width = Math.round(done / total * 100) + '%';
+			bar.appendChild(fill);
+			tx.appendChild(bar);
+			info.appendChild(tx);
+			card.appendChild(info);
+			var nav = el('div', 'intro__nav intro__nav--resume');
+			var fresh = button(t('resumeNew'), function() { freshStart = true; showLanguage(); });
+			fresh.className += ' intro__btn--ghost';
+			nav.appendChild(fresh);
+			nav.appendChild(button(t('resumeContinue'), begin));
+			card.appendChild(nav);
+			card.appendChild(el('p', 'quiz__hint intro__resume-note', t('resumeNote')));
+			wrap.scrollTop = 0;
+		}
+
+		var started = isQuick() ? quickAnswered() > 0 : Object.keys(state.days).length > 0;
+		if( started ) showResume();
+		else showLanguage();
 	}
 
 	applyLang();
@@ -436,7 +1139,9 @@
 		render: render,
 		isOpen: isOpen,
 		result: result,
-		previewTitle: previewTitle
+		previewTitle: previewTitle,
+		fillTile: fillTile,
+		openAlbum: openAlbum
 	};
 
 })(window);
