@@ -165,17 +165,27 @@
 	var POS_KEY = 'catmandu.musicPos2';   // where the track was, so it carries on after a reload
 	var track = null, trackFailed = false, fadeTimer = null;
 
+	// Fade the track's volume. iPhones/iPads ignore volume changes from websites (it always stays 1),
+	// so if the volume doesn't move, finish straight away instead of waiting for it forever.
 	function fadeTo(target, done) {
 		clearInterval(fadeTimer);
+		var tr = track;
+		if( !tr ) { if( done ) done(); return; }
+		var finished = false;
+		function finish() {
+			if( finished ) return;
+			finished = true;
+			clearInterval(fadeTimer);
+			try { tr.volume = target; } catch(e) {}
+			if( done ) done();
+		}
 		fadeTimer = setInterval(function() {
-			var v = track.volume + (target > track.volume ? 0.03 : -0.03);
-			if( Math.abs(target - track.volume) <= 0.03 ) {
-				track.volume = target;
-				clearInterval(fadeTimer);
-				if( done ) done();
-			}
-			else track.volume = Math.max(0, Math.min(1, v));
+			if( Math.abs(target - tr.volume) <= 0.03 ) return finish();
+			var before = tr.volume;
+			tr.volume = Math.max(0, Math.min(1, before + (target > before ? 0.03 : -0.03)));
+			if( tr.volume === before ) finish();  // volume is locked (iOS): don't wait
 		}, 40);
+		setTimeout(finish, 1500);  // never take longer than this
 	}
 	function getTrack() {
 		if( !track && !trackFailed ) {
@@ -219,7 +229,10 @@
 		stopTune();
 		if( track ) {
 			var tr = track;
-			fadeTo(0, function() { tr.pause(); savePos(); });
+			if( /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ) {
+				tr.pause(); savePos();  // iOS: no fading possible, so stop right away
+			}
+			else fadeTo(0, function() { tr.pause(); savePos(); });
 		}
 	}
 	function savePos() {

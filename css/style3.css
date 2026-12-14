@@ -1925,3 +1925,19 @@ video.intro__hero {
 @media (hover: hover) and (pointer: fine) {
 	.album__page-btn:not(:disabled):hover { background: #6e8130; }
 }
+
+/* Short screens: the intro video shrinks to make room, so the buttons always fit inside the card */
+.intro__card--hero .intro__hero {
+	flex: 0 1 auto;
+	min-height: 6.5em;
+}
+.intro__card--hero > :not(.intro__hero) { flex-shrink: 0; }
+.intro__card--hero { overflow-y: auto; } /* last resort on tiny screens: scroll inside the card */
+@media screen and (max-height: 720px) and (max-width: 50.75em) {
+	.intro__card--hero .intro__hero { height: 30vh; margin-bottom: 0.9em; }
+	.intro__card--hero .intro__title { font-size: 1.6em; padding-bottom: 0.45em; }
+	.intro__card--hero .intro__title + .intro__nav,
+	.intro__card--hero .intro__title + .intro__langs { margin-top: 1.1em; }
+	.intro__card--hero { padding-bottom: 1.6em; }
+	.intro__langs { gap: 0.6em; }
+}
