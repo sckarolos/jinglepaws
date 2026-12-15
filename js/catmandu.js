@@ -47,6 +47,7 @@
 			albumKicker: 'Your photo album',
 			albumCount: '{n} of {t} photos unlocked',
 			albumPage: 'Page {n} of {t}',
+			expandVideo: 'Show the video bigger',
 			albumEmpty: "Answer a day's questions to unlock your first photo.",
 			unlockedNew: 'New photo unlocked!',
 			unlockedDay: 'Your photo from this day',
@@ -148,6 +149,7 @@
 			albumKicker: 'Το άλμπουμ σου',
 			albumCount: '{n} από {t} φωτογραφίες',
 			albumPage: 'Σελίδα {n} από {t}',
+			expandVideo: 'Δες το βίντεο μεγαλύτερο',
 			albumEmpty: 'Απάντησε στις ερωτήσεις μιας μέρας για να ξεκλειδώσεις την πρώτη σου φωτογραφία.',
 			unlockedNew: 'Νέα φωτογραφία!',
 			unlockedDay: 'Η φωτογραφία αυτής της μέρας',
@@ -506,6 +508,50 @@
 		return e;
 	}
 
+	// ---------- expandable videos ----------
+	// Tap a video to see it large in a dark overlay (silent, looping). Closes with ×, a tap outside it, or Escape.
+	function expandVideo(src) {
+		var old = document.querySelector('.video-zoom');
+		if( old ) old.parentNode.removeChild(old);
+		var overlay = el('div', 'video-zoom');
+		var big = el('video', 'video-zoom__video');
+		big.src = src;
+		big.muted = true; big.loop = true; big.playsInline = true; big.autoplay = true;
+		big.setAttribute('muted', ''); big.setAttribute('playsinline', '');
+		var x = el('button', 'video-zoom__close', '×');
+		x.type = 'button';
+		x.setAttribute('aria-label', t('close'));
+		overlay.appendChild(big);
+		overlay.appendChild(x);
+		document.body.appendChild(overlay);
+		var p = big.play(); if( p && p.catch ) p.catch(function() {});
+		function close() {
+			big.pause();
+			if( overlay.parentNode ) overlay.parentNode.removeChild(overlay);
+			document.removeEventListener('keydown', onKey, true);
+		}
+		function onKey(ev) { if( ev.key === 'Escape' || ev.keyCode === 27 ) { ev.stopPropagation(); close(); } }
+		document.addEventListener('keydown', onKey, true);
+		overlay.addEventListener('click', function(ev) { if( ev.target !== big ) close(); });
+		x.focus();
+	}
+	// Make a video tappable, and return the small ⤢ badge to place right after it.
+	function makeExpandable(v) {
+		v.classList.add('is-expandable');
+		v.setAttribute('role', 'button');
+		v.setAttribute('tabindex', '0');
+		v.setAttribute('aria-label', t('expandVideo'));
+		v.removeAttribute('aria-hidden');
+		function open() { sound('pop'); expandVideo(v.getAttribute('src')); }
+		v.addEventListener('click', open);
+		v.addEventListener('keydown', function(ev) { if( ev.key === 'Enter' || ev.key === ' ' ) { ev.preventDefault(); open(); } });
+		var badge = el('button', 'video-expand', '⤢');
+		badge.type = 'button';
+		badge.setAttribute('aria-label', t('expandVideo'));
+		badge.addEventListener('click', open);
+		return badge;
+	}
+
 	// Text shown in CAPITALS (the small red headings): Greek capitals don't take accents,
 	// so remove them (ά -> α, έ -> ε, ...). The two dots (ϊ, ϋ) stay, as Greek keeps those in capitals.
 	function capsText(text) {
@@ -807,6 +853,7 @@
 		// The end-of-game video (both games), silent and looping above the reveal
 		var fv = finalVideo();
 		fin.appendChild(fv);
+		fin.appendChild(makeExpandable(fv));
 
 		// The reveal
 		fin.appendChild(el('p', 'final__kicker', t('finalKicker')));
@@ -1165,6 +1212,7 @@
 		hero.setAttribute('muted', '');
 		hero.setAttribute('playsinline', '');
 		hero.setAttribute('aria-hidden', 'true');
+		var heroBadge = makeExpandable(hero);
 		var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		function playHero(v) {
 			if( calm ) return; // people who asked for less motion see a still first frame
@@ -1180,6 +1228,7 @@
 		readyVideo.setAttribute('muted', '');
 		readyVideo.setAttribute('playsinline', '');
 		readyVideo.setAttribute('aria-hidden', 'true');
+		var readyBadge = makeExpandable(readyVideo);
 		function setHero(on) {
 			card.classList.toggle('intro__card--hero', on);
 		}
@@ -1188,6 +1237,7 @@
 			setHero(true);
 			card.innerHTML = '';
 			card.appendChild(hero);
+			card.appendChild(heroBadge);
 			playHero();
 			card.appendChild(el('p', 'quiz__kicker', 'Welcome · Καλώς ήρθες'));
 			var title = el('h2', 'intro__title intro__title--lang');
@@ -1293,6 +1343,7 @@
 			setHero(true);
 			card.innerHTML = '';
 			card.appendChild(readyVideo);
+			card.appendChild(readyBadge);
 			playHero(readyVideo);
 			card.appendChild(el('p', 'quiz__kicker', t('readyKicker')));
 			card.appendChild(el('h2', 'intro__title', t('readyTitle')));
@@ -1327,6 +1378,7 @@
 			setHero(true);
 			card.innerHTML = '';
 			card.appendChild(hero);
+			card.appendChild(heroBadge);
 			playHero();
 			card.appendChild(el('p', 'quiz__kicker', t('resumeKicker')));
 			card.appendChild(el('h2', 'intro__title', t('resumeTitle')));
