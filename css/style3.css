@@ -672,6 +672,9 @@ a:focus {
 	scrollbar-color: #c5a24c transparent;
 	padding-right: 0.4em;
 	margin-right: -0.4em;   /* keep text aligned; the scrollbar sits in the padding */
+	/* room on the left so the round photos (and their hover ring) aren't cut by the scroll box */
+	padding-left: 0.5em;
+	margin-left: -0.5em;
 }
 .intro__card > .quiz__kicker,
 .intro__title,
@@ -2090,3 +2093,36 @@ video.is-expandable:focus-visible { outline: 3px solid #617228; outline-offset: 
 	50% { box-shadow: 0 0 0 5px rgba(197, 162, 76, 0.45), 0 2px 6px rgba(0, 0, 0, 0.2); }
 }
 @media (prefers-reduced-motion: reduce) { .intro__cat-video { animation: none; } }
+
+/* "Meet the cats": tap a round photo to see the whole photo large */
+.catpic--zoom {
+	cursor: zoom-in;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.catpic--zoom:hover { transform: scale(1.08); box-shadow: 0 0 0 3px rgba(197, 162, 76, 0.45); }
+.catpic--zoom:focus-visible { outline: 3px solid #617228; outline-offset: 2px; }
+/* the large photo with the cat's name and title under it */
+.video-zoom__figure {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	max-width: 100%;
+	max-height: 100%;
+}
+.video-zoom__img {
+	display: block;
+	max-width: min(100%, 40em);
+	max-height: calc(100vh - 8em);
+	object-fit: contain;
+}
+.video-zoom__caption {
+	font-family: "Roboto Condensed", sans-serif;
+	margin-top: 0.8em;
+	padding: 0.45em 1.1em;
+	background: #fffaf0;
+	border: 2px solid #c5a24c;
+	border-radius: 999px;
+	text-align: center;
+}
+.video-zoom__caption .intro__cat-title { white-space: normal; }

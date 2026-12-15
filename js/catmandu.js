@@ -48,6 +48,7 @@
 			albumCount: '{n} of {t} photos unlocked',
 			albumPage: 'Page {n} of {t}',
 			expandVideo: 'Show the video bigger',
+			expandPhoto: 'show the photo bigger',
 			albumEmpty: "Answer a day's questions to unlock your first photo.",
 			unlockedNew: 'New photo unlocked!',
 			unlockedDay: 'Your photo from this day',
@@ -150,6 +151,7 @@
 			albumCount: '{n} από {t} φωτογραφίες',
 			albumPage: 'Σελίδα {n} από {t}',
 			expandVideo: 'Δες το βίντεο μεγαλύτερο',
+			expandPhoto: 'δες τη φωτογραφία μεγαλύτερη',
 			albumEmpty: 'Απάντησε στις ερωτήσεις μιας μέρας για να ξεκλειδώσεις την πρώτη σου φωτογραφία.',
 			unlockedNew: 'Νέα φωτογραφία!',
 			unlockedDay: 'Η φωτογραφία αυτής της μέρας',
@@ -565,6 +567,36 @@
 		overlay.addEventListener('click', function(ev) { if( ev.target !== big ) close(); });
 		x.focus();
 	}
+	// A photo shown large in the same dark overlay as the videos, with a caption (name and title).
+	function expandImage(src, name, title) {
+		var old = document.querySelector('.video-zoom');
+		if( old ) old.parentNode.removeChild(old);
+		var overlay = el('div', 'video-zoom video-zoom--photo');
+		var fig = el('figure', 'video-zoom__figure');
+		var big = el('img', 'video-zoom__video video-zoom__img');
+		big.src = src;
+		big.alt = name;
+		fig.appendChild(big);
+		var cap = el('figcaption', 'video-zoom__caption');
+		cap.appendChild(el('span', 'intro__cat-name', name));
+		if( title ) cap.appendChild(el('span', 'intro__cat-title', title));
+		fig.appendChild(cap);
+		var x = el('button', 'video-zoom__close', '×');
+		x.type = 'button';
+		x.setAttribute('aria-label', t('close'));
+		overlay.appendChild(fig);
+		overlay.appendChild(x);
+		document.body.appendChild(overlay);
+		function close() {
+			if( overlay.parentNode ) overlay.parentNode.removeChild(overlay);
+			document.removeEventListener('keydown', onKey, true);
+		}
+		function onKey(ev) { if( ev.key === 'Escape' || ev.keyCode === 27 ) { ev.stopPropagation(); close(); } }
+		document.addEventListener('keydown', onKey, true);
+		overlay.addEventListener('click', function(ev) { if( ev.target !== big ) close(); });
+		x.focus();
+	}
+
 	// Make a video tappable, and return the small ⤢ badge to place right after it.
 	function makeExpandable(v) {
 		v.classList.add('is-expandable');
@@ -1430,7 +1462,15 @@
 			var list = el('div', 'intro__cats');
 			CATMAS_ORDER.forEach(function(key) {
 				var cat = catText(key), row = el('div', 'intro__cat');
-				row.appendChild(catPic(key, 'catpic--small'));
+				// the round photo: tap it to see the whole photo large
+				var pic = catPic(key, 'catpic--small catpic--zoom');
+				pic.setAttribute('role', 'button');
+				pic.setAttribute('tabindex', '0');
+				pic.setAttribute('aria-label', cat.name + ': ' + t('expandPhoto'));
+				function openPic() { sound('pop'); expandImage(cat.photo, cat.name, cat.title); }
+				pic.addEventListener('click', openPic);
+				pic.addEventListener('keydown', function(ev) { if( ev.key === 'Enter' || ev.key === ' ' ) { ev.preventDefault(); openPic(); } });
+				row.appendChild(pic);
 				var tx = el('div', 'intro__cat-text');
 				var head = el('p', 'intro__cat-head');
 				head.appendChild(el('span', 'intro__cat-name', cat.name));
