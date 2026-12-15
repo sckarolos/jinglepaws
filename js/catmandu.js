@@ -1605,6 +1605,18 @@
 		else showLanguage();
 	}
 
+	// Leaving the page (closing the tab, switching app, locking the phone): videos playing with sound
+	// stop too (the music is stopped in sounds.js). Back on the page, the ending video loops again, silently.
+	document.addEventListener('visibilitychange', function() {
+		[].forEach.call(document.querySelectorAll('video'), function(v) {
+			if( document.hidden ) { if( !v.muted && !v.paused ) v.pause(); }
+			else if( v.classList.contains('final__video') && v.paused ) {
+				v.muted = true; v.loop = true;
+				var p = v.play(); if( p && p.catch ) p.catch(function() {});
+			}
+		});
+	});
+
 	applyLang();
 	soundControls();
 

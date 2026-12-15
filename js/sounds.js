@@ -201,7 +201,7 @@
 			// Phones (iPhone especially) pause the music when a video plays its own sound. The track keeps
 			// its place, so carry on from there: right after the video (see hold), or on the next tap.
 			track.addEventListener('pause', function() {
-				if( on && music && !held ) waitForTap();
+				if( on && music && !held && !away ) waitForTap();
 			});
 		}
 		return track;
@@ -220,7 +220,7 @@
 	}
 
 	function startMusic() {
-		if( !music || !on ) return;
+		if( !music || !on || away ) return;
 		if( trackFailed ) { if( !musicTimer ) playTune(); return; }
 		getTrack();
 		var p = track.play();
@@ -244,6 +244,28 @@
 		if( track ) { try { localStorage.setItem(POS_KEY, String(Math.floor(track.currentTime))); } catch(e) {} }
 	}
 	window.addEventListener('pagehide', savePos);
+
+	// Leaving the page (closing the tab, switching tab or app, locking the phone): stop the music
+	// straight away. iPhones otherwise keep playing it in the background. Coming back carries on
+	// from the same place (or on the first tap, if the phone wants one first).
+	var away = false;
+	function goAway() {
+		if( away ) return;
+		away = true;
+		stopTune();
+		if( track && !track.paused ) { savePos(); track.pause(); }
+		if( ctx && ctx.state === 'running' && ctx.suspend ) ctx.suspend();
+	}
+	function comeBack() {
+		if( !away ) return;
+		away = false;
+		if( ctx && ctx.state === 'suspended' && ctx.resume ) ctx.resume();
+		if( on && music && !held ) { waitForTap(); startMusic(); }
+	}
+	document.addEventListener('visibilitychange', function() { if( document.hidden ) goAway(); else comeBack(); });
+	window.addEventListener('pagehide', goAway);
+	window.addEventListener('blur', function() { if( document.hidden ) goAway(); });
+	window.addEventListener('pageshow', function() { if( !document.hidden ) comeBack(); });
 	setInterval(function() { if( track && !track.paused ) savePos(); }, 10000);
 
 	function musicPlaying() { return (track && !track.paused) || !!musicTimer; }
