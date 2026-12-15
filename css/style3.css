@@ -2068,7 +2068,7 @@ video.is-expandable:focus-visible { outline: 3px solid #617228; outline-offset: 
 	width: 1.7em;
 	height: 1.7em;
 	margin: 0 0 0 0.6em;
-	padding: 0 0 0 0.12em; /* the triangle looks centred */
+	padding: 0;
 	-webkit-appearance: none;
 	appearance: none;
 	flex: none;
@@ -2126,3 +2126,9 @@ video.is-expandable:focus-visible { outline: 3px solid #617228; outline-offset: 
 	text-align: center;
 }
 .video-zoom__caption .intro__cat-title { white-space: normal; }
+.intro__cat-video svg {
+	display: block;
+	width: 55%;
+	height: 55%;
+	margin-left: 8%; /* a triangle looks centred when nudged right */
+}

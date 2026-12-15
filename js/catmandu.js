@@ -694,14 +694,18 @@
 	// Saved: the open tile (its questions or result) and whether its results page is showing.
 	// Back on the tiles list nothing is saved, so Continue shows the tiles.
 	var VIEW_KEY = 'catmandu.view', viewTile = 0, resumeFinal = false;
+	// tile 0 = the tiles list (a game has begun, but no tile is open).
 	function setView(tile, final) {
 		viewTile = tile || 0;
-		try {
-			if( viewTile ) localStorage.setItem(VIEW_KEY, JSON.stringify({ mode: mode, tile: viewTile, final: !!final }));
-			else localStorage.removeItem(VIEW_KEY);
-		} catch(e) {}
+		try { localStorage.setItem(VIEW_KEY, JSON.stringify({ mode: mode, tile: viewTile, final: !!final })); } catch(e) {}
 	}
+	// Back on the tiles list.
 	function clearView() { resumeFinal = false; setView(0); }
+	// A new game: nothing to come back to yet.
+	function forgetView() {
+		resumeFinal = false; viewTile = 0;
+		try { localStorage.removeItem(VIEW_KEY); } catch(e) {}
+	}
 	// The page to reopen after Continue (or null for the tiles list). Called once, right after the tiles are built.
 	function takeSavedView() {
 		var v = null;
@@ -1172,7 +1176,7 @@
 		again.addEventListener('click', function() {
 			quick = newQuickGame();
 			saveQuick();
-			clearView();
+			forgetView();
 			window.location.reload();
 		});
 		row.appendChild(again);
@@ -1476,8 +1480,10 @@
 				head.appendChild(el('span', 'intro__cat-name', cat.name));
 				var catTitle = el('span', 'intro__cat-title', cat.title);
 				if( cat.video ) {  // a little ▶ next to the title: opens the cat's video, with sound
-					var vb = el('button', 'intro__cat-video', '▶');
+					// A drawn triangle, not the ▶ character: iPhones turn that into a blue emoji.
+					var vb = el('button', 'intro__cat-video');
 					vb.type = 'button';
+					vb.innerHTML = '<svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2.5 1.2 L8.8 5 L2.5 8.8 Z" fill="currentColor"/></svg>';
 					vb.title = cat.videoLabel || '';
 					vb.setAttribute('aria-label', cat.videoLabel || cat.name);
 					vb.addEventListener('click', function() { expandVideo(cat.video, true); });
@@ -1524,6 +1530,10 @@
 		// Leave the intro and show the tiles.
 		function begin() {
 			clearStep();
+			// remember that this game has begun (on the tiles list), unless a page is already saved
+			var v = null;
+			try { v = JSON.parse(localStorage.getItem(VIEW_KEY)); } catch(e) {}
+			if( !v || v.mode !== mode ) clearView();
 			wrap.parentNode.removeChild(wrap);
 			document.body.classList.remove('intro-active');
 			if( onBegin ) onBegin();
@@ -1534,7 +1544,7 @@
 		function clearGame() {
 			if( isQuick() ) { quick = newQuickGame(); saveQuick(); }
 			else { state.days = {}; state.deck = deal(TOTAL_DAYS, ADVENT_PER_DAY); save(); }
-			clearView();
+			forgetView();
 		}
 
 		// Shown on reload when a game is already under way: continue it, or start again.
@@ -1572,9 +1582,14 @@
 
 		var steps = { language: showLanguage, mode: showMode, rules: showRules, cats: showCats, ready: showReady };
 		var saved = loadStep();
+		if( saved && saved.step === 'language' && !saved.fresh ) saved = null;  // nothing chosen yet: just start
+		// "Welcome back" (Continue / Start a new game) whenever there is somewhere to go back to:
+		// answers in this game, a setup that was under way, or a tile that was open.
 		var started = isQuick() ? quickAnswered() > 0 : Object.keys(state.days).length > 0;
-		if( started ) showResume();          // a game is under way: "Welcome back" first
-		else if( saved ) goToStep(saved);    // no game yet: straight back to the setup page they left
+		var openView = null;
+		try { openView = JSON.parse(localStorage.getItem('catmandu.view')); } catch(e) {}
+		var wasOnTile = !!(openView && openView.mode === mode);
+		if( started || saved || wasOnTile ) showResume();
 		else showLanguage();
 	}
 

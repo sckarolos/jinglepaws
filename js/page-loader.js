@@ -75,10 +75,10 @@
 	function askForTap() {
 		var spinner = screen.querySelector('.jp-loader');
 		if( spinner ) spinner.style.display = 'none';
-		var btn = document.createElement('button');
+		var btn = document.createElement('button');  // a drawn triangle: iPhones turn the ▶ character into an emoji
 		btn.type = 'button';
 		btn.className = 'jp-start-btn';
-		btn.innerHTML = '<span class="jp-start-btn__icon" aria-hidden="true">&#9654;</span>' +
+		btn.innerHTML = '<span class="jp-start-btn__icon" aria-hidden="true"><svg viewBox="0 0 10 10" width="0.9em" height="0.9em" focusable="false" style="display:block"><path d="M2.5 1.2 L8.8 5 L2.5 8.8 Z" fill="currentColor"/></svg></span>' +
 			'<span class="jp-start-btn__text"><span lang="en">Tap to start</span><span lang="el">Πάτα για να ξεκινήσεις</span></span>';
 		btn.addEventListener('click', function() {
 			if( window.JPSound && JPSound.setOn ) JPSound.setOn(true); // a click is always allowed to start sound
