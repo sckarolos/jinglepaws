@@ -78,7 +78,7 @@
 			seeResult: 'Show results',
 			quickAfter: 'After 10 rounds, you are...',
 			statQs: 'rounds played',
-			statAnswersAs: 'answers as {name}',
+			statAnswersAs: 'rounds as {name}',
 			glanceQuick: 'Your rounds at a glance',
 			playAgain: 'Play again',
 			youAnswered: 'You were {name}',
@@ -109,7 +109,7 @@
 			second: 'Your second side: {name} ({pct}%)',
 			statPlayed: 'days played',
 			statWins: 'days as {name}',
-			statPct: 'of your answers',
+			statPct: 'your match',
 			glance: 'Your month at a glance',
 			allCats: 'All the cats in you',
 			share: 'Share my cat',
@@ -180,7 +180,7 @@
 			seeResult: 'Δες τα αποτελέσματα',
 			quickAfter: 'Μετά από 10 γύρους, είσαι...',
 			statQs: 'γύροι',
-			statAnswersAs: 'απαντήσεις ως {name}',
+			statAnswersAs: 'γύροι ως {name}',
 			glanceQuick: 'Οι γύροι σου με μια ματιά',
 			playAgain: 'Παίξε ξανά',
 			youAnswered: 'Ήσουν: {name}',
@@ -211,7 +211,7 @@
 			second: 'Η δεύτερη πλευρά σου: {name} ({pct}%)',
 			statPlayed: 'μέρες παιχνιδιού',
 			statWins: 'μέρες ως {name}',
-			statPct: 'των απαντήσεών σου',
+			statPct: 'ταίριασμα',
 			glance: 'Ο μήνας σου με μια ματιά',
 			allCats: 'Όλες οι γάτες μέσα σου',
 			share: 'Μοιράσου τη γάτα σου',
@@ -259,7 +259,9 @@
 			about: tr ? tr.about : base.about,
 			lines: tr ? tr.lines : base.lines,
 			photo: base.photo,
-			face: base.face
+			face: base.face,
+			video: base.video,
+			videoLabel: (tr && tr.videoLabel) || base.videoLabel
 		};
 	}
 	// A day's title and questions in the current language.
@@ -352,8 +354,9 @@
 			.map(function(d) { return { photo: photoById(photoIdFor(d)), day: d }; })
 			.filter(function(u) { return !!u.photo; });
 	}
-	// A photo for a newly finished day/round: one not unlocked yet if there is one; once every photo
-	// has been unlocked, a random repeat (avoiding the most recent one) so every day still gets a photo.
+	// A photo for a newly finished day/round, picked at random from the photos this game hasn't
+	// unlocked yet, so a photo never shows up twice in one game and every new game gets a different mix.
+	// (There are more photos than days, so the repeat below is only a safety net.)
 	function pickPhoto() {
 		if( !PHOTOS.length ) return null;
 		var got = unlockedPhotos(), have = {};
@@ -364,6 +367,13 @@
 			left = PHOTOS.length > 1 ? PHOTOS.filter(function(p) { return p.id !== last; }) : PHOTOS;
 		}
 		return left[Math.floor(Math.random() * left.length)].id;
+	}
+	// The name and title under a photo: a quiz cat, or Mavro / a group photo (CATMAS_PHOTO_WHO).
+	function photoWho(p) {
+		if( CATMAS_CATS[p.cat] ) return catText(p.cat);
+		var base = (window.CATMAS_PHOTO_WHO && CATMAS_PHOTO_WHO[p.cat]) || { name: '', title: '' };
+		var tr = (lang === 'el' && window.CATMAS_EL && CATMAS_EL.photoWho) ? CATMAS_EL.photoWho[p.cat] : null;
+		return tr || base;
 	}
 	function photoCaption(p) {
 		return (lang === 'el' && window.CATMAS_EL && CATMAS_EL.photos && CATMAS_EL.photos[p.id]) || p.caption;
@@ -415,7 +425,7 @@
 		try { localStorage.setItem(QUICK_KEY, JSON.stringify(quick)); } catch(e) {}
 	}
 	if( /[?&]reset\b/.test(window.location.search) ) {
-		try { localStorage.removeItem(QUICK_KEY); } catch(e) {}
+		try { localStorage.removeItem(QUICK_KEY); localStorage.removeItem('catmandu.intro'); localStorage.removeItem('catmandu.view'); } catch(e) {}
 	}
 	try { localStorage.removeItem('catmandu.quick'); localStorage.removeItem('catmandu.quick2'); } catch(e) {}  // older formats
 	var quick = loadQuick();
@@ -461,20 +471,23 @@
 		return best;
 	}
 	// The month: every answer from every day counts. Ties go to whoever won more days.
+	// Scoring: every answer = 1 point, and the cat that WINS a day/round gets WIN_BONUS extra points,
+	// so the cat you were most often also counts most in the final result.
+	var WIN_BONUS = 2;
 	function monthScores() {
-		var points = {}, wins = {}, total = 0;
-		CATMAS_ORDER.forEach(function(k) { points[k] = 0; wins[k] = 0; });
+		var points = {}, wins = {}, answersFor = {}, total = 0;
+		CATMAS_ORDER.forEach(function(k) { points[k] = 0; wins[k] = 0; answersFor[k] = 0; });
 		// quick game: every answer is its own little "day"
 		var entries = isQuick() ? Object.keys(quick.answers).reduce(function(o, n) { var c = quick.answers[n]; o[n] = { answers: (quick.picks[n] || [c]).filter(isCat), cat: c }; return o; }, {}) : state.days;
 		Object.keys(entries).forEach(function(d) {
 			var e = entries[d];
-			e.answers.forEach(function(c) { if( c in points ) { points[c]++; total++; } });
-			if( e.cat in wins ) wins[e.cat]++;
+			e.answers.forEach(function(c) { if( c in points ) { points[c]++; answersFor[c]++; total++; } });
+			if( e.cat in wins ) { wins[e.cat]++; points[e.cat] += WIN_BONUS; total += WIN_BONUS; }
 		});
 		var ranked = CATMAS_ORDER.slice().sort(function(a, b) {
 			return (points[b] - points[a]) || (wins[b] - wins[a]);
 		});
-		return { points: points, wins: wins, total: total, ranked: ranked, daysPlayed: Object.keys(entries).length };
+		return { points: points, wins: wins, answers: answersFor, total: total, ranked: ranked, daysPlayed: Object.keys(entries).length };
 	}
 
 	// ---------- sounds (js/sounds.js) ----------
@@ -510,21 +523,38 @@
 
 	// ---------- expandable videos ----------
 	// Tap a video to see it large in a dark overlay (silent, looping). Closes with ×, a tap outside it, or Escape.
-	function expandVideo(src) {
+	// withSound: play it once with its own sound and player controls (if the game's sound is on),
+	// instead of the silent loop. The background music keeps playing.
+	function expandVideo(src, withSound) {
 		var old = document.querySelector('.video-zoom');
 		if( old ) old.parentNode.removeChild(old);
 		var overlay = el('div', 'video-zoom');
 		var big = el('video', 'video-zoom__video');
 		big.src = src;
-		big.muted = true; big.loop = true; big.playsInline = true; big.autoplay = true;
-		big.setAttribute('muted', ''); big.setAttribute('playsinline', '');
+		big.playsInline = true; big.autoplay = true;
+		big.setAttribute('playsinline', '');
+		var audible = withSound && window.JPSound && JPSound.isOn();
+		if( withSound ) big.controls = true;  // replay / pause / volume
+		if( audible ) {
+			big.muted = false;
+			big.addEventListener('ended', function() { if( JPSound.resumeMusic ) JPSound.resumeMusic(); });
+			if( JPSound.onChange ) JPSound.onChange(function(on) { if( !on ) big.muted = true; });  // 🔇 silences it
+		}
+		else {
+			big.muted = true; big.loop = !withSound;
+			big.setAttribute('muted', '');
+		}
 		var x = el('button', 'video-zoom__close', '×');
 		x.type = 'button';
 		x.setAttribute('aria-label', t('close'));
 		overlay.appendChild(big);
 		overlay.appendChild(x);
 		document.body.appendChild(overlay);
-		var p = big.play(); if( p && p.catch ) p.catch(function() {});
+		var p = big.play();
+		if( p && p.catch ) p.catch(function() {
+			// not allowed with sound: play it silently (the controls can unmute it)
+			if( !big.muted ) { big.muted = true; var q = big.play(); if( q && q.catch ) q.catch(function() {}); }
+		});
 		function close() {
 			big.pause();
 			if( overlay.parentNode ) overlay.parentNode.removeChild(overlay);
@@ -628,8 +658,30 @@
 		box.appendChild(resultNav(day, box));
 	}
 
+	// ---------- where the player is, so a refresh + Continue brings them back there ----------
+	// Saved: the open tile (its questions or result) and whether its results page is showing.
+	// Back on the tiles list nothing is saved, so Continue shows the tiles.
+	var VIEW_KEY = 'catmandu.view', viewTile = 0, resumeFinal = false;
+	function setView(tile, final) {
+		viewTile = tile || 0;
+		try {
+			if( viewTile ) localStorage.setItem(VIEW_KEY, JSON.stringify({ mode: mode, tile: viewTile, final: !!final }));
+			else localStorage.removeItem(VIEW_KEY);
+		} catch(e) {}
+	}
+	function clearView() { resumeFinal = false; setView(0); }
+	// The page to reopen after Continue (or null for the tiles list). Called once, right after the tiles are built.
+	function takeSavedView() {
+		var v = null;
+		try { v = JSON.parse(localStorage.getItem(VIEW_KEY)); } catch(e) {}
+		if( !v || v.mode !== mode || !(v.tile >= 1 && v.tile <= count()) || !isOpen(v.tile) ) return null;
+		resumeFinal = !!(v.final && result(v.tile));
+		return { tile: v.tile, final: resumeFinal };
+	}
+
 	// The final page (both games): the day/round title is hidden so it reads as its own page.
 	function setFinalPage(box, on) {
+		if( viewTile ) setView(viewTile, on);
 		var c = box.closest ? box.closest('.content__block') : null;
 		if( c ) {
 			c.classList.toggle('is-final', on);
@@ -680,7 +732,7 @@
 	function photoImg(p, cls) {
 		var img = el('img', cls || '');
 		img.src = p.src;
-		img.alt = catText(p.cat).name;
+		img.alt = photoWho(p).name;
 		img.loading = 'lazy';
 		if( p.focus ) img.style.objectPosition = (p.focus.x * 100) + '% ' + (p.focus.y * 100) + '%';
 		return img;
@@ -781,7 +833,7 @@
 
 			var view = el('div', 'album__view');
 			view.appendChild(photoImg(u.photo, 'album__big'));
-			var cat = catText(u.photo.cat);
+			var cat = photoWho(u.photo);
 			var who = el('p', 'album__who');
 			who.appendChild(el('span', 'intro__cat-name', cat.name));
 			who.appendChild(el('span', 'intro__cat-title', cat.title));
@@ -871,7 +923,7 @@
 		// Your month in numbers
 		var stats = el('div', 'final__stats');
 		var statList = isQuick() ?
-			[[n + '/' + QUICK_COUNT, t('statQs')], [String(scores.points[top]), t('statAnswersAs', { name: topCat.name })], [pct(top) + '%', t('statPct')]] :
+			[[n + '/' + QUICK_COUNT, t('statQs')], [String(scores.wins[top]), t('statAnswersAs', { name: topCat.name })], [pct(top) + '%', t('statPct')]] :
 			[[n + '/' + TOTAL_DAYS, t('statPlayed')], [String(scores.wins[top]), t('statWins', { name: topCat.name })], [pct(top) + '%', t('statPct')]];
 		statList.forEach(function(st) {
 			var tile = el('div', 'final__stat');
@@ -932,8 +984,35 @@
 		var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if( !calm ) {
 			v.autoplay = true;
+			// The first play has its own sound (if the game's sound is on); every replay of the loop
+			// is silent. The background music keeps playing the whole time.
+			var withSound = !!(window.JPSound && JPSound.isOn());
+			function silent() {
+				v.muted = true;
+				v.setAttribute('muted', '');
+				v.loop = true;
+			}
+			function start() {
+				var p = v.play();
+				if( p && p.catch ) p.catch(function() {
+					// the browser won't play it with sound (no tap yet): play it silently instead
+					if( !v.muted ) { silent(); var q = v.play(); if( q && q.catch ) q.catch(function() {}); }
+				});
+			}
+			if( withSound ) {
+				v.muted = false;
+				v.removeAttribute('muted');
+				v.loop = false;  // stop after the first play, then loop silently from there
+				v.addEventListener('ended', function() {
+					silent();
+					start();
+					if( JPSound.resumeMusic ) JPSound.resumeMusic();
+				}, { once: true });
+				// pressing 🔇 during the first play silences the video too
+				if( JPSound.onChange ) JPSound.onChange(function(on) { if( !on ) silent(); });
+			}
 			// start once it is on the page
-			setTimeout(function() { var p = v.play(); if( p && p.catch ) p.catch(function() {}); }, 0);
+			setTimeout(start, 0);
 		}
 		else {
 			v.preload = 'metadata'; // a still first frame for people who asked for less motion
@@ -1061,6 +1140,7 @@
 		again.addEventListener('click', function() {
 			quick = newQuickGame();
 			saveQuick();
+			clearView();
 			window.location.reload();
 		});
 		row.appendChild(again);
@@ -1109,6 +1189,13 @@
 	function render(box, day, onDone, navigation) {
 		nav = navigation || null;
 		box.classList.add('quiz');
+		if( resumeFinal ) {  // reopening the results page after a refresh
+			resumeFinal = false;
+			setView(day, true);
+			if( isQuick() ) showQuickFinal(box, day); else showAdventFinal(box);
+			return;
+		}
+		setView(day, false);
 		setFinalPage(box, false);
 		if( isQuick() ) {
 			if( result(day) ) showQuickResult(box, day);
@@ -1233,7 +1320,29 @@
 			card.classList.toggle('intro__card--hero', on);
 		}
 
+		// Remember which setup page the player is on (and whether it's a "Start a new game" setup),
+		// so a refresh brings them back to that page instead of starting over or jumping to the tiles.
+		var INTRO_KEY = 'catmandu.intro';
+		function saveStep(step) {
+			try { localStorage.setItem(INTRO_KEY, JSON.stringify({ step: step, fresh: freshStart })); } catch(e) {}
+		}
+		function loadStep() {
+			try {
+				var s = JSON.parse(localStorage.getItem(INTRO_KEY));
+				if( s && steps[s.step] ) return s;
+			} catch(e) {}
+			return null;
+		}
+		function clearStep() {
+			try { localStorage.removeItem(INTRO_KEY); } catch(e) {}
+		}
+		function goToStep(s) {
+			freshStart = !!s.fresh;
+			steps[s.step]();
+		}
+
 		function showLanguage() {
+			saveStep('language');
 			setHero(true);
 			card.innerHTML = '';
 			card.appendChild(hero);
@@ -1261,6 +1370,7 @@
 
 		// Choose the game: the 31-day advent calendar or a quick 10-question game.
 		function showMode() {
+			saveStep('mode');
 			setHero(false);
 			card.innerHTML = '';
 			card.appendChild(el('p', 'quiz__kicker', t('modeKicker')));
@@ -1288,6 +1398,7 @@
 		}
 
 		function showRules() {
+			saveStep('rules');
 			setHero(false);
 			card.innerHTML = '';
 			card.appendChild(el('p', 'quiz__kicker', t('howTo')));
@@ -1311,6 +1422,7 @@
 		}
 
 		function showCats() {
+			saveStep('cats');
 			setHero(false);
 			card.innerHTML = '';
 			card.appendChild(el('p', 'quiz__kicker', t('meet')));
@@ -1322,7 +1434,16 @@
 				var tx = el('div', 'intro__cat-text');
 				var head = el('p', 'intro__cat-head');
 				head.appendChild(el('span', 'intro__cat-name', cat.name));
-				head.appendChild(el('span', 'intro__cat-title', cat.title));
+				var catTitle = el('span', 'intro__cat-title', cat.title);
+				if( cat.video ) {  // a little ▶ next to the title: opens the cat's video, with sound
+					var vb = el('button', 'intro__cat-video', '▶');
+					vb.type = 'button';
+					vb.title = cat.videoLabel || '';
+					vb.setAttribute('aria-label', cat.videoLabel || cat.name);
+					vb.addEventListener('click', function() { expandVideo(cat.video, true); });
+					catTitle.appendChild(vb);
+				}
+				head.appendChild(catTitle);
 				tx.appendChild(head);
 				tx.appendChild(el('p', 'intro__cat-about', cat.about));
 				row.appendChild(tx);
@@ -1340,6 +1461,7 @@
 
 		// Last step: "Are you ready?" with Pritsos's video, then Begin.
 		function showReady() {
+			saveStep('ready');
 			setHero(true);
 			card.innerHTML = '';
 			card.appendChild(readyVideo);
@@ -1361,6 +1483,7 @@
 
 		// Leave the intro and show the tiles.
 		function begin() {
+			clearStep();
 			wrap.parentNode.removeChild(wrap);
 			document.body.classList.remove('intro-active');
 			if( onBegin ) onBegin();
@@ -1371,6 +1494,7 @@
 		function clearGame() {
 			if( isQuick() ) { quick = newQuickGame(); saveQuick(); }
 			else { state.days = {}; state.deck = deal(TOTAL_DAYS, ADVENT_PER_DAY); save(); }
+			clearView();
 		}
 
 		// Shown on reload when a game is already under way: continue it, or start again.
@@ -1399,14 +1523,18 @@
 			var fresh = button(t('resumeNew'), function() { freshStart = true; showLanguage(); });
 			fresh.className += ' intro__btn--ghost';
 			nav.appendChild(fresh);
-			nav.appendChild(button(t('resumeContinue'), begin));
+			// Continue: back to the setup page they left (if they were setting up a new game), else the tiles.
+			nav.appendChild(button(t('resumeContinue'), function() { if( saved ) goToStep(saved); else begin(); }));
 			card.appendChild(nav);
 			card.appendChild(el('p', 'quiz__hint intro__resume-note', t('resumeNote')));
 			wrap.scrollTop = 0;
 		}
 
+		var steps = { language: showLanguage, mode: showMode, rules: showRules, cats: showCats, ready: showReady };
+		var saved = loadStep();
 		var started = isQuick() ? quickAnswered() > 0 : Object.keys(state.days).length > 0;
-		if( started ) showResume();
+		if( started ) showResume();          // a game is under way: "Welcome back" first
+		else if( saved ) goToStep(saved);    // no game yet: straight back to the setup page they left
 		else showLanguage();
 	}
 
@@ -1421,7 +1549,9 @@
 		result: result,
 		previewTitle: previewTitle,
 		fillTile: fillTile,
-		openAlbum: openAlbum
+		openAlbum: openAlbum,
+		clearView: clearView,
+		takeSavedView: takeSavedView
 	};
 
 })(window);

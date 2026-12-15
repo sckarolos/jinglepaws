@@ -26,6 +26,8 @@ var CATMAS_CATS = {
 	},
 	tertel: {
 		name: 'Tertel', title: 'The Non-Stop Meower', photo: 'img/cats/tertel.png',
+		// optional: a little ▶ next to the title on "Meet the cats" opens this video, with sound
+		video: 'img/cats/babytertel-web.mp4', videoLabel: 'Watch baby Tertel',
 		face: { x: 0.73, y: 0.39, zoom: 2.2 },
 		about: "Mews all day for no reason at all, and if you squeeze her she mews even louder. Not the brightest star on the tree, but always up to something naughty.",
 		lines: ["Mew. Mew. Mew. Mew. (No reason.)", "Squeeze me and find out. MEEEEW.", "I didn't do it. (I did it.)"]
@@ -37,7 +39,7 @@ var CATMAS_CATS = {
 		lines: ["No teeth, no problem.", "I've already worked out the answer. Keep up.", "Rest? Later. There's a fly."]
 	},
 	zifio: {
-		name: 'Zifio', title: 'The Sweetheart', photo: 'img/cats/zifio.png',
+		name: 'Zifio', title: 'The Homemade Snowball', photo: 'img/cats/zifio.png',
 		face: { x: 0.44, y: 0.29, zoom: 2.2 },
 		about: "The prettiest, sweetest, fluffiest cat, who has no idea how to look after herself. Runny nose and all, everyone loves her, and she'll cuddle anyone, even strangers.",
 		lines: ["Hello, new friend! Cuddles?", "Who needs to be tidy when you're this cute?", "Sniff. I love you. Sniff."]
@@ -69,8 +71,76 @@ var CATMAS_PHOTOS = [
 	{ id: 'pritsos-1', cat: 'pritsos', src: 'img/cats/pritsos.png',   focus: { x: 0.35, y: 0.4 }, caption: "Pritsos has spotted something. It doesn't know yet that it's already caught." },
 	{ id: 'zifio-1',   cat: 'zifio',   src: 'img/cats/zifio.png',     focus: { x: 0.45, y: 0.35 }, caption: "Zifio posing like a Christmas card. Runny nose not included." },
 	{ id: 'gkri-1',    cat: 'gkri',    src: 'img/cats/gkri.png',      focus: { x: 0.35, y: 0.6 }, caption: "Gkri in loaf mode, guarding the warmest mat in the house." },
-	{ id: 'mum-1',     cat: 'fwkia',   src: 'img/cats/mamafwkia.png', focus: { x: 0.5, y: 0.5 },  caption: "A rare sighting! Mum, photographed before she could hide. Don't tell her." }
+	{ id: 'mum-1',     cat: 'fwkia',   src: 'img/cats/mamafwkia.png', focus: { x: 0.5, y: 0.5 },  caption: "A rare sighting! Mum, photographed before she could hide. Don't tell her." },
+	{ id: 'gkri-01', cat: 'gkri', src: 'img/album/gkri-01.jpg', caption: "Young Gkri on a lap, stretching up to the ceiling. Already training for a lifetime of cuddles." },
+	{ id: 'gkri-02', cat: 'gkri', src: 'img/album/gkri-02.jpg', caption: "Gkri on the favourite mat, keeping it warm. Nobody asked. Nobody had to." },
+	{ id: 'gkri-03', cat: 'gkri', src: 'img/album/gkri-03.jpg', caption: "Gkri on the bed, listening very carefully for the fridge door." },
+	{ id: 'gkri-04', cat: 'gkri', src: 'img/album/gkri-04.jpg', focus: { x: 0.45, y: 0.45 }, caption: "Gkri by the fireplace, asking (loudly) if it's dinner time yet." },
+	{ id: 'gkri-05', cat: 'gkri', src: 'img/album/gkri-05.jpg', caption: "Head scratches: accepted. Snacks: also accepted." },
+	{ id: 'gkri-06', cat: 'gkri', src: 'img/album/gkri-06.jpg', caption: "Gkri sitting like a person after a very big Christmas dinner." },
+	{ id: 'group-01', cat: 'group', src: 'img/album/group-01.jpg', caption: "Two kittens, one blanket, zero worries." },
+	{ id: 'group-02', cat: 'group', src: 'img/album/group-02.jpg', caption: "A black cat on patrol, and two kittens who couldn't care less." },
+	{ id: 'group-03', cat: 'group', src: 'img/album/group-03.jpg', focus: { x: 0.5, y: 0.6 }, caption: "Tuco poses for the photo. Someone else had better things to do." },
+	{ id: 'group-04', cat: 'group', src: 'img/album/group-04.jpg', caption: "Garden yoga class. Attendance: two." },
+	{ id: 'group-05', cat: 'group', src: 'img/album/group-05.jpg', caption: "Two very serious cats, guarding the air conditioner." },
+	{ id: 'mavro-01', cat: 'mavro', src: 'img/album/mavro-01.jpg', focus: { x: 0.6, y: 0.45 }, caption: "Mavro, Gkri's sister and Mum's daughter, keeping the firewood company." },
+	{ id: 'pritsos-01', cat: 'pritsos', src: 'img/album/pritsos-01.jpg', caption: "Pritsos, upside down, plotting something." },
+	{ id: 'pritsos-02', cat: 'pritsos', src: 'img/album/pritsos-02.jpg', focus: { x: 0.5, y: 0.7 }, caption: "The armchair belongs to Pritsos now. It always did." },
+	{ id: 'pritsos-03', cat: 'pritsos', src: 'img/album/pritsos-03.jpg', focus: { x: 0.5, y: 0.4 }, caption: "Pritsos on the shiny floor, watching anything that moves." },
+	{ id: 'pritsos-04', cat: 'pritsos', src: 'img/album/pritsos-04.jpg', focus: { x: 0.2, y: 0.6 }, caption: "Pritsos and his human. Guess who's the boss." },
+	{ id: 'pritsos-05', cat: 'pritsos', src: 'img/album/pritsos-05.jpg', caption: "A sunbath after a long morning of hunting." },
+	{ id: 'pritsos-06', cat: 'pritsos', src: 'img/album/pritsos-06.jpg', focus: { x: 0.45, y: 0.55 }, caption: "Pritsos found a bowl. The bowl is his now." },
+	{ id: 'pritsos-07', cat: 'pritsos', src: 'img/album/pritsos-07.jpg', caption: "On the hunt. The grasshoppers have been warned." },
+	{ id: 'pritsos-09', cat: 'pritsos', src: 'img/album/pritsos-09.jpg', focus: { x: 0.5, y: 0.6 }, caption: "A round black cushion with eyes. Also known as Pritsos." },
+	{ id: 'pritsos-10', cat: 'pritsos', src: 'img/album/pritsos-10.jpg', focus: { x: 0.45, y: 0.5 }, caption: "Stretched out on the rug, longer than you'd think possible." },
+	{ id: 'pritsos-11', cat: 'pritsos', src: 'img/album/pritsos-11.jpg', caption: "Pritsos on the softest blanket in the house. Of course." },
+	{ id: 'pritsos-12', cat: 'pritsos', src: 'img/album/pritsos-12.jpg', focus: { x: 0.3, y: 0.3 }, caption: "Somebody turned the bedroom upside down. Pritsos says it wasn't him." },
+	{ id: 'pritsos-13', cat: 'pritsos', src: 'img/album/pritsos-13.jpg', caption: "Belly up on the rug. Touch it at your own risk." },
+	{ id: 'tertel-01', cat: 'tertel', src: 'img/album/tertel-01.jpg', caption: "Baby Tertel versus a piece of string. The string lost." },
+	{ id: 'tertel-02', cat: 'tertel', src: 'img/album/tertel-02.jpg', caption: "Tertel at dinner. For once: silence." },
+	{ id: 'tertel-03', cat: 'tertel', src: 'img/album/tertel-03.jpg', focus: { x: 0.5, y: 0.6 }, caption: "Tertel on her way to tell you something. It will take a while." },
+	{ id: 'tertel-04', cat: 'tertel', src: 'img/album/tertel-04.jpg', caption: "Tertel fits in the bowl. Mostly." },
+	{ id: 'tertel-05', cat: 'tertel', src: 'img/album/tertel-05.jpg', focus: { x: 0.5, y: 0.25 }, caption: "Tertel being squeezed. Listen closely: MEEEEW." },
+	{ id: 'tertel-06', cat: 'tertel', src: 'img/album/tertel-06.jpg', caption: "Tertel exploring the garden, looking for trouble." },
+	{ id: 'tertel-07', cat: 'tertel', src: 'img/album/tertel-07.jpg', focus: { x: 0.35, y: 0.4 }, caption: "Caught in the middle of some mischief. She regrets nothing." },
+	{ id: 'tertel-08', cat: 'tertel', src: 'img/album/tertel-08.jpg', caption: "Little Tertel, staring at the wall. Something was there. Probably." },
+	{ id: 'tuco-01', cat: 'tuco', src: 'img/album/tuco-01.jpg', focus: { x: 0.5, y: 0.55 }, caption: "Tail up, Tuco inspects his kingdom." },
+	{ id: 'tuco-02', cat: 'tuco', src: 'img/album/tuco-02.jpg', caption: "Tuco, not impressed by your camera." },
+	{ id: 'tuco-03', cat: 'tuco', src: 'img/album/tuco-03.jpg', caption: "Tuco in the garden, waiting for someone to annoy him." },
+	{ id: 'tuco-04', cat: 'tuco', src: 'img/album/tuco-04.jpg', focus: { x: 0.45, y: 0.6 }, caption: "A small fluffy guard under a big tree." },
+	{ id: 'tuco-05', cat: 'tuco', src: 'img/album/tuco-05.jpg', caption: "That tail is half of Tuco. The other half is attitude." },
+	{ id: 'tuco-06', cat: 'tuco', src: 'img/album/tuco-06.jpg', caption: "Tuco has taken the box. Any questions?" },
+	{ id: 'tuco-07', cat: 'tuco', src: 'img/album/tuco-07.jpg', caption: "The Fluffy Fury, up close. Step back slowly." },
+	{ id: 'tuco-08', cat: 'tuco', src: 'img/album/tuco-08.jpg', focus: { x: 0.5, y: 0.45 }, caption: "Tuco on top of the boxes. Watching. Judging." },
+	{ id: 'tuco-09', cat: 'tuco', src: 'img/album/tuco-09.jpg', caption: "Tuco in the tall grass. Good luck sneaking up on him." },
+	{ id: 'tuco-10', cat: 'tuco', src: 'img/album/tuco-10.jpg', focus: { x: 0.5, y: 0.6 }, caption: "Tuco heading home. Grumpily, of course." },
+	{ id: 'tuco-11', cat: 'tuco', src: 'img/album/tuco-11.jpg', caption: "A morning stretch next to the hose. Even this looks angry." },
+	{ id: 'tuco-12', cat: 'tuco', src: 'img/album/tuco-12.jpg', focus: { x: 0.5, y: 0.45 }, caption: "Tuco in the workshop, supervising. Badly." },
+	{ id: 'zifio-01', cat: 'zifio', src: 'img/album/zifio-01.jpg', caption: "Zifio, tongue out, totally relaxed." },
+	{ id: 'zifio-02', cat: 'zifio', src: 'img/album/zifio-02.jpg', focus: { x: 0.7, y: 0.8 }, caption: "Zifio and the Christmas wreath. Guess which one is cuter." },
+	{ id: 'zifio-03', cat: 'zifio', src: 'img/album/zifio-03.jpg', focus: { x: 0.55, y: 0.6 }, caption: "Zifio by the fireplace, waiting for someone to cuddle." },
+	{ id: 'zifio-04', cat: 'zifio', src: 'img/album/zifio-04.jpg', caption: "Zifio on the rug, ready to make a new friend." },
+	{ id: 'zifio-05', cat: 'zifio', src: 'img/album/zifio-05.jpg', caption: "One basket of fluff, delivered with love." },
+	{ id: 'zifio-06', cat: 'zifio', src: 'img/album/zifio-06.jpg', focus: { x: 0.5, y: 0.6 }, caption: "Zifio on the sofa, the softest cushion in the room." },
+	{ id: 'zifio-07', cat: 'zifio', src: 'img/album/zifio-07.jpg', caption: "Zifio sunbathing. Do not disturb. Actually, do: she loves it." },
+	{ id: 'zifio-08', cat: 'zifio', src: 'img/album/zifio-08.jpg', caption: "Upside down and still adorable." },
+	{ id: 'zifio-09', cat: 'zifio', src: 'img/album/zifio-09.jpg', focus: { x: 0.4, y: 0.6 }, caption: "Zifio posing on the white sofa. She knows." },
+	{ id: 'zifio-10', cat: 'zifio', src: 'img/album/zifio-10.jpg', caption: "Belly rubs? Belly rubs." },
+	{ id: 'zifio-11', cat: 'zifio', src: 'img/album/zifio-11.jpg', caption: "Zifio has melted into the sofa." },
+	{ id: 'zifio-12', cat: 'zifio', src: 'img/album/zifio-12.jpg', focus: { x: 0.4, y: 0.6 }, caption: "Zifio guarding the car. Nobody is driving anywhere." },
+	{ id: 'zifio-13', cat: 'zifio', src: 'img/album/zifio-13.jpg', caption: "Zifio, tongue out, falling asleep in the middle of a cuddle." },
+	{ id: 'zifio-14', cat: 'zifio', src: 'img/album/zifio-14.jpg', focus: { x: 0.45, y: 0.65 }, caption: "Peekaboo! Zifio under the duvet." },
+	{ id: 'zifio-15', cat: 'zifio', src: 'img/album/zifio-15.jpg', focus: { x: 0.55, y: 0.55 }, caption: "A blanket fort with one very cosy resident." }
 ];
+
+/**
+ * Album photos can also show a cat who isn't in the quiz (Mavro) or several cats at once (group).
+ * This is the name and title shown under those photos (Greek in catmas-data-el.js, photoWho).
+ */
+var CATMAS_PHOTO_WHO = {
+	mavro: { name: 'Mavro', title: "Gkri's sister, Mum's daughter" },
+	group: { name: 'The gang', title: 'Family photo' }
+};
 
 var CATMAS_DAYS = [
 	{ title: "Advent Begins", q: [

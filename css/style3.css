@@ -2053,3 +2053,40 @@ video.is-expandable:focus-visible { outline: 3px solid #617228; outline-offset: 
 	.intro__nav .intro__btn,
 	.quiz__nav:not(.quiz__nav--days) .intro__btn { font-size: 1.02em; }
 }
+
+/* Tile hover title: no number in front when the title already contains it (see main3.js) */
+.title:not([data-number])::before { display: none; }
+
+/* "Meet the cats": the little play button next to a cat's title (opens the cat's video, with sound) */
+.intro__cat-video {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.7em;
+	height: 1.7em;
+	margin: 0 0 0 0.6em;
+	padding: 0 0 0 0.12em; /* the triangle looks centred */
+	-webkit-appearance: none;
+	appearance: none;
+	flex: none;
+	vertical-align: middle;
+	position: relative;
+	top: -0.15em; /* sits level with the title text */
+	font-size: 0.8em;
+	line-height: 1;
+	color: #fff;
+	background: #cc0019;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	box-shadow: 0 0 0 2px #c5a24c, 0 2px 6px rgba(0, 0, 0, 0.2);
+	cursor: pointer;
+	transition: transform 0.15s ease;
+	animation: cat-video-pulse 2.2s ease-in-out infinite;
+}
+.intro__cat-video:hover { transform: scale(1.12); }
+.intro__cat-video:focus-visible { outline: 3px solid #617228; outline-offset: 2px; }
+@keyframes cat-video-pulse {
+	0%, 100% { box-shadow: 0 0 0 2px #c5a24c, 0 2px 6px rgba(0, 0, 0, 0.2); }
+	50% { box-shadow: 0 0 0 5px rgba(197, 162, 76, 0.45), 0 2px 6px rgba(0, 0, 0, 0.2); }
+}
+@media (prefers-reduced-motion: reduce) { .intro__cat-video { animation: none; } }

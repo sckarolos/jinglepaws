@@ -248,7 +248,13 @@
 		try { if( on ) localStorage.removeItem(SOUND_KEY); else localStorage.setItem(SOUND_KEY, 'off'); } catch(e) {}
 		if( !on ) stopMusic();
 		else if( !musicPlaying() ) startMusic();
+		listeners.forEach(function(fn) { try { fn(on); } catch(e) {} });
 	}
+	// Other parts of the game (the ending video) are told when the 🔊/🔇 button changes.
+	var listeners = [];
+	function onChange(fn) { listeners.push(fn); }
+	// Make sure the music is playing (some phones pause it while a video plays its own sound).
+	function resumeMusic() { if( music && on && !musicPlaying() ) startMusic(); }
 	function setMusic(v) {
 		music = !!v;
 		try { localStorage.setItem(MUSIC_KEY, music ? 'on' : 'off'); } catch(e) {}
@@ -292,6 +298,8 @@
 		play: play,
 		isOn: function() { return on; },
 		setOn: setOn,
+		onChange: onChange,
+		resumeMusic: resumeMusic,
 		musicOn: function() { return music; },
 		preloadMusic: preloadMusic,
 		tryStart: tryStart,

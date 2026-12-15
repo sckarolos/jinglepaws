@@ -220,6 +220,7 @@
 				return false;
 			}
 			self.isAnimating = true;
+			Catmandu.clearView();  // back on the tiles list: a refresh now continues from here
 			self._hidePreviewTitle();
 			self._hideContent();
 
@@ -362,7 +363,12 @@
 
 	Calendar.prototype._showPreviewTitle = function(text, number) {
 		this.dayPreview.innerHTML = text;
-		this.dayPreview.setAttribute('data-number', parseInt(number+1));
+		// The tile number goes in front of the title, unless the title already says it
+		// ("Round 5 of 10", "December 5"): then it would show twice.
+		var n = String(parseInt(number+1));
+		var numbersInText = String(text).replace(/<[^>]*>/g, '').match(/\d+/g) || [];
+		if( numbersInText.indexOf(n) >= 0 ) this.dayPreview.removeAttribute('data-number');
+		else this.dayPreview.setAttribute('data-number', n);
 		
 		this.txtfx = new TextFx(this.dayPreview);
 		this.txtfx.hide();
@@ -626,6 +632,14 @@
 			Catmandu.prepare(calendarEl, contentEl);
 			contents = contentEl.querySelectorAll('.content__block');
 			var calendar = new Calendar(calendarEl);
+			// After a refresh, reopen the tile (or the results page) the player was on.
+			var saved = Catmandu.takeSavedView();
+			var day = saved && calendar.days[saved.tile - 1];
+			if( day && day.isActive ) {
+				day.clickFn();
+				return;
+			}
+			if( saved ) Catmandu.clearView();
 			anime({
 				targets: calendar.days.map(function(d) { return d.cube; }),
 				duration: 600,

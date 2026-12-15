@@ -39,12 +39,11 @@
 	}));
 	// the fonts (Lilita One etc.)
 	if( document.fonts && document.fonts.ready ) tasks.push(document.fonts.ready);
-	// every cat photo: the avatars and the album
+	// the cat avatars (album photos are many, so they load only when one is unlocked or shown)
 	var seen = {};
 	function addImage(src) { if( src && !seen[src] ) { seen[src] = true; tasks.push(image(src)); } }
 	addImage('img/logo3.png');
 	if( window.CATMAS_CATS ) Object.keys(CATMAS_CATS).forEach(function(k) { addImage(CATMAS_CATS[k].photo); });
-	if( window.CATMAS_PHOTOS ) CATMAS_PHOTOS.forEach(function(p) { addImage(p.src); });
 	// the intro video on the first screen
 	tasks.push(media(document.querySelector('video.intro__hero')));
 	// the background music
