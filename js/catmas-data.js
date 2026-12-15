@@ -74,158 +74,197 @@ var CATMAS_PHOTOS = [
 
 var CATMAS_DAYS = [
 	{ title: "Advent Begins", q: [
-		["The advent calendar arrives. What do you do?", { pritsos: "Work out which door hides the best chocolate", gkri: "Eat all the chocolates at once", fwkia: "Hide until the excitement is over", tertel: "Mew at it loudly for no reason" }],
-		["Your December plans are...", { gkri: "Fire, snacks, nap. Repeat.", zifio: "Cuddles with everyone I meet", tuco: "Being furious about all of it" }],
-		["Pick a Christmas smell:", { gkri: "Roast dinner", zifio: "Fresh shampoo (someone else had to do it)", pritsos: "A mouse, somewhere behind the tree", fwkia: "Nothing. Nobody. Peace." }]
+		["The advent calendar arrives. What do you do?", { pritsos: "Work out which door hides the best chocolate", gkri: "Eat a few chocolates ahead of schedule", fwkia: "Let everyone else get excited first", tertel: "Open them all and pretend it wasn't me" }],
+		["Your December plans are...", { gkri: "Blanket, sofa, something tasty. Repeat.", zifio: "Seeing everyone I know, as often as possible", tuco: "Honestly? Getting through it." }],
+		["Pick a Christmas smell:", { gkri: "Something roasting in the oven", zifio: "Fresh flowers and perfume", pritsos: "Pine needles after a long walk", fwkia: "Clean air and no crowds" }]
 	]},
 	{ title: "Deck the Halls", q: [
-		["Time to decorate. Your job?", { tertel: "Knocking ornaments off and mewing about it", pritsos: "Hunting the tinsel", tuco: "Growling at the box of decorations" }],
-		["Your favourite decoration:", { zifio: "A pretty bow, worn on my head", gkri: "Anything next to the fireplace", fwkia: "None. I'm under the bed.", tertel: "The one I just broke" }],
-		["Someone hangs an ornament crooked. You...", { pritsos: "Notice instantly. Obviously.", tuco: "Make a strange angry noise at it", zifio: "Didn't notice, too busy getting cuddles" }]
+		["Time to decorate. Your job?", { tertel: "Making a mess and telling everyone about it", pritsos: "Planning where every ornament goes", tuco: "Complaining about the tangled lights" }],
+		["Your favourite decoration:", { zifio: "A pretty bow", gkri: "Anything that smells of cinnamon", fwkia: "A single candle in a quiet corner", tertel: "The one that plays a song when you press it" }],
+		["Someone hangs an ornament crooked. You...", { pritsos: "Notice instantly. Obviously.", tuco: "Say something about it. Loudly.", zifio: "Didn't notice, I was chatting" }]
 	]},
 	{ title: "Cosy Socks", q: [
-		["Pick your winter socks:", { zifio: "Fluffy pink ones with pom-poms", tuco: "Socks? I attack socks.", gkri: "Thick warm ones, near the fire" }],
-		["Cold morning. Getting out of bed is...", { gkri: "Only possible if breakfast is involved", pritsos: "Already done. I've been hunting since 5 a.m.", tertel: "Done while mewing loudly to wake everyone", fwkia: "Not happening. Nobody can find my bed anyway." }],
-		["Best place to warm up:", { gkri: "Right next to the fire", zifio: "On a stranger's lap", fwkia: "Somewhere nobody will ever look", tuco: "Anywhere, as long as nobody touches me" }]
+		["Pick your winter socks:", { zifio: "Fluffy pink ones with pom-poms", tuco: "Black. No patterns, no fuss.", gkri: "The thickest, warmest pair I own" }],
+		["Cold morning. Getting out of bed is...", { gkri: "Only possible if breakfast is involved", pritsos: "Already done. I've had a busy morning.", tertel: "Done with lots of complaining, so everyone knows", fwkia: "Not happening until the house is quiet" }],
+		["Best place to warm up:", { gkri: "Right by the radiator with a hot drink", zifio: "Snuggled up with friends", fwkia: "Somewhere nobody will bother me", tuco: "Anywhere, as long as nobody touches me" }]
 	]},
 	{ title: "Gift Wrapping", q: [
-		["Your wrapping style:", { tertel: "Sit on the paper and mew until someone notices", pritsos: "Perfect folds. I'm the smart one.", tuco: "Fight the tape. The tape wins.", zifio: "Get tangled in the ribbon and wait to be rescued" }],
-		["The ribbon is...", { pritsos: "Prey", zifio: "A pretty accessory", gkri: "Is it edible?" }],
-		["You find your own present hidden in a cupboard. You...", { tertel: "Tell the whole house, loudly", fwkia: "Stay in the cupboard. Great hiding spot.", gkri: "Check if it's food" }]
+		["Your wrapping style:", { tertel: "Messy, and I show everyone the result", pritsos: "Perfect folds. Measured twice.", tuco: "I fight the tape. The tape wins.", zifio: "I ask someone to help me" }],
+		["The ribbon is...", { pritsos: "Curled with scissors, like a pro", zifio: "The best part. The prettier the better.", gkri: "Is it tied around a box of chocolates?" }],
+		["You find your own present hidden in a cupboard. You...", { tertel: "Tell the whole house", fwkia: "Close the cupboard and keep it to myself", gkri: "Shake it to see if it's something to eat" }]
 	]},
 	{ title: "Letters to Santa", q: [
-		["Your letter to Santa is...", { gkri: "A shopping list of snacks", tuco: "One furious paragraph", zifio: "Covered in hearts", pritsos: "Long, clever and full of demands" }],
-		["Have you been good this year?", { tertel: "Not even a little bit", zifio: "Everyone says I'm perfect", tuco: "Define good. Then fight me." }],
-		["What will you ask Santa for?", { gkri: "A bigger fireplace", pritsos: "Something that moves, so I can hunt it", fwkia: "To be left alone", zifio: "Someone to brush my fur" }]
+		["Your letter to Santa is...", { gkri: "Mostly a list of snacks", tuco: "Short. One line. No small talk.", zifio: "Covered in hearts", pritsos: "Long, organised, with bullet points" }],
+		["Have you been good this year?", { tertel: "Not even a little bit", zifio: "Everyone says I'm lovely", tuco: "Define 'good'. Then we'll talk." }],
+		["What will you ask Santa for?", { gkri: "A bigger sofa", pritsos: "A puzzle nobody can solve", fwkia: "To be left alone", zifio: "Someone to do my hair" }]
 	]},
 	{ title: "Snow Day", q: [
-		["It snowed overnight! First thing you do:", { pritsos: "Hunt snowflakes", gkri: "Move closer to the fire", tertel: "Mew at the window for an hour", fwkia: "Hide. Snow means visitors." }],
-		["Snowball fight. Your role:", { tuco: "Furious, and hitting everyone", zifio: "Cute bystander everyone protects", gkri: "In charge of the hot snacks" }],
-		["You build a snowman. It has...", { zifio: "A pretty scarf and a big smile", tuco: "An angry face", pritsos: "A clever trap inside", fwkia: "A sign that says GO AWAY" }]
+		["It snowed overnight! First thing you do:", { pritsos: "Out first, footprints everywhere", gkri: "Make a hot chocolate and watch", tertel: "Wake everyone up to tell them", fwkia: "Enjoy it from the window. Alone." }],
+		["Snowball fight. Your role:", { tuco: "Grumpy, but I never miss", zifio: "The one everyone protects", gkri: "In charge of the hot drinks" }],
+		["You build a snowman. It has...", { zifio: "A pretty scarf and a big smile", tuco: "A frown. Very realistic.", pritsos: "Perfect proportions", fwkia: "Nobody saw me build it" }]
 	]},
 	{ title: "Christmas Lights", q: [
-		["Pick the lights:", { zifio: "Pink and sparkly, like me", tertel: "Flashing ones, to mew at", fwkia: "Lights? I'm under the bed, in the dark." }],
-		["Driving around to see light displays. You are...", { tertel: "Mewing the entire journey", tuco: "Growling at every light", fwkia: "Staying at home, obviously", gkri: "Asleep and warm in the back seat" }],
-		["One bulb is out and the whole string is dead. You...", { pritsos: "Find the broken one in seconds", tertel: "Chew the wire (naughty)", zifio: "Look sad until someone fixes it" }]
+		["Pick the lights:", { zifio: "Pink and sparkly", tertel: "Flashing, the brighter the better", fwkia: "Dim, soft and calm" }],
+		["Driving around to see light displays. You are...", { tertel: "Talking the entire trip", tuco: "Asking how long this will take", fwkia: "Staying home, thanks", gkri: "Asleep in the back seat" }],
+		["One bulb is out and the whole string is dead. You...", { pritsos: "Find the broken one in seconds", tertel: "Fiddle with the plug (bad idea)", zifio: "Look sad until someone fixes it" }]
 	]},
 	{ title: "The Tree", q: [
-		["Real tree or fake tree?", { pritsos: "Real. It has bugs to hunt.", tuco: "Neither. I hate the tree.", zifio: "Whichever I look prettiest next to", fwkia: "I won't be in the room either way" }],
-		["Your spot near the tree:", { gkri: "Between the tree and the fire", tertel: "Inside it, mewing", zifio: "Under it, waiting for cuddles" }],
-		["The tree falls over. Who did it?", { tertel: "Me. And I'll mew about it.", pritsos: "I was hunting. It was worth it.", tuco: "The tree started it" }]
+		["Real tree or fake tree?", { pritsos: "Real. I'll go and choose it myself.", tuco: "Neither. Too much fuss.", zifio: "Whichever looks best in photos", fwkia: "A tiny one, in my own room" }],
+		["Your spot near the tree:", { gkri: "Between the tree and the snacks", tertel: "Right in the middle, where everyone sees me", zifio: "Next to whoever is handing out presents" }],
+		["The tree falls over. Who did it?", { tertel: "Me. And I'll tell you all about it.", pritsos: "I was testing something. It was worth it.", tuco: "The tree started it" }]
 	]},
 	{ title: "Hot Chocolate", q: [
-		["Your hot chocolate needs...", { gkri: "To be sugar-free. Doctor's orders. Sigh.", zifio: "Whipped cream on my nose", tuco: "To stay away from me" }],
-		["You spill some. You...", { tertel: "Knock the rest over too", pritsos: "Calculate the exact spill radius", zifio: "Look cute until it's cleaned up", fwkia: "Leave the room before anyone asks" }],
-		["Best mug:", { fwkia: "Whichever one I can hide behind", zifio: "The prettiest one", tuco: "The one with an angry face" }]
+		["Your hot chocolate needs...", { gkri: "Extra everything", zifio: "Whipped cream and sprinkles on top", tuco: "To stop being so hot" }],
+		["You spill some. You...", { tertel: "Somehow spill the rest", pritsos: "Clean it before anyone notices", zifio: "Look cute until someone helps", fwkia: "Leave the room before anyone asks" }],
+		["Best mug:", { fwkia: "My own. Nobody else uses it.", zifio: "The prettiest one", tuco: "The one with a grumpy face" }]
 	]},
 	{ title: "Movie Night", q: [
-		["Christmas movie night. You pick...", { zifio: "A romantic Christmas comedy", pritsos: "A clever mystery", tuco: "Anything with a fight in it", fwkia: "I watch nothing with anyone" }],
-		["During the movie you...", { gkri: "Fall asleep by the fire in ten minutes", tertel: "Mew through every quiet scene", pritsos: "Chase the people on the screen" }],
-		["Your favourite kind of character:", { tuco: "The grumpy one", zifio: "The princess everyone loves", tertel: "The silly one who causes trouble" }]
+		["Christmas movie night. You pick...", { zifio: "A romantic Christmas comedy", pritsos: "A clever mystery", tuco: "Anything with a car chase", fwkia: "Something I watch alone, later" }],
+		["During the movie you...", { gkri: "Fall asleep within ten minutes", tertel: "Comment on every scene", pritsos: "Guess the ending in the first five minutes" }],
+		["Your favourite kind of character:", { tuco: "The grumpy one", zifio: "The one everyone adores", tertel: "The troublemaker" }]
 	]},
 	{ title: "Baking Day", q: [
-		["In the kitchen you are...", { gkri: "The official taste tester", tertel: "Mewing for scraps, non-stop", zifio: "Covered in flour, still adorable", pritsos: "Hunting the kitchen mouse" }],
-		["What are you baking?", { gkri: "Anything sugar-free that still tastes good", pritsos: "A complicated recipe, perfectly", tuco: "Nothing. The oven made a noise at me.", fwkia: "Nothing. Too many people in the kitchen." }],
-		["The cookies burned. You...", { tuco: "Hiss at the oven", tertel: "Eat them anyway", zifio: "Wait for someone to bake new ones" }]
+		["In the kitchen you are...", { gkri: "The official taste tester", tertel: "Asking 'is it ready yet?' every minute", zifio: "Covered in flour, still smiling", pritsos: "Following the recipe to the gram" }],
+		["What are you baking?", { gkri: "Anything with butter", pritsos: "A complicated recipe, perfectly", tuco: "Nothing. The oven and I don't get along.", fwkia: "Nothing. Too many people in the kitchen." }],
+		["The cookies burned. You...", { tuco: "Glare at the oven", tertel: "Eat them anyway and complain", zifio: "Wait for someone to bake new ones" }]
 	]},
 	{ title: "The Christmas Party", q: [
-		["At the Christmas party you are...", { zifio: "Cuddling every guest", gkri: "At the buffet", fwkia: "Not there" }],
-		["Party outfit:", { zifio: "A sparkly bow", tuco: "Maximum fluff, maximum attitude", tertel: "Anything, as long as people hear me", pritsos: "Something practical for hunting" }],
-		["When do you leave?", { gkri: "When the food is gone", fwkia: "I never arrived", pritsos: "Never. I don't get tired.", tuco: "After a fight with someone's handbag" }]
+		["At the Christmas party you are...", { zifio: "Talking to every guest", gkri: "At the buffet", fwkia: "Not there" }],
+		["Party outfit:", { zifio: "A sparkly bow", tuco: "Whatever I was already wearing", tertel: "Something nobody can miss", pritsos: "Something practical I can move in" }],
+		["When do you leave?", { gkri: "When the food runs out", fwkia: "I never arrived", pritsos: "Never. I don't get tired.", tuco: "After the first annoying conversation" }]
 	]},
 	{ title: "Christmas Shopping", q: [
-		["Your shopping style:", { pritsos: "Research everything, buy the best", tertel: "Mew until someone buys it for me", zifio: "Get lost and let a stranger help" }],
-		["In a busy shop you...", { zifio: "Make ten new friends", tuco: "Growl at anyone who gets too close", fwkia: "I would never go to a busy shop" }],
-		["Best gift to give:", { gkri: "A heated blanket", pritsos: "A puzzle toy", fwkia: "I don't give gifts. Or open the door.", zifio: "A big hug" }]
+		["Your shopping style:", { pritsos: "Research everything, buy the best", tertel: "Point at things until someone buys them", zifio: "Get lost and ask someone friendly for help" }],
+		["In a busy shop you...", { zifio: "Make ten new friends", tuco: "Sigh loudly at the queue", fwkia: "I would never go to a busy shop" }],
+		["Best gift to give:", { gkri: "A cosy blanket", pritsos: "A tricky puzzle", fwkia: "I don't do gifts. Or doorbells.", zifio: "A big hug" }]
 	]},
 	{ title: "Carol Singers", q: [
-		["Carol singers knock on the door. You...", { tertel: "Mew louder than them", fwkia: "Hide until they leave", zifio: "Go out and cuddle them all", tuco: "Growl at the door" }],
-		["Your singing voice:", { tertel: "Loud, non-stop, out of tune", tuco: "Strange noises nobody can explain", zifio: "Sweet, with a little sniffle" }],
-		["Best time for a carol:", { tertel: "4 a.m., in the hallway", gkri: "By the fire after dinner", pritsos: "Never. Carols scare the mice away.", fwkia: "Never. Carols bring people." }]
+		["Carol singers knock on the door. You...", { tertel: "Join in, louder than them", fwkia: "Pretend nobody's home", zifio: "Invite them all in", tuco: "Close the curtains" }],
+		["Your singing voice:", { tertel: "Loud, constant, slightly off-key", tuco: "Nobody has asked twice", zifio: "Sweet, if a bit sniffly" }],
+		["Best time for a carol:", { tertel: "4 a.m., in the hallway", gkri: "After a big dinner", pritsos: "Never. It's distracting.", fwkia: "Never. Carols bring people." }]
 	]},
 	{ title: "Christmas Jumpers", q: [
-		["Your Christmas jumper has...", { zifio: "A cute kitten in a Santa hat", tuco: "An angry reindeer on it", fwkia: "A seal. Obviously." }],
-		["Someone is wearing the same jumper. You...", { tuco: "Hiss at them", zifio: "Hug them, we're twins now", pritsos: "Find a smarter jumper", fwkia: "Leave. Too much attention." }],
-		["The jumper is itchy. You...", { tertel: "Mew about it all day", gkri: "Wear it anyway, it's warm", tuco: "Destroy it", zifio: "Let someone take it off for me" }]
+		["Your Christmas jumper has...", { zifio: "A cute kitten in a Santa hat", tuco: "No reindeer. Ideally, no jumper.", fwkia: "Nothing on it. Plain grey." }],
+		["Someone is wearing the same jumper. You...", { tuco: "Go and change. Annoyed.", zifio: "Hug them, we're twins now", pritsos: "Point out that mine fits better", fwkia: "Leave. Too much attention." }],
+		["The jumper is itchy. You...", { tertel: "Complain about it all day", gkri: "Keep it on, it's warm", tuco: "Take it off and never wear it again", zifio: "Let someone help me take it off" }]
 	]},
 	{ title: "Gingerbread House", q: [
-		["Building a gingerbread house. You...", { pritsos: "Design it perfectly, then hunt the gingerbread man", gkri: "Eat the walls before they're built", tertel: "Sit on it. Oops.", zifio: "Decorate it with pretty icing" }],
-		["It collapses. You...", { tuco: "Attack the pieces", tertel: "Mew like it's someone else's fault", fwkia: "Use it as a hiding place" }],
-		["Best decoration:", { gkri: "Gumdrops. Sugar-free ones.", fwkia: "A Do Not Disturb sign", pritsos: "A gingerbread mouse to catch" }]
+		["Building a gingerbread house. You...", { pritsos: "Design it perfectly, with a floor plan", gkri: "Eat the walls before they're built", tertel: "Break it. Oops.", zifio: "Decorate it with pretty icing" }],
+		["It collapses. You...", { tuco: "Say 'I knew it'", tertel: "Blame someone else, loudly", fwkia: "Quietly leave the room" }],
+		["Best decoration:", { gkri: "Gumdrops. Many gumdrops.", fwkia: "A 'Do Not Disturb' sign", pritsos: "A little door that actually opens" }]
 	]},
 	{ title: "Secret Santa", q: [
 		["Secret Santa: who did you get?", { pritsos: "I worked it out before the draw", tertel: "I told everyone immediately", fwkia: "I didn't take part" }],
-		["Your Secret Santa gift:", { gkri: "A tin of (sugar-free) biscuits", zifio: "A hairbrush, please", tuco: "A box I can attack", pritsos: "A feather wand" }],
-		["You get a terrible gift. You...", { tuco: "Make a furious noise", zifio: "Love it anyway, and hug them", tertel: "Knock it off the table" }]
+		["Your Secret Santa gift:", { gkri: "A tin of biscuits", zifio: "A hairbrush, please", tuco: "A gift card. No effort, no fuss.", pritsos: "A puzzle box" }],
+		["You get a terrible gift. You...", { tuco: "Say exactly what I think", zifio: "Love it anyway, and hug them", tertel: "'Accidentally' drop it" }]
 	]},
 	{ title: "Ice Skating", q: [
-		["On the ice you are...", { pritsos: "Fast and never stopping", zifio: "Holding a stranger's hand", gkri: "At the café with a hot drink", fwkia: "Not there" }],
-		["You fall over. You...", { zifio: "Lie there until someone helps", tuco: "Growl at the ice", tertel: "Mew loudly until everyone looks" }],
-		["Best part of the ice rink:", { gkri: "The heated bench", pritsos: "Chasing the skaters", tuco: "Hissing at the ice machine" }]
+		["On the ice you are...", { pritsos: "Fast and never stopping", zifio: "Holding hands with whoever is closest", gkri: "At the café with a hot drink", fwkia: "Not there" }],
+		["You fall over. You...", { zifio: "Stay down until someone helps", tuco: "Blame the ice", tertel: "Make sure everyone saw" }],
+		["Best part of the ice rink:", { gkri: "The heated bench", pritsos: "Racing the fastest skater", tuco: "The exit" }]
 	]},
 	{ title: "Mistletoe", q: [
-		["You find yourself under the mistletoe. You...", { zifio: "Wait there for a kiss", fwkia: "Hiss. Nobody touches me.", tertel: "Try to eat it" }],
-		["Your love language:", { gkri: "Cuddles by the fire", fwkia: "Staying far away from you", pritsos: "Bringing you something I caught", tuco: "Not attacking you" }],
-		["Winter date idea:", { gkri: "A fireplace and a big dinner", fwkia: "No date. No people.", pritsos: "A midnight hunt", tertel: "A long chat (mostly me mewing)" }]
+		["You find yourself under the mistletoe. You...", { zifio: "Wait there, smiling", fwkia: "Step away before anyone notices", tertel: "Announce it to the room" }],
+		["Your love language:", { gkri: "Sharing my favourite snack (sometimes)", fwkia: "Giving people space", pritsos: "Bringing you something I found", tuco: "Not complaining. That's love." }],
+		["Winter date idea:", { gkri: "A long dinner by the window", fwkia: "No date. A book, alone.", pritsos: "A midnight adventure", tertel: "A long chat (mostly me talking)" }]
 	]},
 	{ title: "Christmas Market", q: [
-		["First stop at the Christmas market:", { gkri: "The food stalls", zifio: "Saying hi to every stranger", tuco: "Growling at the giant reindeer", pritsos: "The stall with the feather toys" }],
-		["You buy...", { fwkia: "Nothing. I didn't go.", tertel: "Whatever I mewed loudest about", gkri: "One of every pastry" }],
-		["The market is too crowded. You...", { fwkia: "I'm already at home", tuco: "Push through, hissing", zifio: "Love it! More people to cuddle" }]
+		["First stop at the Christmas market:", { gkri: "The food stalls", zifio: "Saying hi to everyone", tuco: "The exit, after five minutes", pritsos: "The stall with clever wooden toys" }],
+		["You buy...", { fwkia: "Nothing. I didn't go.", tertel: "Whatever I pointed at first", gkri: "One of every pastry" }],
+		["The market is too crowded. You...", { fwkia: "I'm already home", tuco: "Push through, muttering", zifio: "Great! More people to meet" }]
 	]},
 	{ title: "The Longest Night", q: [
-		["It's the longest night of the year. You...", { gkri: "Sleep by the fire for all of it", pritsos: "Hunt all night", tertel: "Mew all night" }],
-		["Night-time activity:", { pritsos: "Zoomies after imaginary mice", tuco: "Making strange noises in the dark", fwkia: "Moving to a new hiding spot" }],
-		["Pick a light in the dark:", { gkri: "The fireplace glow", zifio: "Pretty fairy lights", pritsos: "A torch beam to chase" }]
+		["It's the longest night of the year. You...", { gkri: "Sleep through all of it", pritsos: "Stay up exploring", tertel: "Keep everyone awake" }],
+		["Night-time activity:", { pritsos: "Running around the house at 3 a.m.", tuco: "Lying awake, annoyed at every sound", fwkia: "Finally having the house to myself" }],
+		["Pick a light in the dark:", { gkri: "A crackling fireplace", zifio: "Pretty fairy lights", pritsos: "A torch, to go exploring" }]
 	]},
 	{ title: "Going Home", q: [
 		["Travelling for Christmas. You pack...", { pritsos: "Exactly what I need, nothing more", zifio: "Nothing. Someone packs for me.", gkri: "Mostly snacks", fwkia: "I'm not going" }],
-		["On the way you...", { tertel: "Mew the entire trip", tuco: "Growl from inside the carrier", gkri: "Sleep the whole time" }],
-		["You arrive. First thing:", { gkri: "Find the fireplace", zifio: "Cuddles with everyone, even the neighbours", pritsos: "Check every room for creatures", fwkia: "Find the best hiding spot" }]
+		["On the way you...", { tertel: "Ask 'are we there yet?' every five minutes", tuco: "Complain about the traffic", gkri: "Sleep the whole time" }],
+		["You arrive. First thing:", { gkri: "Find the kitchen", zifio: "Hug everyone, even the neighbours", pritsos: "Explore every room", fwkia: "Find the quietest corner" }]
 	]},
 	{ title: "Last-Minute Panic", q: [
-		["It's the 23rd and you forgot a gift. You...", { pritsos: "Impossible. I planned everything.", tertel: "Mew about it loudly", zifio: "Give a big hug instead" }],
-		["The house is a mess and guests are coming. You...", { fwkia: "Guests? I'm gone.", tertel: "Make it messier", tuco: "Guard the door, growling", gkri: "Nap through it" }],
-		["Stress snack:", { gkri: "Whatever is in the fridge (sugar-free)", pritsos: "Something I caught myself", tuco: "No snack. Just rage." }]
+		["It's the 23rd and you forgot a gift. You...", { pritsos: "Impossible. I planned everything.", tertel: "Panic out loud", zifio: "Give a big hug instead" }],
+		["The house is a mess and guests are coming. You...", { fwkia: "Guests? I'm gone.", tertel: "Somehow make it messier", tuco: "Grumble while I tidy", gkri: "Nap until it's over" }],
+		["Stress snack:", { gkri: "Whatever is in the fridge", pritsos: "No time for snacks, I'm busy", tuco: "No snack. Just a bad mood." }]
 	]},
 	{ title: "Christmas Eve", q: [
-		["Your Christmas Eve tradition:", { gkri: "Dinner, then the fire, then sleep", zifio: "Cuddles with all the visitors", fwkia: "Hiding from all the visitors" }],
-		["What do you leave out for Santa?", { gkri: "Nothing, I ate it", pritsos: "A mouse I caught", tuco: "A warning", tertel: "A very loud welcome" }],
-		["Can you sleep tonight?", { fwkia: "Yes, far away from all of you", tertel: "No, and neither will anyone else", pritsos: "Sleep? There might be reindeer to hunt." }]
+		["Your Christmas Eve tradition:", { gkri: "Dinner, then sofa, then sleep", zifio: "Visiting everyone I love", fwkia: "A quiet evening on my own" }],
+		["What do you leave out for Santa?", { gkri: "Nothing, I ate it", pritsos: "A test to see if he's real", tuco: "A note: 'Don't wake me.'", tertel: "A very loud welcome" }],
+		["Can you sleep tonight?", { fwkia: "Yes, far away from all of you", tertel: "No, and neither will anyone else", pritsos: "Sleep? There's too much to figure out." }]
 	]},
 	{ title: "Merry Catmas!", q: [
-		["Christmas morning, you wake up...", { tertel: "At 5 a.m., mewing for everyone", gkri: "At noon, by the fire", zifio: "When someone comes to cuddle me", fwkia: "Somewhere nobody can find me" }],
-		["Opening presents, you...", { tuco: "Attack the wrapping paper", pritsos: "Work out what's inside before opening it", zifio: "Wait for someone to open them for me" }],
-		["Christmas dinner. Your plate is...", { gkri: "Full. Then full again.", tertel: "Someone else's", fwkia: "Taken away to eat alone" }]
+		["Christmas morning, you wake up...", { tertel: "At 5 a.m., and I wake everyone", gkri: "At noon", zifio: "When someone brings breakfast in bed", fwkia: "Before everyone, to enjoy the quiet" }],
+		["Opening presents, you...", { tuco: "Rip the paper off, no ceremony", pritsos: "Guess what's inside before opening it", zifio: "Wait for someone to open them for me" }],
+		["Christmas dinner. Your plate is...", { gkri: "Full. Then full again.", tertel: "Someone else's", fwkia: "Taken to another room" }]
 	]},
 	{ title: "Boxing Day", q: [
-		["Boxing Day plan:", { gkri: "Do not leave the fire", pritsos: "Hunt whatever moves", zifio: "Visit everyone for cuddles", tuco: "Destroy the leftover boxes" }],
-		["What happens to all the boxes?", { tuco: "I fight them", tertel: "I sit in one and mew", fwkia: "I hide in the biggest one, forever" }],
-		["Relatives are visiting. You are...", { zifio: "Everyone's favourite", fwkia: "Gone. Totally gone.", tuco: "Growling at the uncle", gkri: "Wherever the leftovers are" }]
+		["Boxing Day plan:", { gkri: "Do not leave the sofa", pritsos: "Sales! I've planned my route.", zifio: "Visit everyone again", tuco: "Recover from yesterday" }],
+		["What happens to all the boxes?", { tuco: "Flattened, with a sigh", tertel: "I build a fort and show everyone", fwkia: "I keep the biggest one. For me." }],
+		["Relatives are visiting. You are...", { zifio: "Everyone's favourite", fwkia: "Out. Very out.", tuco: "Arguing with an uncle", gkri: "Wherever the leftovers are" }]
 	]},
 	{ title: "Leftovers", q: [
-		["Leftovers for breakfast?", { gkri: "Leftovers for every meal", pritsos: "I'd rather catch my own", tertel: "Yes, and I'll mew until I get some", fwkia: "Later, when everyone has gone" }],
-		["The last slice of cake. You...", { tertel: "Knock it on the floor", tuco: "Guard it, growling", gkri: "It's already gone" }],
-		["The fridge is empty. You...", { gkri: "Stare into it, hoping", pritsos: "Hunt for dinner instead", zifio: "Look sad until someone orders food", fwkia: "Didn't notice. I'm under the bed." }]
+		["Leftovers for breakfast?", { gkri: "Leftovers for every meal", pritsos: "No, I'd rather make something new", tertel: "Yes, and I'll keep asking until I get some", fwkia: "Later, when everyone's gone" }],
+		["The last slice of cake. You...", { tertel: "Drop it on the floor", tuco: "Guard it with a stare", gkri: "Already gone" }],
+		["The fridge is empty. You...", { gkri: "Stare into it, hoping", pritsos: "Make something out of nothing", zifio: "Look sad until someone orders food", fwkia: "Didn't notice. I wasn't there." }]
 	]},
 	{ title: "The Big Nap", q: [
-		["Your nap position:", { gkri: "Curled up by the fire", fwkia: "Flat on my belly, like a seal", zifio: "In a stranger's arms" }],
-		["How long is a proper nap?", { gkri: "Fourteen hours", pritsos: "Naps are for cats who don't hunt", tertel: "Five minutes, then mew", tuco: "As long as nobody wakes me. Or else." }],
-		["Someone wakes you up. You...", { tuco: "Explode in fluffy fury", tertel: "Mew. A lot.", zifio: "Ask for cuddles" }]
+		["Your nap position:", { gkri: "Curled up on the sofa", fwkia: "Flat on my front, door closed", zifio: "Leaning on someone's shoulder" }],
+		["How long is a proper nap?", { gkri: "Fourteen hours", pritsos: "Naps are for people with nothing to do", tertel: "Five minutes, then I need attention", tuco: "As long as nobody wakes me. Or else." }],
+		["Someone wakes you up. You...", { tuco: "Make sure they regret it", tertel: "Start talking immediately", zifio: "Ask for a hug" }]
 	]},
 	{ title: "Board Games", q: [
-		["Family board game. You...", { pritsos: "Win. Every time.", tuco: "Flip the board in anger", fwkia: "Don't play. Don't watch.", zifio: "Sit on the board, cutely" }],
-		["Your favourite game piece:", { fwkia: "The one nobody takes out of the box", pritsos: "The mouse", tertel: "The one I can knock off the table" }],
-		["You're losing. You...", { tuco: "Make terrifying noises", zifio: "Get someone to help me", tertel: "Mew until the game ends", pritsos: "Losing? I don't lose." }]
+		["Family board game. You...", { pritsos: "Win. Every time.", tuco: "Flip the board", fwkia: "Don't play. Don't watch.", zifio: "Play for fun and cheer for everyone" }],
+		["Your favourite game piece:", { fwkia: "The one nobody takes out of the box", pritsos: "The one with the best strategy", tertel: "The one that makes a noise" }],
+		["You're losing. You...", { tuco: "Sulk, very visibly", zifio: "Ask someone to help me", tertel: "Distract everyone until the game ends", pritsos: "Losing? I don't lose." }]
 	]},
 	{ title: "Resolutions", q: [
-		["Your New Year's resolution:", { gkri: "Eat healthier (maybe)", pritsos: "Catch even more creatures", zifio: "Learn to groom myself", fwkia: "Avoid even more people" }],
+		["Your New Year's resolution:", { gkri: "Eat healthier (maybe)", pritsos: "Learn something new every week", zifio: "Learn to look after myself", fwkia: "See even fewer people" }],
 		["How long will it last?", { tertel: "I already forgot it", pritsos: "All year. I'm disciplined.", tuco: "Don't ask me that." }],
-		["What will you never change?", { zifio: "Being adorable", tuco: "Being furious", tertel: "Mewing" }]
+		["What will you never change?", { zifio: "Being lovely", tuco: "Being honest. Brutally.", tertel: "Being the centre of attention" }]
 	]},
 	{ title: "New Year's Eve", q: [
-		["New Year's Eve plan:", { zifio: "Party with everyone!", gkri: "Asleep by the fire by 10", fwkia: "Hidden far away", pritsos: "Hunting until sunrise" }],
-		["At midnight you...", { fwkia: "Already asleep in a hiding spot", gkri: "Eat 12 grapes, then 12 more", tertel: "Mew loudly along with the countdown" }],
-		["Fireworks are...", { tuco: "An outrage. I'm furious.", fwkia: "Another reason to hide", pritsos: "Prey in the sky", zifio: "Pretty!" }]
+		["New Year's Eve plan:", { zifio: "Party with everyone!", gkri: "Asleep by 10", fwkia: "Somewhere quiet, far away", pritsos: "Up till sunrise, doing something" }],
+		["At midnight you...", { fwkia: "Already asleep, door locked", gkri: "Eat 12 grapes, then 12 more", tertel: "Count down louder than anyone" }],
+		["Fireworks are...", { tuco: "Too loud. An outrage.", fwkia: "Another reason to stay inside", pritsos: "Fascinating. How do they work?", zifio: "So pretty!" }]
 	]}
+];
+
+/**
+ * Extra questions (not tied to a day). All questions - the days' ones above and these - form one pool:
+ * every new game deals random questions from it, and none repeats within a game.
+ * Add more freely: same format as above, and add the Greek version in the same position in
+ * catmas-data-el.js (extra), with the same cat behind each answer.
+ */
+var CATMAS_EXTRA = [
+	["A snowman appears in the garden. You...", { tuco: "Ignore it. It's just snow.", pritsos: "Wonder how long it'll last", zifio: "Take a selfie with it", fwkia: "Watch it from the window" }],
+	["Your ideal Christmas pyjamas:", { gkri: "Stretchy ones, for after dinner", zifio: "Pink with little hearts", tertel: "Ones nobody can miss", tuco: "Plain ones. No reindeer." }],
+	["Someone plays Christmas music very loudly. You...", { tertel: "Sing along, louder", fwkia: "Find a quieter room. Or house.", pritsos: "Make a better playlist", gkri: "Sleep through it" }],
+	["The doorbell rings on Christmas Day. You...", { zifio: "Run to greet whoever it is", fwkia: "Pretend I'm not here", tuco: "Ugh. Who now?", gkri: "Hope it's a food delivery" }],
+	["Pick a Christmas treat:", { gkri: "Something rich and chocolatey", pritsos: "Something I made myself", tertel: "Whatever someone else is eating", zifio: "Anything, if someone shares it with me" }],
+	["Wrapping paper is everywhere. You...", { tuco: "Clean it up, annoyed", tertel: "Throw it in the air", fwkia: "Avoid the room", pritsos: "Sort it: reuse, recycle" }],
+	["A new toy mouse under the tree. You...", { pritsos: "Figure out how it works", zifio: "Thank everyone for it, twice", gkri: "Check if it came with chocolate", tuco: "Wonder why anyone bought it" }],
+	["Your Christmas wish, in one word:", { fwkia: "Peace.", gkri: "Dinner.", zifio: "Hugs.", pritsos: "Adventure." }],
+	["A guest wants a selfie with you. You...", { zifio: "Pose and smile", fwkia: "Politely decline", tuco: "Ruin it with a frown", tertel: "Pull a silly face" }],
+	["The fire is lit. You...", { gkri: "Claim the best spot immediately", pritsos: "Check it was lit properly", tertel: "Sit too close and complain about the heat", fwkia: "Wait until everyone leaves, then sit there" }],
+	["Someone is wearing a Santa hat. You...", { tertel: "Steal it", zifio: "Want one too", tuco: "Refuse to wear one", pritsos: "Find a better one" }],
+	["Christmas morning, the house is quiet. You...", { tertel: "Fix that, loudly", gkri: "Go back to sleep", pritsos: "Get up and get things done", fwkia: "Enjoy it. Finally." }],
+	["Pick a Christmas colour:", { zifio: "Pink, obviously", fwkia: "Grey", tuco: "Black", gkri: "Golden, like a roast" }],
+	["Your role in the Christmas play:", { tertel: "The noisy donkey", pritsos: "The director", zifio: "The star everyone loves", fwkia: "Backstage. Far backstage." }],
+	["Tinsel falls off the tree. You...", { pritsos: "Put it back, properly this time", tertel: "Wear it as a scarf", gkri: "Leave it. Later.", tuco: "Throw it away. Tinsel is pointless." }],
+	["A cold wind blows in when the door opens. You...", { gkri: "Run back to the warmth", tuco: "Shut the door. Hard.", zifio: "Look for someone to snuggle up to", fwkia: "Already somewhere warm, alone" }],
+	["Your favourite winter sound:", { tertel: "My own voice", gkri: "The fridge opening", fwkia: "No sound at all", pritsos: "Footsteps in fresh snow" }],
+	["Someone gives you a bath before the party. You...", { tuco: "Grumble the whole time", zifio: "Love it, someone finally pampers me", tertel: "Act like it's the end of the world", fwkia: "They have to find me first" }],
+	["Christmas cards arrive. You...", { pritsos: "Sort them by who sent them", tertel: "Read them all out loud", zifio: "Hang them up nicely", gkri: "Check if any came with treats" }],
+	["The best gift box is...", { tuco: "One that opens without a fight", fwkia: "A big one, to keep for myself", gkri: "One that had food in it", zifio: "One with a pretty bow" }],
+	["Someone shouts 'family photo!'. You...", { fwkia: "Gone. Nobody finds me for days.", tuco: "Fine. One photo. One.", pritsos: "Already planned where to stand", tertel: "Talk through the whole thing" }],
+	["Snow on the window sill. You...", { pritsos: "Work out how much will fall", gkri: "Admire it from the warm sofa", zifio: "Press my nose on the cold glass", tuco: "Hope it stops soon" }],
+	["Pick a holiday activity:", { zifio: "Visiting friends", pritsos: "A treasure hunt", gkri: "A long lunch", tertel: "A singing contest (I win)" }],
+	["Someone sits in your favourite spot. You...", { tuco: "Stare until they move", tertel: "Keep talking until they move", fwkia: "Find a new spot nobody knows", zifio: "Sit next to them instead" }],
+	["The Christmas lights go off at night. You...", { pritsos: "Finally, time to explore", fwkia: "Perfect. Darkness.", gkri: "Already asleep", tertel: "Complain until they're back on" }],
+	["Your perfect breakfast after Christmas:", { gkri: "Leftovers, lots of them", tuco: "Whatever, as long as nobody talks to me", zifio: "Breakfast in bed", pritsos: "Up early, something quick" }],
+	["A child wants to play with you. You...", { zifio: "Yes! Play all day!", fwkia: "Absolutely not", tertel: "Play, then cause trouble", tuco: "Five minutes. Maybe." }],
+	["How do you open a present?", { pritsos: "Carefully, I've studied the knot", tuco: "Rip it open, no ceremony", tertel: "Shake it loudly first", gkri: "Sniff it first: is it edible?" }],
+	["The year is almost over. You feel...", { fwkia: "Relieved. Fewer visitors soon.", zifio: "Grateful for all the hugs", pritsos: "Ready for new challenges", gkri: "Hungry" }],
+	["Pick a New Year's party hat:", { tertel: "One with a noisy whistle", zifio: "A sparkly crown", tuco: "No hat. Ever.", fwkia: "One that makes me invisible" }]
 ];

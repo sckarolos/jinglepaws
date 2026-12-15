@@ -14,7 +14,7 @@
 	var STORE_KEY = 'catmandu.v1';
 	var LANG_KEY = 'catmandu.lang';
 	var MODE_KEY = 'catmandu.mode';    // 'advent' (31 days) or 'quick' (10 questions)
-	var QUICK_KEY = 'catmandu.quick2'; // the quick game's rounds and answers (v2: 2 questions per round)
+	var QUICK_KEY = 'catmandu.quick3'; // the quick game's rounds and answers (v3: questions dealt from the whole pool)
 	var QUICK_PER_ROUND = 2;
 	var QUICK_COUNT = 10;
 	var TOTAL_DAYS = CATMAS_DAYS.length;
@@ -127,12 +127,12 @@
 			navBack: '← Πίσω',
 			soundBtn: 'Ήχος και μουσική ναι / όχι',
 			navNext: 'Επόμενη μέρα →',
-			navPrev: '← Προηγούμενη',
-			navNextShort: 'Επόμενη →',
+			navPrev: '← Προηγούμενο',
+			navNextShort: 'Επόμενο →',
 			navList: 'Πίσω στο ημερολόγιο',
 			navNextQ: 'Επόμενος γύρος →',
-			navPrevQ: '← Προηγούμενος',
-			navNextQShort: 'Επόμενος →',
+			navPrevQ: '← Προηγούμενο',
+			navNextQShort: 'Επόμενο →',
 			navListQ: 'Πίσω',
 			round: 'Γύρος {n} από {t}',
 			roundQ: 'Ερώτηση {n} από {t}',
@@ -265,6 +265,45 @@
 		return (lang === 'el' && window.CATMAS_EL) ? CATMAS_EL.days[day - 1] : CATMAS_DAYS[day - 1];
 	}
 
+	// ---------- the question pool ----------
+	// Every question (the days' ones + CATMAS_EXTRA) has an id: 'd5-2' = day 5, question 3; 'x7' = extra 8.
+	// Each new game deals random questions from the pool, never the same one twice in a game.
+	function allQuestionIds() {
+		var ids = [];
+		CATMAS_DAYS.forEach(function(d, i) { d.q.forEach(function(q, j) { ids.push('d' + (i + 1) + '-' + j); }); });
+		(window.CATMAS_EXTRA || []).forEach(function(q, i) { ids.push('x' + i); });
+		return ids;
+	}
+	// [question text, { cat: answer }] in the current language
+	function questionById(id) {
+		var el_ = lang === 'el' && window.CATMAS_EL;
+		if( id.charAt(0) === 'x' ) {
+			var i = parseInt(id.slice(1), 10);
+			return (el_ && CATMAS_EL.extra && CATMAS_EL.extra[i]) || CATMAS_EXTRA[i];
+		}
+		var m = id.match(/^d(\d+)-(\d+)$/);
+		return dayText(parseInt(m[1], 10)).q[parseInt(m[2], 10)];
+	}
+	function questionExists(id) {
+		if( typeof id !== 'string' ) return false;
+		if( id.charAt(0) === 'x' ) return !!(window.CATMAS_EXTRA && CATMAS_EXTRA[parseInt(id.slice(1), 10)]);
+		var m = id.match(/^d(\d+)-(\d+)$/);
+		return !!(m && CATMAS_DAYS[m[1] - 1] && CATMAS_DAYS[m[1] - 1].q[m[2]]);
+	}
+	// Deal `groups` groups of `size` different random questions.
+	function deal(groups, size) {
+		var pool = shuffle(allQuestionIds()), out = [];
+		for( var g = 0; g < groups; ++g ) out.push(pool.splice(0, size));
+		return out;
+	}
+	function validDeck(deck, groups, size) {
+		if( !deck || deck.length !== groups ) return false;
+		var seen = {};
+		return deck.every(function(g) {
+			return g && g.length === size && g.every(function(id) { var ok = questionExists(id) && !seen[id]; seen[id] = true; return ok; });
+		});
+	}
+
 	// ---------- saved progress ----------
 	function load() {
 		try {
@@ -280,6 +319,11 @@
 		try { localStorage.removeItem(STORE_KEY); } catch(e) {}
 	}
 	var state = load();
+	var ADVENT_PER_DAY = 3;
+	if( !validDeck(state.deck, TOTAL_DAYS, ADVENT_PER_DAY) ) {
+		state.deck = deal(TOTAL_DAYS, ADVENT_PER_DAY);
+		try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch(e) {}
+	}
 
 	// Answers saved for a cat that is no longer in the game (e.g. Mavro) are dropped,
 	// and that day's cat is worked out again from the remaining answers.
@@ -347,14 +391,8 @@
 		return a;
 	}
 	function newQuickGame() {
-		var days = [];
-		for( var d = 1; d <= TOTAL_DAYS; ++d ) days.push(d);
-		shuffle(days);
 		return {
-			qs: days.slice(0, QUICK_COUNT).map(function(day) {   // [day, first question, second question]
-				var idx = shuffle(CATMAS_DAYS[day - 1].q.map(function(q, i) { return i; })).slice(0, QUICK_PER_ROUND);
-				return [day].concat(idx);
-			}),
+			qs: deal(QUICK_COUNT, QUICK_PER_ROUND),  // round -> its 2 question ids
 			answers: {},  // round -> that round's cat
 			picks: {},    // round -> every answer given in it (all of them count in the final result)
 			photos: {}    // round -> photo id
@@ -363,7 +401,7 @@
 	function loadQuick() {
 		try {
 			var q = JSON.parse(localStorage.getItem(QUICK_KEY));
-			if( q && q.qs && q.qs.length === QUICK_COUNT && q.qs[0].length === QUICK_PER_ROUND + 1 && q.answers ) {
+			if( q && validDeck(q.qs, QUICK_COUNT, QUICK_PER_ROUND) && q.answers ) {
 				q.photos = q.photos || {};
 				q.picks = q.picks || {};
 				return q;
@@ -377,7 +415,7 @@
 	if( /[?&]reset\b/.test(window.location.search) ) {
 		try { localStorage.removeItem(QUICK_KEY); } catch(e) {}
 	}
-	try { localStorage.removeItem('catmandu.quick'); } catch(e) {}  // the old 1-question-per-tile format
+	try { localStorage.removeItem('catmandu.quick'); localStorage.removeItem('catmandu.quick2'); } catch(e) {}  // older formats
 	var quick = loadQuick();
 	Object.keys(quick.answers).forEach(function(n) { if( !isCat(quick.answers[n]) ) { delete quick.answers[n]; delete quick.picks[n]; } });
 	// Questions answered before the album existed get their photos now (like advent days do).
@@ -393,7 +431,6 @@
 	saveQuick();
 	function quickAnswered() { return Object.keys(quick.answers).length; }
 	function quickDone() { return quickAnswered() >= QUICK_COUNT; }
-	function quickSource(n) { return quick.qs[n - 1]; }  // [day, question index]
 
 	// ---------- which days are open ----------
 	// December: days up to today. January: all. Any other month: none yet.
@@ -877,7 +914,7 @@
 	function showQuickQuestion(box, n, onDone, step, given) {
 		step = step || 0;
 		given = given || [];
-		var src = quickSource(n), q = dayText(src[0]).q[src[1 + step]];
+		var q = questionById(quick.qs[n - 1][step]);
 		box.innerHTML = '';
 		box.appendChild(el('p', 'quiz__kicker', t('roundQ', { n: step + 1, t: QUICK_PER_ROUND })));
 		box.appendChild(el('h4', 'quiz__question', q[0]));
@@ -984,7 +1021,7 @@
 	}
 
 	function showQuestion(box, day, step, answers, onDone) {
-		var d = dayText(day), q = d.q[step];
+		var d = { q: state.deck[day - 1].map(questionById) }, q = d.q[step];
 		box.innerHTML = '';
 		box.appendChild(el('p', 'quiz__kicker', t('question', { n: step + 1, t: d.q.length })));
 		box.appendChild(el('h4', 'quiz__question', q[0]));
@@ -1061,7 +1098,7 @@
 		cubes.slice(count()).forEach(function(c) { c.parentNode.removeChild(c); });
 		for( var i = 0; i < count(); ++i ) {
 			var day = i + 1, block = el('div', 'content__block');
-			block.appendChild(titleEl(tileTitle(day)));
+			block.appendChild(el('h3', 'content__title'));  // kept empty: the day titles are gone
 			block.appendChild(el('div', 'content__description'));
 			block.appendChild(el('p', 'content__meta', isQuick() ? t('round', { n: day, t: QUICK_COUNT }) : t('date', { n: day })));
 			contentEl.insertBefore(block, anchor);
@@ -1069,20 +1106,6 @@
 		}
 	}
 
-	// Day title with each word kept whole: the letter animation splits text into single
-	// letters, so without this a long word could break across two lines.
-	// (Words use <b>, not <span>, because the animation targets every <span>.)
-	function titleEl(text) {
-		var h = el('h3', 'content__title');
-		text.split(' ').forEach(function(word, i) {
-			if( i ) {
-				h.appendChild(document.createTextNode(' '));
-				h.appendChild(document.createElement('wbr')); // a place the title may wrap
-			}
-			h.appendChild(el('b', 'content__word', word));
-		});
-		return h;
-	}
 
 	// One calendar tile: the day number, or (once played) the photo of the cat you were,
 	// with the date on a small badge. Today's open tile gets a highlight.
@@ -1101,16 +1124,11 @@
 		cube.appendChild(tile);
 	}
 
-	// The big title of a tile's page: the day's theme (quick game: the theme of the day the question came from).
-	function tileTitle(n) {
-		return isQuick() ? dayText(quickSource(n)[0]).title : dayText(n).title;
-	}
-
 	function previewTitle(day) {
 		if( !isOpen(day) ) return t('opens', { n: day });
 		var r = result(day);
 		if( r ) return isQuick() ? t('youAnswered', { name: catText(r).name }) : t('youWere', { name: catText(r).name });
-		return tileTitle(day);
+		return isQuick() ? t('round', { n: day, t: QUICK_COUNT }) : t('date', { n: day });
 	}
 
 	// Small flags drawn as SVG (emoji flags show as plain letters on Windows).
@@ -1301,7 +1319,7 @@
 		var freshStart = false;
 		function clearGame() {
 			if( isQuick() ) { quick = newQuickGame(); saveQuick(); }
-			else { state.days = {}; save(); }
+			else { state.days = {}; state.deck = deal(TOTAL_DAYS, ADVENT_PER_DAY); save(); }
 		}
 
 		// Shown on reload when a game is already under way: continue it, or start again.
