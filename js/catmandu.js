@@ -537,9 +537,17 @@
 		big.setAttribute('playsinline', '');
 		var audible = withSound && window.JPSound && JPSound.isOn();
 		if( withSound ) big.controls = true;  // replay / pause / volume
+		var holdMusic = null;
 		if( audible ) {
 			big.muted = false;
-			big.addEventListener('ended', function() { if( JPSound.resumeMusic ) JPSound.resumeMusic(); });
+			// Phones (iPhone) pause the music while a video plays its own sound: hold it while the video
+			// plays, and bring it back (from where it stopped) when the video pauses, ends or is closed.
+			var holding = false;
+			holdMusic = function(v) { if( JPSound.hold && v !== holding ) { holding = v; JPSound.hold(v); } };
+			big.addEventListener('play', function() { if( !big.muted ) holdMusic(true); });
+			big.addEventListener('pause', function() { holdMusic(false); });
+			big.addEventListener('ended', function() { holdMusic(false); });
+			big.addEventListener('volumechange', function() { if( big.muted ) holdMusic(false); else if( !big.paused ) holdMusic(true); });
 			if( JPSound.onChange ) JPSound.onChange(function(on) { if( !on ) big.muted = true; });  // 🔇 silences it
 		}
 		else {
@@ -559,6 +567,7 @@
 		});
 		function close() {
 			big.pause();
+			if( holdMusic ) holdMusic(false);  // the music carries on (a tap, so phones allow it)
 			if( overlay.parentNode ) overlay.parentNode.removeChild(overlay);
 			document.removeEventListener('keydown', onKey, true);
 		}
@@ -1039,13 +1048,16 @@
 				v.muted = false;
 				v.removeAttribute('muted');
 				v.loop = false;  // stop after the first play, then loop silently from there
+				// phones pause the music while this plays with sound: hold it, and bring it back afterwards
+				v.addEventListener('play', function() { if( !v.muted && JPSound.hold ) JPSound.hold(true); }, { once: true });
+				// it pauses when it reaches the end, or when the page is left mid-way: the music carries on
+				v.addEventListener('pause', function() { if( JPSound.hold ) JPSound.hold(false); }, { once: true });
 				v.addEventListener('ended', function() {
 					silent();
 					start();
-					if( JPSound.resumeMusic ) JPSound.resumeMusic();
 				}, { once: true });
 				// pressing 🔇 during the first play silences the video too
-				if( JPSound.onChange ) JPSound.onChange(function(on) { if( !on ) silent(); });
+				if( JPSound.onChange ) JPSound.onChange(function(on) { if( !on ) { silent(); if( JPSound.hold ) JPSound.hold(false); } });
 			}
 			// start once it is on the page
 			setTimeout(start, 0);

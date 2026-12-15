@@ -198,6 +198,11 @@
 				try { var pos = parseFloat(localStorage.getItem(POS_KEY)); if( pos > 0 && pos < track.duration ) track.currentTime = pos; } catch(e) {}
 			}, { once: true });
 			track.addEventListener('error', function() { trackFailed = true; track = null; startMusic(); });
+			// Phones (iPhone especially) pause the music when a video plays its own sound. The track keeps
+			// its place, so carry on from there: right after the video (see hold), or on the next tap.
+			track.addEventListener('pause', function() {
+				if( on && music && !held ) waitForTap();
+			});
 		}
 		return track;
 	}
@@ -254,7 +259,14 @@
 	var listeners = [];
 	function onChange(fn) { listeners.push(fn); }
 	// Make sure the music is playing (some phones pause it while a video plays its own sound).
-	function resumeMusic() { if( music && on && !musicPlaying() ) startMusic(); }
+	function resumeMusic() { if( music && on && !musicPlaying() ) { waitForTap(); startMusic(); } }
+	// While a video plays its own sound: hold(true). Afterwards hold(false) brings the music back,
+	// from where it was, if the phone paused it.
+	var held = false;
+	function hold(v) {
+		held = !!v;
+		if( !held ) resumeMusic();
+	}
 	function setMusic(v) {
 		music = !!v;
 		try { localStorage.setItem(MUSIC_KEY, music ? 'on' : 'off'); } catch(e) {}
@@ -268,6 +280,7 @@
 	var TAP_EVENTS = ['pointerdown', 'pointerup', 'touchend', 'mousedown', 'click', 'keydown'];
 	function onTap() {
 		if( !music || !on ) { stopWaitingForTap(); return; }
+		if( held ) return;  // a video with sound is playing: taps on it must not bring the music back over it
 		if( audio() && ctx.state === 'suspended' ) ctx.resume();
 		// Ask on EVERY event of the tap (down, up, click...). An earlier event may not count as
 		// permission and gets refused a moment later; while that refusal is still pending the track
@@ -275,10 +288,13 @@
 		// Asking again while it is pending or already playing is harmless.
 		startMusic();
 	}
+	function waitForTap() {
+		TAP_EVENTS.forEach(function(ev) { document.addEventListener(ev, onTap, true); });
+	}
 	function stopWaitingForTap() {
 		TAP_EVENTS.forEach(function(ev) { document.removeEventListener(ev, onTap, true); });
 	}
-	TAP_EVENTS.forEach(function(ev) { document.addEventListener(ev, onTap, true); });
+	waitForTap();
 	// first try as soon as the page has loaded (works where the browser already allows sound)
 	// Resolves true if the music is playing (or the player muted the game, so none is needed),
 	// false if the browser is still waiting for a tap before it allows sound.
@@ -300,6 +316,7 @@
 		setOn: setOn,
 		onChange: onChange,
 		resumeMusic: resumeMusic,
+		hold: hold,
 		musicOn: function() { return music; },
 		preloadMusic: preloadMusic,
 		tryStart: tryStart,
